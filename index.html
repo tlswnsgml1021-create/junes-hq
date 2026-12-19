@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JunesStory HQ v1.4 — 2D 가상 오피스 (Phase 3)</title>
+  <title>JunesStory HQ v1.5 — 2D 가상 오피스 (Full Automation)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
   <style>
     :root {
@@ -45,25 +45,14 @@
 
     /* Top HUD */
     .hud {
-      width: 100%;
-      max-width: 1120px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      margin-bottom: 10px;
+      width: 100%; max-width: 1120px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 14px; margin-bottom: 10px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
-      background: var(--gold);
-      color: #0f172a;
-      font-weight: 900;
-      font-size: 13px;
-      padding: 4px 8px;
-      border: 2px solid #0f172a;
-      box-shadow: 2px 2px 0 #020617;
+      background: var(--gold); color: #0f172a; font-weight: 900; font-size: 13px;
+      padding: 4px 8px; border: 2px solid #0f172a; box-shadow: 2px 2px 0 #020617;
     }
     .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
     .brand-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
@@ -189,7 +178,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 740px; max-height: 90vh; overflow-y: auto;
       padding: 16px; background: #0f172a; border: 4px solid #e2e8f0; box-shadow: 0 8px 0 #020617;
     }
     .modal-box.wide { max-width: 1040px; height: 90vh; display: flex; flex-direction: column; }
@@ -227,10 +216,39 @@
     .meeting-banner.today { background: #7f1d1d; border-color: #fca5a5; color: #fef2f2; }
 
     /* Live Automation Panels */
-    .live-panel {
-      background: #0b1322; border: 2px solid #38bdf8; padding: 12px; margin-bottom: 12px;
-    }
+    .live-panel { background: #0b1322; border: 2px solid #38bdf8; padding: 12px; margin-bottom: 12px; }
     .live-panel.teal-border { border-color: #14b8a6; }
+    .live-panel.gold-border { border-color: #fbbf24; }
+    .live-panel.blue-border { border-color: #60a5fa; }
+
+    /* Phase 4: KPI Cards, Goal Bar & Chart */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px; margin-bottom: 10px;
+    }
+    .kpi-card {
+      background: #111827; border: 2px solid #334155; padding: 8px 10px;
+    }
+    .kpi-label { font-size: 10px; color: #94a3b8; }
+    .kpi-val { font-size: 15px; font-weight: 700; color: #f8fafc; margin-top: 3px; }
+    .kpi-sub { font-size: 10px; color: #64748b; margin-top: 2px; }
+
+    .goal-box {
+      background: #111827; border: 2px solid #fbbf24; padding: 9px 10px; margin-bottom: 10px;
+    }
+    .goal-head { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px; }
+    .goal-track { width: 100%; height: 14px; background: #020617; border: 2px solid #475569; overflow: hidden; }
+    .goal-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #fbbf24); transition: width 0.3s ease; }
+
+    canvas.chart-canvas {
+      width: 100%; height: 170px; display: block;
+      background: #020617; border: 2px solid #334155; margin-bottom: 10px;
+    }
+
+    .metrics-form-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px;
+    }
+    @media (max-width: 600px) { .metrics-form-grid { grid-template-columns: 1fr 1fr; } }
 
     .ethan-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .tab-row { display: flex; gap: 6px; }
@@ -256,24 +274,12 @@
       resize: vertical; user-select: text;
     }
 
-    /* Phase 3: Mining Table */
-    .mine-table-wrap {
-      max-height: 270px; overflow: auto; border: 2px solid #334155; background: #020617; margin-top: 8px;
-    }
-    table.mine-table {
-      width: 100%; border-collapse: collapse; font-size: 11px; text-align: left;
-    }
-    table.mine-table th, table.mine-table td {
-      padding: 6px 7px; border-bottom: 1px solid #1e293b; white-space: nowrap;
-    }
-    table.mine-table th {
-      background: #1e293b; color: #93c5fd; position: sticky; top: 0; z-index: 2;
-    }
+    .mine-table-wrap { max-height: 250px; overflow: auto; border: 2px solid #334155; background: #020617; margin-top: 8px; }
+    table.mine-table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; }
+    table.mine-table th, table.mine-table td { padding: 6px 7px; border-bottom: 1px solid #1e293b; white-space: nowrap; }
+    table.mine-table th { background: #1e293b; color: #93c5fd; position: sticky; top: 0; z-index: 2; }
     table.mine-table tr.hi-score { background: rgba(16, 185, 129, 0.14); }
-    .score-pill {
-      display: inline-block; padding: 2px 6px; font-weight: 700; border-radius: 3px;
-      background: #334155; color: #e2e8f0;
-    }
+    .score-pill { display: inline-block; padding: 2px 6px; font-weight: 700; border-radius: 3px; background: #334155; color: #e2e8f0; }
     .score-pill.good { background: #059669; color: #fff; }
 
     .pipeline-panel {
@@ -297,10 +303,10 @@
       max-height: 125px; overflow-y: auto; background: #0f172a; padding: 8px; border: 1px solid #334155; margin: 0;
     }
 
-    .form-group { margin-bottom: 10px; }
-    .form-label { display: block; font-size: 11.5px; color: #cbd5e1; margin-bottom: 4px; font-weight: 700; }
+    .form-group { margin-bottom: 8px; }
+    .form-label { display: block; font-size: 11px; color: #cbd5e1; margin-bottom: 3px; font-weight: 700; }
     .form-input {
-      width: 100%; padding: 8px 10px; background: #020617; border: 2px solid var(--border);
+      width: 100%; padding: 7px 9px; background: #020617; border: 2px solid var(--border);
       color: #f8fafc; font-family: inherit; font-size: 12px; user-select: text;
     }
     .form-input:focus { outline: none; border-color: var(--sky); }
@@ -326,10 +332,10 @@
   <!-- TOP HUD -->
   <header class="hud pixel-box">
     <div class="brand">
-      <div class="brand-badge">HQ v1.4</div>
+      <div class="brand-badge">HQ v1.5</div>
       <div>
         <div class="brand-title">JUNESSTORY 가상 오피스</div>
-        <div class="brand-sub">Phase 3 가동: 에단(발행) + 제이슨/미카엘(원격 채굴·장전) LIVE</div>
+        <div class="brand-sub">전 부서 풀 자동화 가동 · ① 비서실 → ② 전략분석 → ③ 키워드 발굴 → ④ 컨텐트 발행</div>
       </div>
     </div>
 
@@ -352,7 +358,6 @@
 
   <!-- WORKSPACE -->
   <main class="workspace">
-    <!-- LEFT: 2D PIXEL RPG CANVAS -->
     <section class="stage-wrap pixel-box">
       <canvas id="hqCanvas" width="760" height="500"></canvas>
       <div class="stage-hint">
@@ -360,12 +365,11 @@
           PC 이동: <span class="key-cap">W</span><span class="key-cap">A</span><span class="key-cap">S</span><span class="key-cap">D</span> 또는 <span class="key-cap">방향키</span> · 말걸기: <span class="key-cap">Space</span>
         </div>
         <div>
-          빠른 실행: <strong>맵 위 NPC 클릭</strong> · 모바일에서도 제이슨 원격 채굴 가능!
+          빠른 실행: <strong>맵 위 NPC 클릭</strong> · 전 부서 실시간 API 연동 완료
         </div>
       </div>
     </section>
 
-    <!-- RIGHT: QUICK JUMP & DAILY QUESTS -->
     <aside class="sidebar">
       <div class="side-card pixel-box">
         <h2 class="side-title">
@@ -381,17 +385,17 @@
           <div class="sub-team-box strategy">
             <div class="sub-team-head" style="color:#93c5fd;">
               <span>② 전략분석팀 (3인)</span>
-              <span id="sideMeetingTag" style="font-size:9px; color:#fde68a;">1일·15일 회의</span>
+              <span id="sideMeetingTag" style="font-size:9px; color:#6ee7b7;">LIVE</span>
             </div>
             <div class="sub-member-grid">
               <button type="button" class="pixel-btn member-btn" onclick="openNpc('clara')">
-                <span>클라라</span><span class="dept-tag">통계</span>
+                <span>클라라</span><span class="dept-tag" style="color:#93c5fd;">통계차트</span>
               </button>
               <button type="button" class="pixel-btn member-btn" onclick="openNpc('arthur')">
-                <span>아더</span><span class="dept-tag">금융</span>
+                <span>아더</span><span class="dept-tag" style="color:#fde68a;">손익곡선</span>
               </button>
               <button type="button" class="pixel-btn member-btn full" onclick="openNpc('sophia')">
-                <span>소피아 (전략 팀장)</span><span class="dept-tag" style="color:#fde68a;">정기회의</span>
+                <span>소피아 (전략 팀장)</span><span class="dept-tag" style="color:#fca5a5;">1·15일 회의</span>
               </button>
             </div>
           </div>
@@ -399,7 +403,7 @@
           <div class="sub-team-box keyword">
             <div class="sub-team-head" style="color:#5eead4;">
               <span>③ 키워드 발굴팀 (4인)</span>
-              <span style="font-size:9px; color:#6ee7b7;">자동화 LIVE</span>
+              <span style="font-size:9px; color:#6ee7b7;">LIVE</span>
             </div>
             <div class="sub-member-grid">
               <button type="button" class="pixel-btn member-btn lead" onclick="openNpc('ryan')">
@@ -419,7 +423,7 @@
 
           <button type="button" class="pixel-btn dept-btn content-live" onclick="openNpc('ethan')">
             <span>④ 에단 (발행 매니저)</span>
-            <span class="dept-tag" style="color:#7dd3fc;">자동화 LIVE</span>
+            <span class="dept-tag" style="color:#7dd3fc;">LIVE</span>
           </button>
         </div>
       </div>
@@ -513,12 +517,21 @@
 
   <script>
     // =========================================================================
-    // 0. BACKEND API CLIENT
+    // 0. BACKEND API CLIENT & UTILS
     // =========================================================================
     const CFG_KEY = 'junes_hq_backend_cfg_v1';
     let backendCfg = loadJson(CFG_KEY, { url: '', pin: '' });
+    let activeNpcId = null;
 
     function isBackendReady() { return Boolean(backendCfg && backendCfg.url && backendCfg.pin); }
+    function escapeHtml(str) { return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s])); }
+    function getTodayKst() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
 
     function updateConnHud() {
       const btn = document.getElementById('connHudBtn');
@@ -624,7 +637,7 @@
     // =========================================================================
     const ROOMS = [
       { id: 'secretary', name: '① 개인 비서실', accent: '#818cf8', rect: { x: 20, y: 20, w: 220, h: 200 }, floorColor: '#1e1b4b', tileAlt: '#26225c' },
-      { id: 'strategy', name: '② 전략분석팀 (3인)', accent: '#60a5fa', rect: { x: 276, y: 20, w: 464, h: 200 }, floorColor: '#172554', tileAlt: '#1e2f69' },
+      { id: 'strategy', name: '② 전략분석팀 (LIVE)', accent: '#60a5fa', rect: { x: 276, y: 20, w: 464, h: 200 }, floorColor: '#172554', tileAlt: '#1e2f69' },
       { id: 'keyword', name: '③ 키워드 발굴팀 (LIVE)', accent: '#2dd4bf', rect: { x: 20, y: 260, w: 420, h: 220 }, floorColor: '#163036', tileAlt: '#1b3a41' },
       { id: 'content', name: '④ 컨텐트 발행 팀 (LIVE)', accent: '#38bdf8', rect: { x: 476, y: 260, w: 264, h: 220 }, floorColor: '#0c233c', tileAlt: '#112e4f' }
     ];
@@ -646,10 +659,10 @@
       },
       clara: {
         id: 'clara', roomId: 'strategy', shortName: '클라라(통계)',
-        name: '클라라 (통계 팀장)', role: '전략분석팀 · 네이버 통계 · 애드센스 5지표 · GA4 · MS Clarity',
-        accent: '#93c5fd', pos: { x: 356, y: 122 }, deskWidth: 70,
+        name: '클라라 (통계 팀장 · Phase 4 LIVE)', role: '전략분석팀 · 일간 트래픽 기록 · 브릿지 전환율 · 애드센스 PV 차트',
+        accent: '#93c5fd', pos: { x: 356, y: 122 }, deskWidth: 70, isClaraLive: true,
         sprite: { shirt: '#1e3a8a', trim: '#93c5fd', hair: '#78350f', hairStyle: 'medium', skin: '#fde68a', glasses: true, beard: false, goggles: false, headset: false, epaulette: false },
-        dialogue: '대표님, 네이버 유입량과 비노출 브릿지 전환율, 그리고 애드센스 5지표와 Clarity 히트맵은 제가 전부 추적 중입니다. (Phase 4에서 자동 그래프 연결 예정)',
+        dialogue: '대표님, 오늘 네이버 조회수와 브릿지 읽음, 애드센스 PV만 입력해 주세요! 구글 시트에 자동 저장하고 추이 그래프까지 바로 그려드립니다.',
         portals: [
           { label: '애드센스 (5지표)', url: 'https://adsense.google.com/' },
           { label: 'GA4 실시간', url: 'https://analytics.google.com/' },
@@ -657,24 +670,20 @@
           { label: '구글 서치콘솔', url: 'https://search.google.com/search-console' },
           { label: '네이버 블로그 통계', url: 'https://blog.naver.com/tlswnsgml1021' }
         ],
-        prompts: [
-          { title: '통합 지표 진단 요청', text: `구글 드라이브의 'Adsense 현황 리포트'를 참고해서 오늘 내가 가져온 네이버 조회수·비노출 브릿지 읽음 수·애드센스 5지표(PV/RPM/CPC/CTR)·Clarity 지표를 종합 분석해 줘. 지금 전환 누수가 어디서 발생하는지 냉정하게 진단하고, 바로 적용할 개선 액션 1가지만 딱 제시해 줘.\n\n[오늘 지표 입력]: ` }
-        ]
+        prompts: []
       },
       arthur: {
         id: 'arthur', roomId: 'strategy', shortName: '아더(금융)',
-        name: '아더 (금융 팀장)', role: '전략분석팀 · 수익 곡선 · 예산/지출 · 손익(P&L) 추적',
-        accent: '#fde68a', pos: { x: 508, y: 122 }, deskWidth: 70,
+        name: '아더 (금융 팀장 · Phase 4 LIVE)', role: '전략분석팀 · 월 200만 원 목표 게이지 · 수익 곡선 · 손익(P&L) 장부',
+        accent: '#fde68a', pos: { x: 508, y: 122 }, deskWidth: 70, isArthurLive: true,
         sprite: { shirt: '#1e3a8a', trim: '#fbbf24', hair: '#334155', hairStyle: 'slick', skin: '#fcd34d', glasses: true, beard: true, goggles: false, headset: false, epaulette: false },
-        dialogue: '대표님, 목표 순수익 월 200만 원 기준으로 도메인·API·예산과 실제 수익 곡선을 냉정하게 관리하고 있습니다. (Phase 4에서 수익 곡선 위젯 연결 예정)',
+        dialogue: '대표님, 목표 순수익 월 200만 원 대비 현재 수익 곡선과 지출 손익을 실시간 집계 중입니다. 수익이나 지출이 발생하면 아래에서 바로 기입해 주십시오.',
         portals: [
           { label: '애드센스 지급/수익', url: 'https://adsense.google.com/' },
-          { label: '구글 시트 (손익 관리)', url: 'https://docs.google.com/spreadsheets/' },
+          { label: '구글 시트 (일간_지표_손익)', url: 'https://docs.google.com/spreadsheets/' },
           { label: '가비아 도메인 관리', url: 'https://www.gabia.com/' }
         ],
-        prompts: [
-          { title: '프로젝트 수익 곡선 · 예산 손익 정산', text: `구글 드라이브의 'Adsense 현황 리포트'와 아래 최신 수익/지출 내역을 기준으로 현재 프로젝트의 누적 손익, 목표(월 순수익 200만 원) 대비 달성률, 그리고 지금 시점에 유료 툴·광고 예산을 투입해도 되는지(또는 0원 유지가 맞는지) 냉정하게 계산해 줘.\n\n[이번 달 수익/지출 내역]: ` }
-        ]
+        prompts: []
       },
       sophia: {
         id: 'sophia', roomId: 'strategy', shortName: '소피아(전략)',
@@ -752,32 +761,283 @@
     };
 
     // =========================================================================
-    // 3. PHASE 3: JASON (REMOTE MINING) & MICHAEL (VERIFY + PUSH)
+    // 3. PHASE 4: CLARA (STATS) & ARTHUR (FINANCE) LIVE PANELS + CANVAS CHARTS
     // =========================================================================
-    let kwMineState = {
-      rootsText: '',
-      mustText: '',
-      running: false,
-      lastSummary: '',
-      results: [] // { keyword, vol, totalDocs, saturation, allintitle100, recent30Title, top3Gap, ageDays, score, mobileUrl, checked }
-    };
+    let metricsCache = { loaded: false, fxRate: 1400, currentMonth: '', summary: null, records: [] };
 
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    async function loadMetricsData(rerenderTarget) {
+      if (!isBackendReady()) {
+        if (rerenderTarget === 'clara') renderClaraPanel();
+        if (rerenderTarget === 'arthur') renderArthurPanel();
+        return;
+      }
+      try {
+        const data = await callHqApi('get_metrics');
+        metricsCache = {
+          loaded: true,
+          fxRate: data.fxRate || 1400,
+          currentMonth: data.currentMonth || '',
+          summary: data.summary || null,
+          records: data.records || []
+        };
+        if (activeNpcId === 'clara') renderClaraPanel();
+        if (activeNpcId === 'arthur') renderArthurPanel();
+      } catch (err) {
+        metricsCache.loaded = true;
+        showToast('지표 불러오기 실패: ' + err.message);
+        if (activeNpcId === 'clara') renderClaraPanel();
+        if (activeNpcId === 'arthur') renderArthurPanel();
+      }
     }
 
-    function renderJasonPanel() {
+    function getMetricsFormHtml(targetNpc) {
+      const today = getTodayKst();
+      const todayRec = metricsCache.records.find(r => r.date === today) || {};
+      return `
+        <div style="border-top:2px solid #334155; padding-top:10px; margin-top:10px;">
+          <div style="font-size:11.5px; font-weight:700; color:#93c5fd; margin-bottom:8px;">
+            ▶ 오늘 지표 · 수익/지출 빠른 기록 (같은 날짜 입력 시 덮어쓰기)
+          </div>
+          <div class="metrics-form-grid">
+            <div class="form-group"><label class="form-label">날짜</label><input id="mDate" type="date" class="form-input" value="${today}" /></div>
+            <div class="form-group"><label class="form-label">네이버 조회수</label><input id="mNaver" type="number" min="0" class="form-input" value="${todayRec.naverViews ?? ''}" placeholder="예: 85" /></div>
+            <div class="form-group"><label class="form-label">브릿지 읽음</label><input id="mBridge" type="number" min="0" class="form-input" value="${todayRec.bridgeReads ?? ''}" placeholder="예: 12" /></div>
+            <div class="form-group"><label class="form-label">애드센스 PV</label><input id="mPv" type="number" min="0" class="form-input" value="${todayRec.adsensePv ?? ''}" placeholder="예: 19" /></div>
+            <div class="form-group"><label class="form-label">애드센스 수익($)</label><input id="mRevUsd" type="number" step="0.01" min="0" class="form-input" value="${todayRec.revenueUsd ?? ''}" placeholder="예: 0.14" /></div>
+            <div class="form-group"><label class="form-label">지출(원)</label><input id="mExpKrw" type="number" min="0" class="form-input" value="${todayRec.expenseKrw ?? 0}" placeholder="예: 0" /></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">메모 (선택)</label>
+            <input id="mMemo" type="text" class="form-input" value="${escapeHtml(todayRec.memo || '')}" placeholder="예: 브릿지 1x1 표 개편 반영, 28~29호 발행" />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+            <button type="button" class="pixel-btn emerald" id="saveMetricsBtn" onclick="submitDailyMetrics('${targetNpc}')">구글 시트에 자동 저장</button>
+            <button type="button" class="pixel-btn sm teal" onclick="loadMetricsData('${targetNpc}')">시트 새로고침</button>
+          </div>
+        </div>
+      `;
+    }
+
+    async function submitDailyMetrics(targetNpc) {
+      const btn = document.getElementById('saveMetricsBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '시트 저장 중...'; }
+      try {
+        const payload = {
+          date: document.getElementById('mDate').value || getTodayKst(),
+          naverViews: Number(document.getElementById('mNaver').value || 0),
+          bridgeReads: Number(document.getElementById('mBridge').value || 0),
+          adsensePv: Number(document.getElementById('mPv').value || 0),
+          revenueUsd: Number(document.getElementById('mRevUsd').value || 0),
+          expenseKrw: Number(document.getElementById('mExpKrw').value || 0),
+          memo: document.getElementById('mMemo').value || ''
+        };
+        const data = await callHqApi('log_metrics', payload);
+        metricsCache = {
+          loaded: true,
+          fxRate: data.fxRate || 1400,
+          currentMonth: data.currentMonth || '',
+          summary: data.summary || null,
+          records: data.records || []
+        };
+        showToast(data.message || '시트 저장 완료!');
+        if (targetNpc === 'clara') renderClaraPanel();
+        if (targetNpc === 'arthur') renderArthurPanel();
+      } catch (err) {
+        showToast('저장 실패: ' + err.message);
+        if (btn) { btn.disabled = false; btn.textContent = '구글 시트에 자동 저장'; }
+      }
+    }
+
+    function renderClaraPanel() {
       const wrap = document.getElementById('modalSpecial');
       if (!wrap) return;
-
       if (!isBackendReady()) {
-        wrap.innerHTML = `<div class="live-panel teal-border" style="color:#fde68a; font-size:12px;">
-          먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 웹 앱 URL과 PIN을 연결해 주세요.
+        wrap.innerHTML = `<div class="live-panel blue-border" style="color:#fde68a; font-size:12px;">
+          먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.
           <div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div>
         </div>`;
         return;
       }
 
+      const recs = metricsCache.records || [];
+      const recent7 = recs.slice(-7);
+      const avgNaver = recent7.length ? Math.round(recent7.reduce((s, r) => s + r.naverViews, 0) / recent7.length) : 0;
+      const sumPv7 = recent7.reduce((s, r) => s + r.adsensePv, 0);
+      const latest = recs[recs.length - 1];
+      const latestConv = (latest && latest.naverViews > 0) ? ((latest.bridgeReads / latest.naverViews) * 100).toFixed(1) + '%' : '-';
+
+      wrap.innerHTML = `
+        <div class="live-panel blue-border">
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">최근 7일 평균 네이버 조회</div><div class="kpi-val" style="color:#60a5fa;">${avgNaver}회</div><div class="kpi-sub">기록 ${recs.length}일</div></div>
+            <div class="kpi-card"><div class="kpi-label">최근일 브릿지 읽음</div><div class="kpi-val" style="color:#34d399;">${latest ? latest.bridgeReads : 0}회</div><div class="kpi-sub">추정 비율 ${latestConv}</div></div>
+            <div class="kpi-card"><div class="kpi-label">최근 7일 애드센스 PV</div><div class="kpi-val" style="color:#fbbf24;">${sumPv7} PV</div><div class="kpi-sub">최근일 ${latest ? latest.adsensePv : 0} PV</div></div>
+          </div>
+          <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">■ 파랑: 네이버 조회수 &nbsp;&nbsp; ■ 초록: 브릿지 읽음 &nbsp;&nbsp; ■ 노랑: 애드센스 PV</div>
+          <canvas id="claraChart" class="chart-canvas" width="660" height="170"></canvas>
+          <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+            <button type="button" class="pixel-btn sm primary" onclick="copyClaraPromptWithData()">최근 지표 자동 채워 진단 요청 (우측 창)</button>
+          </div>
+          ${getMetricsFormHtml('clara')}
+        </div>
+      `;
+
+      drawMultiLineChart('claraChart', recs.slice(-14), [
+        { key: 'naverViews', color: '#60a5fa' },
+        { key: 'bridgeReads', color: '#34d399' },
+        { key: 'adsensePv', color: '#fbbf24' }
+      ]);
+    }
+
+    function renderArthurPanel() {
+      const wrap = document.getElementById('modalSpecial');
+      if (!wrap) return;
+      if (!isBackendReady()) {
+        wrap.innerHTML = `<div class="live-panel gold-border" style="color:#fde68a; font-size:12px;">
+          먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.
+          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div>
+        </div>`;
+        return;
+      }
+
+      const s = metricsCache.summary || { monthRevUsd: 0, monthRevKrw: 0, monthExpKrw: 0, monthNetKrw: 0, totalNetKrw: 0, goalKrw: 2000000 };
+      const goalPct = Math.max(0, Math.min(100, (s.monthNetKrw / s.goalKrw) * 100));
+      const recs = metricsCache.records || [];
+
+      wrap.innerHTML = `
+        <div class="live-panel gold-border">
+          <div class="goal-box">
+            <div class="goal-head">
+              <strong style="color:#fde68a;">월 순수익 200만 원 목표 달성률 (${escapeHtml(metricsCache.currentMonth || '이번 달')})</strong>
+              <strong style="color:#34d399;">${goalPct.toFixed(2)}%</strong>
+            </div>
+            <div class="goal-track"><div class="goal-fill" style="width:${goalPct}%;"></div></div>
+            <div style="font-size:10px; color:#94a3b8; margin-top:4px;">※ 대시보드 환산 기준: 1달러 = ${metricsCache.fxRate.toLocaleString()}원 적용</div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card"><div class="kpi-label">이번 달 수익</div><div class="kpi-val" style="color:#34d399;">$${s.monthRevUsd.toFixed(2)}</div><div class="kpi-sub">약 ${s.monthRevKrw.toLocaleString()}원</div></div>
+            <div class="kpi-card"><div class="kpi-label">이번 달 지출</div><div class="kpi-val" style="color:#fb7185;">${s.monthExpKrw.toLocaleString()}원</div><div class="kpi-sub">도메인·툴 등</div></div>
+            <div class="kpi-card"><div class="kpi-label">이번 달 순수익</div><div class="kpi-val" style="color:#fbbf24;">${s.monthNetKrw.toLocaleString()}원</div><div class="kpi-sub">누적 ${s.totalNetKrw.toLocaleString()}원</div></div>
+          </div>
+
+          <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">■ 노랑: 일별 애드센스 수익(원 환산) &nbsp;&nbsp; ■ 빨강: 일별 지출(원)</div>
+          <canvas id="arthurChart" class="chart-canvas" width="660" height="170"></canvas>
+          <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
+            <button type="button" class="pixel-btn sm gold" onclick="copyArthurPromptWithData()">손익 자동 채워 아더 정산 요청 (우측 창)</button>
+          </div>
+          ${getMetricsFormHtml('arthur')}
+        </div>
+      `;
+
+      const financeSeriesData = recs.slice(-14).map(r => ({
+        date: r.date,
+        revKrw: Math.round(r.revenueUsd * metricsCache.fxRate),
+        expKrw: r.expenseKrw
+      }));
+      drawMultiLineChart('arthurChart', financeSeriesData, [
+        { key: 'revKrw', color: '#fbbf24' },
+        { key: 'expKrw', color: '#fb7185' }
+      ]);
+    }
+
+    function drawMultiLineChart(canvasId, dataArr, seriesList) {
+      const c = document.getElementById(canvasId);
+      if (!c) return;
+      const g = c.getContext('2d');
+      const cw = c.width, ch = c.height;
+      g.clearRect(0, 0, cw, ch);
+      g.fillStyle = '#020617';
+      g.fillRect(0, 0, cw, ch);
+
+      if (!dataArr || dataArr.length === 0) {
+        g.fillStyle = '#64748b';
+        g.font = '12px Galmuri11, monospace';
+        g.textAlign = 'center';
+        g.fillText('아직 기록된 지표가 없습니다. 아래에서 오늘 숫자를 저장해 보세요!', cw / 2, ch / 2);
+        return;
+      }
+
+      const padL = 46, padR = 16, padT = 16, padB = 26;
+      const plotW = cw - padL - padR;
+      const plotH = ch - padT - padB;
+
+      let maxVal = 1;
+      dataArr.forEach(row => {
+        seriesList.forEach(s => { if (Number(row[s.key] || 0) > maxVal) maxVal = Number(row[s.key]); });
+      });
+
+      // Grid lines
+      g.strokeStyle = '#1e293b'; g.lineWidth = 1;
+      g.fillStyle = '#64748b'; g.font = '10px Galmuri11, monospace'; g.textAlign = 'right';
+      for (let i = 0; i <= 3; i++) {
+        const y = padT + (plotH * i) / 3;
+        g.beginPath(); g.moveTo(padL, y); g.lineTo(cw - padR, y); g.stroke();
+        const labelVal = Math.round(maxVal * (1 - i / 3));
+        g.fillText(labelVal.toLocaleString(), padL - 6, y + 3);
+      }
+
+      // X-axis date labels
+      g.textAlign = 'center';
+      const stepX = dataArr.length > 1 ? plotW / (dataArr.length - 1) : 0;
+      dataArr.forEach((row, idx) => {
+        const x = dataArr.length > 1 ? padL + idx * stepX : padL + plotW / 2;
+        if (dataArr.length <= 7 || idx % 2 === 0 || idx === dataArr.length - 1) {
+          g.fillStyle = '#94a3b8';
+          g.fillText(row.date.slice(5), x, ch - 8);
+        }
+      });
+
+      // Series lines & dots
+      seriesList.forEach(s => {
+        g.strokeStyle = s.color; g.lineWidth = 2.5;
+        g.beginPath();
+        dataArr.forEach((row, idx) => {
+          const val = Number(row[s.key] || 0);
+          const x = dataArr.length > 1 ? padL + idx * stepX : padL + plotW / 2;
+          const y = padT + plotH - (val / maxVal) * plotH;
+          if (idx === 0) g.moveTo(x, y); else g.lineTo(x, y);
+        });
+        g.stroke();
+
+        dataArr.forEach((row, idx) => {
+          const val = Number(row[s.key] || 0);
+          const x = dataArr.length > 1 ? padL + idx * stepX : padL + plotW / 2;
+          const y = padT + plotH - (val / maxVal) * plotH;
+          g.fillStyle = s.color;
+          g.fillRect(x - 3, y - 3, 6, 6);
+        });
+      });
+    }
+
+    function copyClaraPromptWithData() {
+      const recent = (metricsCache.records || []).slice(-7);
+      const lines = recent.map(r => `- ${r.date}: 네이버조회 ${r.naverViews} / 브릿지읽음 ${r.bridgeReads} / 애드센스PV ${r.adsensePv} / 수익 $${r.revenueUsd} ${r.memo ? '(' + r.memo + ')' : ''}`).join('\n');
+      const prompt = `구글 드라이브의 'Adsense 현황 리포트'를 참고해서 아래 최근 일간 지표 추이(네이버 조회수·브릿지 읽음·애드센스 PV/수익)를 분석해 줘. 지금 전환 누수가 어디서 발생하는지 냉정하게 진단하고, 바로 적용할 개선 액션 1가지만 딱 제시해 줘.\n\n[최근 기록 데이터]\n${lines || '(기록 없음)'}`;
+      copyPrompt(prompt, true);
+    }
+
+    function copyArthurPromptWithData() {
+      const s = metricsCache.summary || { monthRevUsd: 0, monthRevKrw: 0, monthExpKrw: 0, monthNetKrw: 0, totalNetKrw: 0 };
+      const prompt = `구글 드라이브의 'Adsense 현황 리포트'와 아래 최신 손익 집계(${metricsCache.currentMonth})를 기준으로 현재 프로젝트의 손익 상태, 월 200만 원 목표 대비 진척도, 그리고 지금 유료 툴·광고 예산 투입 여부(또는 0원 유지)를 냉정하게 판단해 줘.\n\n[이번 달 손익 요약]\n- 수익: $${s.monthRevUsd} (약 ${s.monthRevKrw.toLocaleString()}원)\n- 지출: ${s.monthExpKrw.toLocaleString()}원\n- 월 순수익: ${s.monthNetKrw.toLocaleString()}원 (누적 순수익: ${s.totalNetKrw.toLocaleString()}원)`;
+      copyPrompt(prompt, true);
+    }
+
+    // =========================================================================
+    // 4. PHASE 3: JASON & MICHAEL
+    // =========================================================================
+    let kwMineState = { rootsText: '', mustText: '', running: false, lastSummary: '', results: [] };
+
+    function renderJasonPanel() {
+      const wrap = document.getElementById('modalSpecial');
+      if (!wrap) return;
+      if (!isBackendReady()) {
+        wrap.innerHTML = `<div class="live-panel teal-border" style="color:#fde68a; font-size:12px;">
+          먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.
+          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div>
+        </div>`;
+        return;
+      }
       const resCount = kwMineState.results.length;
       wrap.innerHTML = `
         <div class="live-panel teal-border">
@@ -796,61 +1056,44 @@
             ${resCount > 0 ? `<button type="button" class="pixel-btn gold" onclick="openNpc('michael')">미카엘에게 검수/장전 넘기기 (${resCount}건) →</button>` : ''}
           </div>
           ${kwMineState.lastSummary ? `<div style="margin-top:10px; font-size:11.5px; color:#6ee7b7; background:#020617; padding:8px; border:1px solid #14b8a6;">${escapeHtml(kwMineState.lastSummary)}</div>` : ''}
-        </div>
-      `;
+        </div>`;
     }
 
     async function runJasonMining() {
-      const rootsEl = document.getElementById('jasonRootsInput');
-      const mustEl = document.getElementById('jasonMustInput');
+      const rootsEl = document.getElementById('jasonRootsInput'), mustEl = document.getElementById('jasonMustInput');
       kwMineState.rootsText = rootsEl ? rootsEl.value.trim() : '';
       kwMineState.mustText = mustEl ? mustEl.value.trim() : '';
-
-      if (!kwMineState.rootsText) {
-        showToast('뿌리 키워드를 1~2개 입력해 주세요!');
-        return;
-      }
+      if (!kwMineState.rootsText) { showToast('뿌리 키워드를 1~2개 입력해 주세요!'); return; }
 
       kwMineState.running = true;
       kwMineState.lastSummary = '네이버 자동완성 + 검색광고 + 블로그 API + Airtable 중복 제외 실행 중...';
       renderJasonPanel();
 
       try {
-        const data = await callHqApi('mine_keywords', {
-          roots: kwMineState.rootsText,
-          mustInclude: kwMineState.mustText
-        });
+        const data = await callHqApi('mine_keywords', { roots: kwMineState.rootsText, mustInclude: kwMineState.mustText });
         kwMineState.results = data.results || [];
         kwMineState.lastSummary = `채굴 완료! [${data.rootsUsed.join(', ')}] 분석 ${data.analyzedCount}건 (중복 자동 제외 ${data.skippedDuplicates}건 · 75점↑ 자동 체크 ${data.autoCheckedCount}건)`;
         kwMineState.running = false;
-        kwSteps.s2 = true;
-        saveJson('junes_hq_kw_steps_v1', kwSteps);
+        kwSteps.s2 = true; saveJson('junes_hq_kw_steps_v1', kwSteps);
         renderJasonPanel();
         showToast(`채굴 완료! 미카엘에게 ${kwMineState.results.length}건 전달 준비됨`);
       } catch (err) {
-        kwMineState.running = false;
-        kwMineState.lastSummary = '채굴 실패: ' + err.message;
-        renderJasonPanel();
-        showToast('채굴 실패: ' + err.message);
+        kwMineState.running = false; kwMineState.lastSummary = '채굴 실패: ' + err.message;
+        renderJasonPanel(); showToast('채굴 실패: ' + err.message);
       }
     }
 
     function renderMichaelPanel() {
       const wrap = document.getElementById('modalSpecial');
       if (!wrap) return;
-
       const list = kwMineState.results || [];
       if (list.length === 0) {
-        wrap.innerHTML = `
-          <div class="live-panel teal-border" style="font-size:12px; color:#cbd5e1;">
-            아직 제이슨에게 넘어온 채굴 결과가 없습니다. 먼저 제이슨에게 원격 채굴을 지시해 주세요!
-            <div style="margin-top:8px;">
-              <button type="button" class="pixel-btn sm teal" onclick="openNpc('jason')">← 제이슨 호출 (원격 채굴)</button>
-            </div>
-          </div>`;
+        wrap.innerHTML = `<div class="live-panel teal-border" style="font-size:12px; color:#cbd5e1;">
+          아직 제이슨에게 넘어온 채굴 결과가 없습니다. 먼저 제이슨에게 원격 채굴을 지시해 주세요!
+          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm teal" onclick="openNpc('jason')">← 제이슨 호출 (원격 채굴)</button></div>
+        </div>`;
         return;
       }
-
       const selectedCnt = list.filter(x => x.checked).length;
       const rowsHtml = list.map((item, idx) => `
         <tr class="${item.score >= 75 ? 'hi-score' : ''}">
@@ -862,15 +1105,12 @@
           <td>${item.top3Gap}/3</td>
           <td>${item.saturation}</td>
           <td><a href="${escapeHtml(item.mobileUrl)}" target="_blank" rel="noopener" class="pixel-btn sm">모바일 ↗</a></td>
-        </tr>
-      `).join('');
+        </tr>`).join('');
 
       wrap.innerHTML = `
         <div class="live-panel teal-border">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-            <div style="font-size:12px; color:#99f6e4;">
-              채굴 후보 <strong>${list.length}건</strong> · 현재 선택 <strong style="color:#fde68a;">${selectedCnt}건</strong>
-            </div>
+            <div style="font-size:12px; color:#99f6e4;">채굴 후보 <strong>${list.length}건</strong> · 현재 선택 <strong style="color:#fde68a;">${selectedCnt}건</strong></div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button type="button" class="pixel-btn sm" onclick="openNpc('jason')">← 추가 채굴</button>
               <button type="button" class="pixel-btn sm emerald" id="michaelPushBtn" onclick="pushSelectedToAirtable()">선택 ${selectedCnt}건 Airtable 전송</button>
@@ -878,51 +1118,34 @@
           </div>
           <div class="mine-table-wrap">
             <table class="mine-table">
-              <thead>
-                <tr>
-                  <th>선택</th><th>키워드</th><th>빈집점수</th><th>월검색량</th><th>30일제목</th><th>상위3빈틈</th><th>포화도</th><th>검수</th>
-                </tr>
-              </thead>
+              <thead><tr><th>선택</th><th>키워드</th><th>빈집점수</th><th>월검색량</th><th>30일제목</th><th>상위3빈틈</th><th>포화도</th><th>검수</th></tr></thead>
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
     function toggleMineCheck(idx, checked) {
-      if (kwMineState.results[idx]) {
-        kwMineState.results[idx].checked = checked;
-        renderMichaelPanel();
-      }
+      if (kwMineState.results[idx]) { kwMineState.results[idx].checked = checked; renderMichaelPanel(); }
     }
 
     async function pushSelectedToAirtable() {
       const selected = kwMineState.results.filter(x => x.checked).map(x => x.keyword);
-      if (selected.length === 0) {
-        showToast('전송할 키워드를 1개 이상 선택해 주세요!');
-        return;
-      }
+      if (selected.length === 0) { showToast('전송할 키워드를 1개 이상 선택해 주세요!'); return; }
       const btn = document.getElementById('michaelPushBtn');
       if (btn) { btn.disabled = true; btn.textContent = 'Airtable 전송 중...'; }
-
       try {
         const res = await callHqApi('push_airtable_keywords', { keywords: selected });
-        kwSteps.s3 = true;
-        saveJson('junes_hq_kw_steps_v1', kwSteps);
-        ethanCache.loaded = false; // 에단 대기열 자동 갱신 트리거
+        kwSteps.s3 = true; saveJson('junes_hq_kw_steps_v1', kwSteps);
+        ethanCache.loaded = false;
         showToast(res.message || `${res.pushedCount}건 전송 완료!`);
-        // 전송한 항목 체크 해제
         kwMineState.results.forEach(x => { if (selected.includes(x.keyword)) x.checked = false; });
         renderMichaelPanel();
-      } catch (err) {
-        showToast('전송 실패: ' + err.message);
-        renderMichaelPanel();
-      }
+      } catch (err) { showToast('전송 실패: ' + err.message); renderMichaelPanel(); }
     }
 
     // =========================================================================
-    // 4. PHASE 2: ETHAN LIVE PANEL (Airtable + Make + Embedded Image Tool)
+    // 5. PHASE 2: ETHAN LIVE PANEL
     // =========================================================================
     let ethanCache = { standby: [], recentDone: [], tab: 'standby', loaded: false };
     let activeDraft = { keyword: '', text: '' };
@@ -953,8 +1176,7 @@
               ${ethanCache.tab === 'standby' ? `<button type="button" class="pixel-btn sm gold" onclick="runMakeForRecord('${escapeHtml(item.id)}', '${escapeHtml(item.keyword)}')">Make 실행</button>` : ''}
               <button type="button" class="pixel-btn sm emerald" onclick="fetchDraftForRecord('${escapeHtml(item.id)}')">초안 보기</button>
             </div>
-          </div>
-        `).join('');
+          </div>`).join('');
       }
 
       const draftBoxHtml = activeDraft.text ? `
@@ -993,14 +1215,10 @@
       ethanCache.loaded = false; renderEthanPanel();
       try {
         const data = await callHqApi('get_airtable_queue');
-        ethanCache.standby = data.standby || [];
-        ethanCache.recentDone = data.recentDone || [];
+        ethanCache.standby = data.standby || []; ethanCache.recentDone = data.recentDone || [];
         ethanCache.loaded = true; renderEthanPanel();
         showToast(`Airtable 동기화 완료 (Stand by ${ethanCache.standby.length}건)`);
-      } catch (err) {
-        ethanCache.loaded = true; renderEthanPanel();
-        showToast('대기열 조회 실패: ' + err.message);
-      }
+      } catch (err) { ethanCache.loaded = true; renderEthanPanel(); showToast('대기열 조회 실패: ' + err.message); }
     }
 
     async function runMakeForRecord(recordId, keyword) {
@@ -1016,13 +1234,9 @@
       showToast('Airtable에서 초안을 불러오는 중...');
       try {
         const res = await callHqApi('get_record_draft', { recordId: recordId });
-        if (!res.draft || !res.draft.trim()) {
-          showToast('아직 초안이 비어 있습니다. Make 완료까지 20~30초 후 다시 눌러주세요!');
-          return;
-        }
+        if (!res.draft || !res.draft.trim()) { showToast('아직 초안이 비어 있습니다. 20~30초 후 다시 눌러주세요!'); return; }
         activeDraft = { keyword: res.keyword, text: res.draft };
-        renderEthanPanel();
-        showToast('초안 로드 완료! [팩트체크+초안 복사]를 누르세요.');
+        renderEthanPanel(); showToast('초안 로드 완료! [팩트체크+초안 복사]를 누르세요.');
       } catch (err) { showToast('초안 조회 실패: ' + err.message); }
     }
 
@@ -1031,10 +1245,10 @@
     }
 
     // =========================================================================
-    // 5. DAILY QUESTS & PIPELINE STATE
+    // 6. DAILY QUESTS & PIPELINE STATE
     // =========================================================================
     const DEFAULT_QUESTS = [
-      { id: 'q1', text: '① 비서실 출근 브리핑 & ② 전략분석팀 지표 3분 점검', done: false },
+      { id: 'q1', text: '① 비서실 출근 브리핑 & ② 클라라 지표 기록', done: false },
       { id: 'q2', text: '④ 에단: 네이버 1편 발행 (Make + 팩트체크 + 이미지)', done: false },
       { id: 'q3', text: '④ 에단: 네이버 2편 예약 (교차 주제 · 4시간+ 간격)', done: false },
       { id: 'q4', text: '① 비서실 퇴근 마감 (3종 문서 업데이트)', done: false }
@@ -1054,7 +1268,6 @@
       const sideTag = document.getElementById('sideMeetingTag');
       txt.textContent = MEETING_STATUS.label;
       if (MEETING_STATUS.isToday) { btn.classList.add('alert'); sideTag.textContent = '오늘 회의!'; sideTag.style.color = '#fca5a5'; }
-      else { sideTag.textContent = `D-${MEETING_STATUS.dDay}`; }
     }
 
     function renderQuests() {
@@ -1080,7 +1293,7 @@
     }
 
     // =========================================================================
-    // 6. PORTRAIT & MODAL HANDLERS
+    // 7. PORTRAIT & MODAL HANDLERS
     // =========================================================================
     function drawPortrait(sprite) {
       const pCanvas = document.getElementById('portraitCanvas');
@@ -1116,6 +1329,7 @@
     function openNpc(npcId) {
       const npc = NPCS[npcId];
       if (!npc) return;
+      activeNpcId = npcId;
 
       player.x = npc.pos.x;
       player.y = Math.min(H - 34, npc.pos.y + 42);
@@ -1138,6 +1352,12 @@
             </div>
             <button type="button" class="pixel-btn primary" onclick="openGeminiDocked()">우측 대화창 열기</button>
           </div>`;
+      } else if (npc.isClaraLive) {
+        renderClaraPanel();
+        if (isBackendReady() && !metricsCache.loaded) loadMetricsData('clara');
+      } else if (npc.isArthurLive) {
+        renderArthurPanel();
+        if (isBackendReady() && !metricsCache.loaded) loadMetricsData('arthur');
       } else if (npc.isStrategyLead) {
         specialWrap.innerHTML = `
           <div class="meeting-banner ${MEETING_STATUS.isToday ? 'today' : ''}">
@@ -1230,6 +1450,7 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove('open');
+      if (id === 'npcModal') activeNpcId = null;
       isModalOpen = ['npcModal', 'settingsModal', 'imgToolModal'].some(m => document.getElementById(m).classList.contains('open'));
     }
 
@@ -1261,7 +1482,7 @@
     }
 
     // =========================================================================
-    // 7. 2D PIXEL RPG ENGINE
+    // 8. 2D PIXEL RPG ENGINE
     // =========================================================================
     const canvas = document.getElementById('hqCanvas');
     const ctx = canvas.getContext('2d');
