@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JunesStory HQ v1.2 — 2D 가상 오피스</title>
+  <title>JunesStory HQ v1.3 — 2D 가상 오피스 (Phase 2)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
   <style>
     :root {
@@ -46,7 +46,7 @@
     /* Top HUD */
     .hud {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -92,6 +92,31 @@
       50% { box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.25); }
     }
 
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      background: #1e293b;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+    .conn-pill.connected {
+      background: #064e3b;
+      border-color: #34d399;
+      color: #d1fae5;
+    }
+    .conn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+    .conn-pill.connected .conn-dot { background: #34d399; }
+
     .xp-wrap {
       display: flex;
       align-items: center;
@@ -102,7 +127,7 @@
       font-size: 12px;
     }
     .xp-track {
-      width: 84px;
+      width: 78px;
       height: 12px;
       background: #020617;
       border: 2px solid var(--border);
@@ -133,6 +158,7 @@
     }
     .pixel-btn:hover { background: #475569; }
     .pixel-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #020617; }
+    .pixel-btn.sm { font-size: 11px; padding: 4px 8px; }
     .pixel-btn.primary { background: #4f46e5; border-color: #a5b4fc; }
     .pixel-btn.primary:hover { background: #4338ca; }
     .pixel-btn.gold { background: #d97706; border-color: #fde68a; color: #fff; }
@@ -141,6 +167,8 @@
     .pixel-btn.emerald:hover { background: #047857; }
     .pixel-btn.teal { background: #0f766e; border-color: #5eead4; }
     .pixel-btn.teal:hover { background: #115e59; }
+    .pixel-btn.danger { background: #991b1b; border-color: #fca5a5; }
+    .pixel-btn.danger:hover { background: #7f1d1d; }
     .pixel-btn.disabled {
       background: #1e293b;
       border-color: #475569;
@@ -152,7 +180,7 @@
     /* Main Layout */
     .workspace {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
       display: grid;
       grid-template-columns: 1fr 290px;
       gap: 12px;
@@ -221,6 +249,7 @@
     }
     .dept-btn:hover { border-color: var(--gold); background: #1e293b; }
     .dept-btn.secretary { border-color: #818cf8; background: #1e1b4b; }
+    .dept-btn.content-live { border-color: #38bdf8; background: #0c233c; }
     .dept-tag { font-size: 10px; color: var(--muted); }
 
     .sub-team-box {
@@ -233,7 +262,6 @@
     }
     .sub-team-box.strategy { border-color: #3b82f6; }
     .sub-team-box.keyword { border-color: #14b8a6; }
-
     .sub-team-head {
       font-size: 11px;
       font-weight: 700;
@@ -242,11 +270,7 @@
       align-items: center;
       margin-bottom: 1px;
     }
-    .sub-member-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-    }
+    .sub-member-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
     .member-btn {
       font-size: 11px;
       padding: 5px 7px;
@@ -284,11 +308,11 @@
     }
     .quest-item.done span { text-decoration: line-through; color: var(--muted); }
 
-    /* RPG Modal */
+    /* RPG Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.8);
+      background: rgba(2, 6, 23, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -298,13 +322,19 @@
     .modal-backdrop.open { display: flex; }
     .modal-box {
       width: 100%;
-      max-width: 650px;
+      max-width: 680px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 16px;
       background: #0f172a;
       border: 4px solid #e2e8f0;
       box-shadow: 0 8px 0 #020617;
+    }
+    .modal-box.wide {
+      max-width: 1040px;
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
     }
     .modal-header {
       display: flex;
@@ -373,6 +403,89 @@
       background: #7f1d1d;
       border-color: #fca5a5;
       color: #fef2f2;
+    }
+
+    /* Phase 2: Ethan Live Automation Panel */
+    .ethan-panel {
+      background: #0b1322;
+      border: 2px solid #38bdf8;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .ethan-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tab-row { display: flex; gap: 6px; }
+    .tab-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      background: #1e293b;
+      color: #94a3b8;
+      border: 2px solid #475569;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #7dd3fc;
+    }
+
+    .queue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .queue-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #111827;
+      border: 2px solid #334155;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .queue-kw { font-weight: 700; color: #f8fafc; }
+    .queue-meta { font-size: 10px; color: #94a3b8; margin-top: 2px; }
+
+    .draft-viewer {
+      margin-top: 10px;
+      background: #020617;
+      border: 2px solid #34d399;
+      padding: 10px;
+    }
+    .draft-viewer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .draft-text {
+      width: 100%;
+      min-height: 140px;
+      max-height: 240px;
+      background: #0f172a;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 8px;
+      font-family: inherit;
+      font-size: 11.5px;
+      line-height: 1.55;
+      resize: vertical;
+      user-select: text;
     }
 
     .pipeline-panel {
@@ -445,6 +558,29 @@
       margin: 0;
     }
 
+    /* Settings Input */
+    .form-group { margin-bottom: 12px; }
+    .form-label { display: block; font-size: 12px; color: #cbd5e1; margin-bottom: 5px; font-weight: 700; }
+    .form-input {
+      width: 100%;
+      padding: 8px 10px;
+      background: #020617;
+      border: 2px solid var(--border);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 12px;
+      user-select: text;
+    }
+    .form-input:focus { outline: none; border-color: var(--sky); }
+
+    /* Embedded Image Tool Iframe */
+    iframe#imgToolFrame {
+      flex: 1;
+      width: 100%;
+      border: 2px solid var(--border);
+      background: #ffffff;
+    }
+
     #toast {
       position: fixed;
       bottom: 20px;
@@ -460,7 +596,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s ease;
-      z-index: 100;
+      z-index: 200;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
@@ -475,23 +611,27 @@
   <!-- TOP HUD -->
   <header class="hud pixel-box">
     <div class="brand">
-      <div class="brand-badge">HQ v1.2</div>
+      <div class="brand-badge">HQ v1.3</div>
       <div>
         <div class="brand-title">JUNESSTORY 가상 오피스</div>
-        <div class="brand-sub">일일 동선 최적화: ① 비서실 → ② 전략분석팀 → ③ 키워드 발굴팀 → ④ 컨텐트 발행 팀</div>
+        <div class="brand-sub">Phase 2 가동: 에단(Airtable · Make · 이미지 생성기 내장)</div>
       </div>
     </div>
 
     <div class="hud-right">
+      <button type="button" id="connHudBtn" class="conn-pill" onclick="openSettingsModal()">
+        <span class="conn-dot"></span>
+        <span id="connHudText">백엔드 미연결</span>
+      </button>
       <button type="button" id="meetingHudBtn" class="meeting-pill" onclick="openNpc('sophia')">
         <span id="meetingHudText">정기회의 계산 중...</span>
       </button>
       <div class="xp-wrap">
-        <span>오늘 진도</span>
+        <span>진도</span>
         <div class="xp-track"><div id="xpFill" class="xp-fill"></div></div>
         <strong id="xpText" style="color: var(--emerald);">0/4</strong>
       </div>
-      <button type="button" class="pixel-btn primary" onclick="openGeminiDocked()">우측 비서창 열기</button>
+      <button type="button" class="pixel-btn primary" onclick="openGeminiDocked()">우측 비서창</button>
     </div>
   </header>
 
@@ -505,12 +645,12 @@
           PC 이동: <span class="key-cap">W</span><span class="key-cap">A</span><span class="key-cap">S</span><span class="key-cap">D</span> 또는 <span class="key-cap">방향키</span> · 말걸기: <span class="key-cap">Space</span>
         </div>
         <div>
-          빠른 실행: <strong>맵 위 NPC 클릭/터치</strong> · 우측 도킹 창은 팝업 허용 1회 필요
+          빠른 실행: <strong>맵 위 NPC 클릭</strong> · 상단 [백엔드 미연결] 눌러 PIN 연결
         </div>
       </div>
     </section>
 
-    <!-- RIGHT: QUICK JUMP (작업 순서대로 정렬) & DAILY QUESTS -->
+    <!-- RIGHT: QUICK JUMP & DAILY QUESTS -->
     <aside class="sidebar">
       <div class="side-card pixel-box">
         <h2 class="side-title">
@@ -518,13 +658,11 @@
           <span style="font-size:10px; color:var(--muted);">1→4</span>
         </h2>
         <div class="dept-list">
-          <!-- ① 개인 비서 -->
           <button type="button" class="pixel-btn dept-btn secretary" onclick="openNpc('gemini')">
             <span>① 제미나이 (개인 비서)</span>
             <span class="dept-tag" style="color:#c7d2fe;">출근 · 퇴근</span>
           </button>
 
-          <!-- ② 전략분석팀 (3인) -->
           <div class="sub-team-box strategy">
             <div class="sub-team-head" style="color:#93c5fd;">
               <span>② 전략분석팀 (3인)</span>
@@ -546,11 +684,10 @@
             </div>
           </div>
 
-          <!-- ③ 키워드 발굴팀 (4인) -->
           <div class="sub-team-box keyword">
             <div class="sub-team-head" style="color:#5eead4;">
               <span>③ 키워드 발굴팀 (4인)</span>
-              <span style="font-size:9px; color:#99f6e4;">Level 1</span>
+              <span style="font-size:9px; color:#99f6e4;">Phase 3 예정</span>
             </div>
             <div class="sub-member-grid">
               <button type="button" class="pixel-btn member-btn lead" onclick="openNpc('ryan')">
@@ -572,10 +709,9 @@
             </div>
           </div>
 
-          <!-- ④ 컨텐트 발행 팀 -->
-          <button type="button" class="pixel-btn dept-btn" onclick="openNpc('ethan')">
+          <button type="button" class="pixel-btn dept-btn content-live" onclick="openNpc('ethan')">
             <span>④ 에단 (발행 매니저)</span>
-            <span class="dept-tag">컨텐트 발행</span>
+            <span class="dept-tag" style="color:#7dd3fc;">자동화 LIVE</span>
           </button>
         </div>
       </div>
@@ -591,7 +727,7 @@
   </main>
 
   <!-- RPG NPC MODAL -->
-  <div id="npcModal" class="modal-backdrop" onclick="handleBackdropClick(event)">
+  <div id="npcModal" class="modal-backdrop" onclick="handleBackdropClick(event, 'npcModal')">
     <div class="modal-box">
       <div class="modal-header">
         <div class="npc-id">
@@ -601,7 +737,7 @@
             <div id="modalRole" class="npc-role">부서 역할</div>
           </div>
         </div>
-        <button type="button" class="pixel-btn" onclick="closeModal()">닫기 (ESC)</button>
+        <button type="button" class="pixel-btn" onclick="closeModal('npcModal')">닫기 (ESC)</button>
       </div>
 
       <div id="modalDialogue" class="dialogue-box"></div>
@@ -619,17 +755,167 @@
     </div>
   </div>
 
+  <!-- BACKEND SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop" onclick="handleBackdropClick(event, 'settingsModal')">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-header">
+        <div>
+          <div class="npc-name">HQ 중앙 백엔드 연결 설정</div>
+          <div class="npc-role">GitHub 코드에는 키를 저장하지 않고, 현재 브라우저에만 안전하게 보관합니다.</div>
+        </div>
+        <button type="button" class="pixel-btn" onclick="closeModal('settingsModal')">닫기</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="apiUrlInput">Apps Script 웹 앱 URL (.../exec)</label>
+        <input id="apiUrlInput" type="text" class="form-input" placeholder="https://script.google.com/macros/s/.../exec" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="apiPinInput">접속 비밀번호 (HQ_ACCESS_KEY)</label>
+        <input id="apiPinInput" type="password" class="form-input" placeholder="Apps Script에 설정한 PIN 입력" />
+      </div>
+
+      <div id="settingsStatus" style="font-size:11.5px; color:#94a3b8; margin-bottom:12px;"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
+        <button type="button" class="pixel-btn emerald" onclick="testAndSaveBackend()">연결 테스트 &amp; 저장</button>
+        <button type="button" class="pixel-btn danger" onclick="clearBackendConfig()">공용 PC 로그아웃 (초기화)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMBEDDED IMAGE TOOL MODAL -->
+  <div id="imgToolModal" class="modal-backdrop" onclick="handleBackdropClick(event, 'imgToolModal')">
+    <div class="modal-box wide">
+      <div class="modal-header" style="margin-bottom:8px;">
+        <div>
+          <div class="npc-name">매거진 이미지 생성기 (게임 내장 팝업)</div>
+          <div class="npc-role">우측 Gemini 창에서 받은 이미지 블록을 바로 붙여넣고 2장 저장하세요.</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <a href="https://tlswnsgml1021-create.github.io/junes-img-tool/" target="_blank" rel="noopener" class="pixel-btn sm">새 탭으로 열기</a>
+          <button type="button" class="pixel-btn sm" onclick="closeModal('imgToolModal')">닫기 (ESC)</button>
+        </div>
+      </div>
+      <iframe id="imgToolFrame" src="about:blank" title="JunesStory Image Tool"></iframe>
+    </div>
+  </div>
+
   <div id="toast">복사되었습니다!</div>
 
   <script>
     // =========================================================================
-    // 0. REGULAR MEETING TRACKER (매월 1일 · 15일 자동 감지)
+    // 0. BACKEND API CLIENT (Apps Script Web App + PIN Auth)
+    // =========================================================================
+    const CFG_KEY = 'junes_hq_backend_cfg_v1';
+    let backendCfg = loadJson(CFG_KEY, { url: '', pin: '' });
+
+    function isBackendReady() {
+      return Boolean(backendCfg && backendCfg.url && backendCfg.pin);
+    }
+
+    function updateConnHud() {
+      const btn = document.getElementById('connHudBtn');
+      const txt = document.getElementById('connHudText');
+      if (isBackendReady()) {
+        btn.classList.add('connected');
+        txt.textContent = '백엔드 연결됨';
+      } else {
+        btn.classList.remove('connected');
+        txt.textContent = '백엔드 미연결';
+      }
+    }
+
+    async function callHqApi(action, extraPayload) {
+      if (!isBackendReady()) {
+        throw new Error('먼저 상단 [백엔드 미연결] 버튼을 눌러 웹 앱 URL과 PIN을 연결해 주세요.');
+      }
+      const payload = Object.assign({ action: action, pin: backendCfg.pin }, extraPayload || {});
+      // text/plain 사용으로 Apps Script CORS Preflight(OPTIONS) 우회
+      const res = await fetch(backendCfg.url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        throw new Error(data.error || '알 수 없는 서버 오류');
+      }
+      return data;
+    }
+
+    function openSettingsModal() {
+      document.getElementById('apiUrlInput').value = backendCfg.url || '';
+      document.getElementById('apiPinInput').value = backendCfg.pin || '';
+      document.getElementById('settingsStatus').textContent = isBackendReady()
+        ? '현재 연결 정보가 브라우저에 저장되어 있습니다.'
+        : '웹 앱 URL과 PIN을 입력한 뒤 [연결 테스트 & 저장]을 눌러주세요.';
+      document.getElementById('settingsModal').classList.add('open');
+      isModalOpen = true;
+    }
+
+    async function testAndSaveBackend() {
+      const url = document.getElementById('apiUrlInput').value.trim();
+      const pin = document.getElementById('apiPinInput').value.trim();
+      const statusEl = document.getElementById('settingsStatus');
+
+      if (!url.startsWith('https://script.google.com/')) {
+        statusEl.style.color = '#fca5a5';
+        statusEl.textContent = '올바른 Apps Script 웹 앱 URL(https://script.google.com/...)을 입력해 주세요.';
+        return;
+      }
+      if (!pin) {
+        statusEl.style.color = '#fca5a5';
+        statusEl.textContent = '접속 비밀번호(PIN)를 입력해 주세요.';
+        return;
+      }
+
+      statusEl.style.color = '#fde68a';
+      statusEl.textContent = '중앙 백엔드와 통신 테스트 중...';
+
+      const prev = Object.assign({}, backendCfg);
+      backendCfg = { url: url, pin: pin };
+      try {
+        const data = await callHqApi('ping');
+        saveJson(CFG_KEY, backendCfg);
+        updateConnHud();
+        statusEl.style.color = '#6ee7b7';
+        statusEl.textContent = `연결 성공! (${data.version})`;
+        showToast('HQ 중앙 백엔드 연결 완료!');
+      } catch (err) {
+        backendCfg = prev;
+        updateConnHud();
+        statusEl.style.color = '#fca5a5';
+        statusEl.textContent = '연결 실패: ' + err.message;
+      }
+    }
+
+    function clearBackendConfig() {
+      backendCfg = { url: '', pin: '' };
+      try { localStorage.removeItem(CFG_KEY); } catch (e) {}
+      document.getElementById('apiUrlInput').value = '';
+      document.getElementById('apiPinInput').value = '';
+      document.getElementById('settingsStatus').style.color = '#94a3b8';
+      document.getElementById('settingsStatus').textContent = '브라우저에 저장된 연결 정보를 모두 삭제했습니다.';
+      updateConnHud();
+      showToast('백엔드 연결 정보를 초기화했습니다.');
+    }
+
+    function openImgToolModal() {
+      const frame = document.getElementById('imgToolFrame');
+      if (frame.src === 'about:blank') {
+        frame.src = 'https://tlswnsgml1021-create.github.io/junes-img-tool/';
+      }
+      document.getElementById('imgToolModal').classList.add('open');
+      isModalOpen = true;
+    }
+
+    // =========================================================================
+    // 1. REGULAR MEETING TRACKER (매월 1일 · 15일 자동 감지)
     // =========================================================================
     function getMeetingStatus() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = now.getMonth(); // 0-indexed
-      const d = now.getDate();
+      const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
 
       if (d === 1 || d === 15) {
         return {
@@ -648,9 +934,7 @@
         targetDate = new Date(y, m + 1, 1);
         targetText = `${targetDate.getMonth() + 1}월 1일`;
       }
-
-      const todayStart = new Date(y, m, d);
-      const diffDays = Math.round((targetDate.getTime() - todayStart.getTime()) / (1000 * 60 * 60 * 24));
+      const diffDays = Math.round((targetDate.getTime() - new Date(y, m, d).getTime()) / 86400000);
       return {
         isToday: false,
         dDay: diffDays,
@@ -658,27 +942,22 @@
         detail: `다음 정기 전략기획팀 회의는 ${targetText} (D-${diffDays})입니다. 평상시에는 새 안건이나 지표 이상이 있을 때만 수시 회의를 여세요.`
       };
     }
-
     const MEETING_STATUS = getMeetingStatus();
 
     // =========================================================================
-    // 1. RIGHT-DOCKED GEMINI POPUP WINDOW (메인 화면 유지 + 우측 대화창)
+    // 2. RIGHT-DOCKED GEMINI POPUP WINDOW
     // =========================================================================
     let geminiPopupRef = null;
-
     function openGeminiDocked() {
       const width = Math.min(460, Math.floor(window.screen.availWidth * 0.36));
       const height = Math.max(600, window.screen.availHeight - 60);
       const left = Math.max(0, window.screen.availWidth - width - 10);
-      const top = 24;
-      const features = `popup=yes,width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`;
+      const features = `popup=yes,width=${width},height=${height},left=${left},top=24,resizable=yes,scrollbars=yes`;
 
       if (geminiPopupRef && !geminiPopupRef.closed) {
         geminiPopupRef.focus();
-        showToast('열려 있는 우측 비서(Gemini) 창을 앞으로 가져왔습니다.');
         return;
       }
-
       geminiPopupRef = window.open('https://gemini.google.com/app', 'JunesStoryGeminiDock', features);
       if (!geminiPopupRef) {
         showToast('브라우저에서 팝업 차단을 해제한 뒤 다시 눌러주세요!');
@@ -688,107 +967,36 @@
     }
 
     // =========================================================================
-    // 2. ROOM DEFINITIONS (매일 작업 순서 ①→②→③→④)
+    // 3. ROOMS & NPCS
     // =========================================================================
     const ROOMS = [
-      {
-        id: 'secretary',
-        name: '① 개인 비서실',
-        accent: '#818cf8',
-        rect: { x: 20, y: 20, w: 220, h: 200 },
-        floorColor: '#1e1b4b',
-        tileAlt: '#26225c'
-      },
-      {
-        id: 'strategy',
-        name: '② 전략분석팀 (3인)',
-        accent: '#60a5fa',
-        rect: { x: 276, y: 20, w: 464, h: 200 },
-        floorColor: '#172554',
-        tileAlt: '#1e2f69'
-      },
-      {
-        id: 'keyword',
-        name: '③ 키워드 발굴팀 (4인 · Lv.1)',
-        accent: '#2dd4bf',
-        rect: { x: 20, y: 260, w: 420, h: 220 },
-        floorColor: '#163036',
-        tileAlt: '#1b3a41'
-      },
-      {
-        id: 'content',
-        name: '④ 컨텐트 발행 팀',
-        accent: '#38bdf8',
-        rect: { x: 476, y: 260, w: 264, h: 220 },
-        floorColor: '#1e293b',
-        tileAlt: '#263449'
-      }
+      { id: 'secretary', name: '① 개인 비서실', accent: '#818cf8', rect: { x: 20, y: 20, w: 220, h: 200 }, floorColor: '#1e1b4b', tileAlt: '#26225c' },
+      { id: 'strategy', name: '② 전략분석팀 (3인)', accent: '#60a5fa', rect: { x: 276, y: 20, w: 464, h: 200 }, floorColor: '#172554', tileAlt: '#1e2f69' },
+      { id: 'keyword', name: '③ 키워드 발굴팀 (4인)', accent: '#2dd4bf', rect: { x: 20, y: 260, w: 420, h: 220 }, floorColor: '#163036', tileAlt: '#1b3a41' },
+      { id: 'content', name: '④ 컨텐트 발행 팀 (LIVE)', accent: '#38bdf8', rect: { x: 476, y: 260, w: 264, h: 220 }, floorColor: '#0c233c', tileAlt: '#112e4f' }
     ];
 
-    // =========================================================================
-    // 3. NPC DEFINITIONS (이모티콘 0개 · 팀별 통일 유니폼 + 개별 생김새)
-    // =========================================================================
+    const RULE03_PREFIX = `[RULE-03 강제] 아래 Make v3.3 네이버 초안을 받자마자 기존 지식 추정 검수 금지! 반드시 실시간 웹 검색을 최우선 실행해 최신 약관·금액·기간·앱 메뉴명을 1차 팩트체크해 줘.\n검증 후 ① 추천 제목, ② [확인] 태그 제거된 최종 해요체 복붙본(마크다운·외부링크 금지), ③ 브릿지 안내 문구 1줄, ④ 안전 태그 5개, ⑤ 이미지 생성기 v1.1.2 복붙 블록(카테고리/배지/제목/서브/표제목/표기준/표항목/하단팁)을 한 번에 출력해 줘.\n\n[Make 초안]:\n`;
+
     const NPCS = {
-      // ① 개인 비서 (제미나이)
       gemini: {
-        id: 'gemini',
-        roomId: 'secretary',
-        shortName: '제미나이(비서)',
-        name: '제미나이 (개인 비서)',
-        role: '개인 비서실 · 실시간 대화 · 출근/퇴근 고정 템플릿',
-        accent: '#a5b4fc',
-        pos: { x: 130, y: 120 },
-        deskWidth: 74,
-        isSecretary: true,
-        sprite: {
-          shirt: '#4f46e5',
-          trim: '#e0e7ff',
-          hair: '#312e81',
-          hairStyle: 'medium',
-          skin: '#fde68a',
-          glasses: false,
-          beard: false,
-          goggles: false,
-          headset: true,
-          epaulette: false
-        },
+        id: 'gemini', roomId: 'secretary', shortName: '제미나이(비서)',
+        name: '제미나이 (개인 비서)', role: '개인 비서실 · 실시간 대화 · 출근/퇴근 고정 템플릿',
+        accent: '#a5b4fc', pos: { x: 130, y: 120 }, deskWidth: 74, isSecretary: true,
+        sprite: { shirt: '#4f46e5', trim: '#e0e7ff', hair: '#312e81', hairStyle: 'medium', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: true, epaulette: false },
         dialogue: '준희야, 어서 와! 오른쪽에 슬림한 대화창 띄워놓고 메인 오피스 보면서 같이 일하자. 매일 쓰는 출근·퇴근 지시문도 바로 복붙할 수 있게 준비해 뒀어.',
         portals: [],
         prompts: [
-          {
-            title: '고정 템플릿 ① — 오늘의 프로젝트 작업 재개 (출근)',
-            text: `구글 드라이브의 '일일 지시사항' 파일 확인하고 그 안의 지침대로 오늘의 프로젝트 작업을 재개해줘`
-          },
-          {
-            title: '고정 템플릿 ② — 오늘 작업 내용 전체 업데이트 (퇴근)',
-            text: `오늘은 여기까지 하자, 구글 드라이브의 '일일 지시사항' 파일 확인하고 그 안의 지침대로 오늘 이루어진 모든 작업 내용을 업데이트 부탁해`
-          }
+          { title: '고정 템플릿 ① — 오늘의 프로젝트 작업 재개 (출근)', text: `구글 드라이브의 '일일 지시사항' 파일 확인하고 그 안의 지침대로 오늘의 프로젝트 작업을 재개해줘` },
+          { title: '고정 템플릿 ② — 오늘 작업 내용 전체 업데이트 (퇴근)', text: `오늘은 여기까지 하자, 구글 드라이브의 '일일 지시사항' 파일 확인하고 그 안의 지침대로 오늘 이루어진 모든 작업 내용을 업데이트 부탁해` }
         ]
       },
-
-      // ② 전략분석팀 (3인 · 통일 네이비 정장 유니폼 #1e3a8a)
       clara: {
-        id: 'clara',
-        roomId: 'strategy',
-        shortName: '클라라(통계)',
-        name: '클라라 (통계 팀장)',
-        role: '전략분석팀 · 네이버 통계 · 애드센스 5지표 · GA4 · MS Clarity',
-        accent: '#93c5fd',
-        pos: { x: 356, y: 122 },
-        deskWidth: 70,
-        sprite: {
-          shirt: '#1e3a8a',
-          trim: '#93c5fd',
-          hair: '#78350f',
-          hairStyle: 'medium',
-          skin: '#fde68a',
-          glasses: true,
-          beard: false,
-          goggles: false,
-          headset: false,
-          epaulette: false
-        },
-        dialogue: '대표님, 네이버 유입량과 비노출 브릿지 전환율, 그리고 애드센스 5지표와 Clarity 히트맵은 제가 전부 추적 중입니다. 오늘 지표 숫자를 넘겨주시면 병목 구간을 바로 짚어드릴게요.',
+        id: 'clara', roomId: 'strategy', shortName: '클라라(통계)',
+        name: '클라라 (통계 팀장)', role: '전략분석팀 · 네이버 통계 · 애드센스 5지표 · GA4 · MS Clarity',
+        accent: '#93c5fd', pos: { x: 356, y: 122 }, deskWidth: 70,
+        sprite: { shirt: '#1e3a8a', trim: '#93c5fd', hair: '#78350f', hairStyle: 'medium', skin: '#fde68a', glasses: true, beard: false, goggles: false, headset: false, epaulette: false },
+        dialogue: '대표님, 네이버 유입량과 비노출 브릿지 전환율, 그리고 애드센스 5지표와 Clarity 히트맵은 제가 전부 추적 중입니다. (Phase 4에서 자동 그래프 연결 예정)',
         portals: [
           { label: '애드센스 (5지표)', url: 'https://adsense.google.com/' },
           { label: 'GA4 실시간', url: 'https://analytics.google.com/' },
@@ -797,269 +1005,244 @@
           { label: '네이버 블로그 통계', url: 'https://blog.naver.com/tlswnsgml1021' }
         ],
         prompts: [
-          {
-            title: '통합 지표 진단 요청 (네이버 · 브릿지 · 애드센스 · Clarity)',
-            text: `구글 드라이브의 'Adsense 현황 리포트'를 참고해서 오늘 내가 가져온 네이버 조회수·비노출 브릿지 읽음 수·애드센스 5지표(PV/RPM/CPC/CTR)·Clarity 지표를 종합 분석해 줘. 지금 전환 누수가 어디서 발생하는지 냉정하게 진단하고, 바로 적용할 개선 액션 1가지만 딱 제시해 줘.\n\n[오늘 지표 입력]: `
-          }
+          { title: '통합 지표 진단 요청', text: `구글 드라이브의 'Adsense 현황 리포트'를 참고해서 오늘 내가 가져온 네이버 조회수·비노출 브릿지 읽음 수·애드센스 5지표(PV/RPM/CPC/CTR)·Clarity 지표를 종합 분석해 줘. 지금 전환 누수가 어디서 발생하는지 냉정하게 진단하고, 바로 적용할 개선 액션 1가지만 딱 제시해 줘.\n\n[오늘 지표 입력]: ` }
         ]
       },
-
       arthur: {
-        id: 'arthur',
-        roomId: 'strategy',
-        shortName: '아더(금융)',
-        name: '아더 (금융 팀장)',
-        role: '전략분석팀 · 수익 곡선 · 예산/지출 · 손익(P&L) 추적',
-        accent: '#fde68a',
-        pos: { x: 508, y: 122 },
-        deskWidth: 70,
-        sprite: {
-          shirt: '#1e3a8a',
-          trim: '#fbbf24',
-          hair: '#334155',
-          hairStyle: 'slick',
-          skin: '#fcd34d',
-          glasses: true,
-          beard: true,
-          goggles: false,
-          headset: false,
-          epaulette: false
-        },
-        dialogue: '대표님, 목표 순수익 월 200만 원 기준으로 도메인·API·추후 유료 테스트 예산과 실제 수익 곡선을 냉정하게 관리하고 있습니다. 지출이나 수익 변동이 생기면 바로 보고해 주십시오.',
+        id: 'arthur', roomId: 'strategy', shortName: '아더(금융)',
+        name: '아더 (금융 팀장)', role: '전략분석팀 · 수익 곡선 · 예산/지출 · 손익(P&L) 추적',
+        accent: '#fde68a', pos: { x: 508, y: 122 }, deskWidth: 70,
+        sprite: { shirt: '#1e3a8a', trim: '#fbbf24', hair: '#334155', hairStyle: 'slick', skin: '#fcd34d', glasses: true, beard: true, goggles: false, headset: false, epaulette: false },
+        dialogue: '대표님, 목표 순수익 월 200만 원 기준으로 도메인·API·예산과 실제 수익 곡선을 냉정하게 관리하고 있습니다. (Phase 4에서 수익 곡선 위젯 연결 예정)',
         portals: [
           { label: '애드센스 지급/수익', url: 'https://adsense.google.com/' },
           { label: '구글 시트 (손익 관리)', url: 'https://docs.google.com/spreadsheets/' },
           { label: '가비아 도메인 관리', url: 'https://www.gabia.com/' }
         ],
         prompts: [
-          {
-            title: '프로젝트 수익 곡선 · 예산 손익 정산',
-            text: `구글 드라이브의 'Adsense 현황 리포트'와 아래 최신 수익/지출 내역을 기준으로 현재 프로젝트의 누적 손익, 목표(월 순수익 200만 원) 대비 달성률, 그리고 지금 시점에 유료 툴·광고 예산을 투입해도 되는지(또는 0원 유지가 맞는지) 냉정하게 계산해 줘.\n\n[이번 달 수익/지출 내역]: `
-          }
+          { title: '프로젝트 수익 곡선 · 예산 손익 정산', text: `구글 드라이브의 'Adsense 현황 리포트'와 아래 최신 수익/지출 내역을 기준으로 현재 프로젝트의 누적 손익, 목표(월 순수익 200만 원) 대비 달성률, 그리고 지금 시점에 유료 툴·광고 예산을 투입해도 되는지(또는 0원 유지가 맞는지) 냉정하게 계산해 줘.\n\n[이번 달 수익/지출 내역]: ` }
         ]
       },
-
       sophia: {
-        id: 'sophia',
-        roomId: 'strategy',
-        shortName: '소피아(전략)',
-        name: '소피아 (전략 팀장)',
-        role: '전략분석팀 · Strategic Planning Team 회의 · 매월 1일/15일 정기 알림',
-        accent: '#fb7185',
-        pos: { x: 660, y: 122 },
-        deskWidth: 70,
-        isStrategyLead: true,
-        sprite: {
-          shirt: '#1e3a8a',
-          trim: '#fb7185',
-          hair: '#0f172a',
-          hairStyle: 'medium',
-          skin: '#fef08a',
-          glasses: false,
-          beard: false,
-          goggles: false,
-          headset: false,
-          epaulette: true
-        },
+        id: 'sophia', roomId: 'strategy', shortName: '소피아(전략)',
+        name: '소피아 (전략 팀장)', role: '전략분석팀 · Strategic Planning Team 회의 · 매월 1일/15일 정기 알림',
+        accent: '#fb7185', pos: { x: 660, y: 122 }, deskWidth: 70, isStrategyLead: true,
+        sprite: { shirt: '#1e3a8a', trim: '#fb7185', hair: '#0f172a', hairStyle: 'medium', skin: '#fef08a', glasses: false, beard: false, goggles: false, headset: false, epaulette: true },
         dialogue: '대표님, 매월 1일과 15일 정기 전략 회의 일정은 제가 자동으로 챙겨서 알려드립니다. 최신 정책 변화나 새로운 전략 아이디어가 생기면 Strategic Planning Team 헌법대로 2차 검증부터 진행하겠습니다.',
         portals: [
           { label: '구글 드라이브 (전략집/헌법)', url: 'https://drive.google.com/drive/my-drive' },
           { label: '1층 대문 (index001)', url: 'https://index001.junesstory.com' }
         ],
         prompts: [
-          {
-            title: '전략기획팀 정기·수시 회의 소집 (헌법 준수)',
-            text: `구글 드라이브의 'Strategic Planning Team' 문서 지침(헌법)과 '2026 애드센스 수익화 기본 전략집'을 기준으로 전략기획팀 회의를 소집할게.\n내 최종 승인 전까지 전략집 파일은 절대 임의로 수정하지 말고, ① 최신 정책·알고리즘 변화 점검(실시간 팩트체크 필수), ② 내가 제시하는 신규 안건의 2차 검증(실용성·중복·리스크·유효성), ③ 작업 비중 조절 필요 여부를 냉정하게 보고해 줘.\n\n[오늘 회의 안건]: `
-          }
+          { title: '전략기획팀 정기·수시 회의 소집 (헌법 준수)', text: `구글 드라이브의 'Strategic Planning Team' 문서 지침(헌법)과 '2026 애드센스 수익화 기본 전략집'을 기준으로 전략기획팀 회의를 소집할게.\n내 최종 승인 전까지 전략집 파일은 절대 임의로 수정하지 말고, ① 최신 정책·알고리즘 변화 점검(실시간 팩트체크 필수), ② 내가 제시하는 신규 안건의 2차 검증(실용성·중복·리스크·유효성), ③ 작업 비중 조절 필요 여부를 냉정하게 보고해 줘.\n\n[오늘 회의 안건]: ` }
         ]
       },
-
-      // ③ 키워드 발굴팀 (4인 · 통일 다크 틸 필드 재킷 #0f766e)
       ryan: {
-        id: 'ryan',
-        roomId: 'keyword',
-        shortName: '라이언(팀장)',
-        name: '라이언 (발굴팀장)',
-        role: '키워드 발굴팀 총괄 · 주간 대기열 14건 지휘',
-        accent: '#fbbf24',
-        pos: { x: 230, y: 318 },
-        deskWidth: 78,
-        isTeamLead: true,
-        sprite: {
-          shirt: '#0f766e',
-          trim: '#fbbf24',
-          hair: '#451a03',
-          hairStyle: 'slick',
-          skin: '#fcd34d',
-          glasses: false,
-          beard: true,
-          goggles: false,
-          headset: false,
-          epaulette: true
-        },
-        dialogue: '대표님, 발굴팀 가동 준비 완료됐습니다. 바쁘시면 제 자리에서 아래 Step 1→2→3 원스톱 미션 패널로 한 번에 지휘하시고, 세부 작업은 녹스·제이슨·미카엘에게 바로 지시하시면 됩니다.',
+        id: 'ryan', roomId: 'keyword', shortName: '라이언(팀장)',
+        name: '라이언 (발굴팀장)', role: '키워드 발굴팀 총괄 · 주간 대기열 14건 지휘',
+        accent: '#fbbf24', pos: { x: 230, y: 318 }, deskWidth: 78, isTeamLead: true,
+        sprite: { shirt: '#0f766e', trim: '#fbbf24', hair: '#451a03', hairStyle: 'slick', skin: '#fcd34d', glasses: false, beard: true, goggles: false, headset: false, epaulette: true },
+        dialogue: '대표님, 발굴팀 가동 준비 완료됐습니다. 바쁘시면 제 자리에서 아래 Step 1→2→3 원스톱 미션 패널로 한 번에 지휘하십시오.',
         portals: [
           { label: '구글 시트 (v3.5)', url: 'https://docs.google.com/spreadsheets/' },
           { label: 'Airtable 대기열', url: 'https://airtable.com/' }
         ],
         prompts: [
-          {
-            title: '주간 키워드 포트폴리오 점검 요청',
-            text: `구글 드라이브의 'Adsense 실전 로그북' 내 현재 Stand by 대기열 14건과 발행 이력을 보고, 다음 주간 발굴 때 보강해야 할 부족 카테고리(생활 환급금 / 정부 지원금 / 신용·금융)와 신규 뿌리 키워드 방향을 3줄로 제안해 줘.`
-          }
+          { title: '주간 키워드 포트폴리오 점검 요청', text: `구글 드라이브의 'Adsense 실전 로그북' 내 현재 Stand by 대기열 14건과 발행 이력을 보고, 다음 주간 발굴 때 보강해야 할 부족 카테고리(생활 환급금 / 정부 지원금 / 신용·금융)와 신규 뿌리 키워드 방향을 3줄로 제안해 줘.` }
         ]
       },
-
       knox: {
-        id: 'knox',
-        roomId: 'keyword',
-        shortName: '녹스(S1)',
-        name: '녹스 (정찰 · Step 1)',
-        role: '키워드 발굴팀 · 신규 뿌리 키워드 & 시즌 선점',
-        accent: '#5eead4',
-        pos: { x: 96, y: 414 },
-        deskWidth: 66,
-        sprite: {
-          shirt: '#0f766e',
-          trim: '#5eead4',
-          hair: '#eab308',
-          hairStyle: 'spiky',
-          skin: '#fde68a',
-          glasses: false,
-          beard: false,
-          goggles: true,
-          headset: false,
-          epaulette: false
-        },
+        id: 'knox', roomId: 'keyword', shortName: '녹스(S1)',
+        name: '녹스 (정찰 · Step 1)', role: '키워드 발굴팀 · 신규 뿌리 키워드 & 시즌 선점',
+        accent: '#5eead4', pos: { x: 96, y: 414 }, deskWidth: 66,
+        sprite: { shirt: '#0f766e', trim: '#5eead4', hair: '#eab308', hairStyle: 'spiky', skin: '#fde68a', glasses: false, beard: false, goggles: true, headset: false, epaulette: false },
         dialogue: '대표님! 새 사냥터 찾으실 타이밍인가요? 본진 10대 주제랑 이달 시즌 일정에 맞춰서 시트 A10에 바로 넣을 뿌리 키워드랑 노이즈 차단 단어 5세트 뽑아드릴게요.',
         portals: [
           { label: '구글 시트 (설정_입력)', url: 'https://docs.google.com/spreadsheets/' },
           { label: '네이버 데이터랩', url: 'https://datalab.naver.com/' }
         ],
         prompts: [
-          {
-            title: 'Step 1: 시트 v3.5용 뿌리 키워드 5세트 추천',
-            text: `내 애드센스 본진 10대 주제(건강보험 환급금·국세/통신비 환급·숨은 보험금·휴면예금·카드 포인트·리볼빙 해지·근로장려금·청년월세·햇살론 유스·소상공인 정책자금)와 현재 시점(월별 시즌 포함)에 맞는 네이버 빈집 발굴기 v3.5용 신규 뿌리 키워드 5세트를 추천해 줘.\n출력은 시트 A10:B14에 바로 넣을 수 있게 [뿌리 키워드(1~2단어) | 필수 포함 단어] 표 형식으로 줘.`
-          }
+          { title: 'Step 1: 시트 v3.5용 뿌리 키워드 5세트 추천', text: `내 애드센스 본진 10대 주제(건강보험 환급금·국세/통신비 환급·숨은 보험금·휴면예금·카드 포인트·리볼빙 해지·근로장려금·청년월세·햇살론 유스·소상공인 정책자금)와 현재 시점(월별 시즌 포함)에 맞는 네이버 빈집 발굴기 v3.5용 신규 뿌리 키워드 5세트를 추천해 줘.\n출력은 시트 A10:B14에 바로 넣을 수 있게 [뿌리 키워드(1~2단어) | 필수 포함 단어] 표 형식으로 줘.` }
         ]
       },
-
       jason: {
-        id: 'jason',
-        roomId: 'keyword',
-        shortName: '제이슨(S2)',
-        name: '제이슨 (채굴 · Step 2)',
-        role: '키워드 발굴팀 · 공식 API v3.5 채굴 & 100점 스코어링',
-        accent: '#5eead4',
-        pos: { x: 230, y: 414 },
-        deskWidth: 66,
-        isLevel2Slot: true,
-        sprite: {
-          shirt: '#0f766e',
-          trim: '#5eead4',
-          hair: '#0f172a',
-          hairStyle: 'neat',
-          skin: '#fef08a',
-          glasses: true,
-          beard: false,
-          goggles: false,
-          headset: true,
-          epaulette: false
-        },
-        dialogue: '공식 API v3.5 엔진 대기 중입니다. 시트 상단 [준스토리 발굴기 > 2. 빈집 키워드 자동 발굴 실행]만 누르시면 Airtable 중복 제외하고 75점 이상 상위 15건까지 자동 체크해 드립니다.',
-        portals: [
-          { label: '구글 시트 v3.5 열기', url: 'https://docs.google.com/spreadsheets/' }
-        ],
-        prompts: [
-          {
-            title: 'v3.5 점수 기준 튜닝 상담',
-            text: `현재 구글 시트 빈집 발굴기 v3.5(상위3 빈틈 30 + 최근30일 제목 25 + 상위100 제목 15 + 검색량 300~3,000 우대 15 + 누적포화도 10 + 노후도 5, 75점↑ 자동 체크)를 돌려봤는데, 아래 결과에서 가중치를 조정할 부분이 있는지 진단해 줘.\n\n[발굴 결과 붙여넣기]: `
-          }
-        ]
+        id: 'jason', roomId: 'keyword', shortName: '제이슨(S2)',
+        name: '제이슨 (채굴 · Step 2)', role: '키워드 발굴팀 · 공식 API v3.5 채굴 & 100점 스코어링',
+        accent: '#5eead4', pos: { x: 230, y: 414 }, deskWidth: 66, isLevel2Slot: true,
+        sprite: { shirt: '#0f766e', trim: '#5eead4', hair: '#0f172a', hairStyle: 'neat', skin: '#fef08a', glasses: true, beard: false, goggles: false, headset: true, epaulette: false },
+        dialogue: '공식 API v3.5 엔진 대기 중입니다. Phase 3에서 제 자리에 원격 채굴 버튼이 열리면 모바일에서도 시트 없이 바로 채굴할 수 있습니다.',
+        portals: [{ label: '구글 시트 v3.5 열기', url: 'https://docs.google.com/spreadsheets/' }],
+        prompts: []
       },
-
       michael: {
-        id: 'michael',
-        roomId: 'keyword',
-        shortName: '미카엘(S3)',
-        name: '미카엘 (검수/장전 · Step 3)',
-        role: '키워드 발굴팀 · 20초 모바일 확인 & Airtable 전송',
-        accent: '#5eead4',
-        pos: { x: 364, y: 414 },
-        deskWidth: 66,
-        sprite: {
-          shirt: '#0f766e',
-          trim: '#5eead4',
-          hair: '#334155',
-          hairStyle: 'medium',
-          skin: '#fde68a',
-          glasses: false,
-          beard: false,
-          goggles: false,
-          headset: false,
-          epaulette: false
-        },
-        dialogue: '제이슨이 자동 체크해 둔 상위 후보만 [모바일 확인 ↗]으로 20초만 훑어봐 주세요. 인플루언서 도배 키워드만 체크 풀고 [3. 선택한 키워드 Airtable 전송] 누르시면 Stand by 장전 완료입니다.',
+        id: 'michael', roomId: 'keyword', shortName: '미카엘(S3)',
+        name: '미카엘 (검수/장전 · Step 3)', role: '키워드 발굴팀 · 20초 모바일 확인 & Airtable 전송',
+        accent: '#5eead4', pos: { x: 364, y: 414 }, deskWidth: 66,
+        sprite: { shirt: '#0f766e', trim: '#5eead4', hair: '#334155', hairStyle: 'medium', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: false, epaulette: false },
+        dialogue: '제이슨이 자동 체크해 둔 상위 후보만 [모바일 확인 ↗]으로 20초만 훑어봐 주세요. 인플루언서 도배 키워드만 체크 풀고 Airtable로 보내면 됩니다.',
         portals: [
           { label: '구글 시트 (발굴결과)', url: 'https://docs.google.com/spreadsheets/' },
           { label: 'Airtable Stand by 확인', url: 'https://airtable.com/' },
-          { label: '블랙키위 (보조 교차검증)', url: 'https://blackkiwi.net/' }
+          { label: '블랙키위 (보조)', url: 'https://blackkiwi.net/' }
         ],
         prompts: []
       },
-
-      // ④ 컨텐트 발행 팀 (추후 세분화 예정)
       ethan: {
-        id: 'ethan',
-        roomId: 'content',
-        shortName: '에단(발행)',
-        name: '에단 (발행 매니저)',
-        role: '컨텐트 발행 팀 · Make v3.3 · 실시간 팩트체크 · 이미지 v1.1.2',
-        accent: '#38bdf8',
-        pos: { x: 608, y: 366 },
-        deskWidth: 78,
-        sprite: {
-          shirt: '#0284c7',
-          trim: '#bae6fd',
-          hair: '#7c2d12',
-          hairStyle: 'neat',
-          skin: '#fde68a',
-          glasses: false,
-          beard: false,
-          goggles: false,
-          headset: true,
-          epaulette: false
-        },
-        dialogue: '평일 3분 컷 발행 라인 가동 중입니다! Airtable에서 버튼 누른 뒤 Make v3.3 초안을 아래 [초경량 검수 프롬프트]로 넘기시면 실시간 팩트체크와 v1.1.2 이미지 블록이 한 번에 나옵니다.',
+        id: 'ethan', roomId: 'content', shortName: '에단(발행)',
+        name: '에단 (발행 매니저 · Phase 2 LIVE)', role: '컨텐트 발행 팀 · Airtable 실시간 대기열 · Make 원격 실행 · 이미지 내장',
+        accent: '#38bdf8', pos: { x: 608, y: 366 }, deskWidth: 78, isEthanLive: true,
+        sprite: { shirt: '#0284c7', trim: '#bae6fd', hair: '#7c2d12', hairStyle: 'neat', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: true, epaulette: false },
+        dialogue: '대표님! 이제 Airtable 안 열어도 아래 패널에서 Stand by 대기열 보고 바로 [Make 실행] 누르실 수 있습니다. 초안이 나오면 원클릭으로 우측 비서 창에 넘기고, 이미지 생성기도 팝업으로 바로 띄우세요!',
         portals: [
-          { label: 'Airtable 대기열', url: 'https://airtable.com/' },
-          { label: 'Make 시나리오', url: 'https://eu1.make.com/' },
-          { label: '이미지 생성기 v1.1.2', url: 'https://tlswnsgml1021-create.github.io/junes-img-tool/' },
-          { label: '네이버 블로그', url: 'https://blog.naver.com/tlswnsgml1021' }
+          { label: '네이버 블로그 (발행)', url: 'https://blog.naver.com/tlswnsgml1021' },
+          { label: 'Airtable 원본', url: 'https://airtable.com/' },
+          { label: 'Make 히스토리', url: 'https://eu1.make.com/' }
         ],
-        prompts: [
-          {
-            title: '[평일 주력] Make v3.3 초안 실시간 팩트체크 (초경량)',
-            text: `[RULE-03 강제] 아래 Make v3.3 네이버 초안을 받자마자 기존 지식 추정 검수 금지! 반드시 실시간 웹 검색을 최우선 실행해 최신 약관·금액·기간·앱 메뉴명을 1차 팩트체크해 줘.\n검증 후 ① 추천 제목, ② [확인] 태그 제거된 최종 해요체 복붙본(마크다운·외부링크 금지), ③ 브릿지 안내 문구 1줄, ④ 안전 태그 5개, ⑤ 이미지 생성기 v1.1.2 복붙 블록(카테고리/배지/제목/서브/표제목/표기준/표항목/하단팁)을 한 번에 출력해 줘.\n\n[Make 초안 붙여넣기]: `
-          }
-        ]
+        prompts: []
       }
     };
 
     // =========================================================================
-    // 4. STATE: DAILY QUESTS + KEYWORD PIPELINE CHECKS
+    // 4. PHASE 2: ETHAN LIVE PANEL LOGIC (Airtable + Make + Embedded Image Tool)
+    // =========================================================================
+    let ethanCache = { standby: [], recentDone: [], tab: 'standby', loaded: false };
+    let activeDraft = { keyword: '', text: '' };
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    function renderEthanPanel() {
+      const wrap = document.getElementById('modalSpecial');
+      if (!wrap) return;
+
+      const list = ethanCache.tab === 'standby' ? ethanCache.standby : ethanCache.recentDone;
+      let listHtml = '';
+
+      if (!isBackendReady()) {
+        listHtml = `<div style="padding:12px; font-size:12px; color:#fde68a; background:#1e293b; border:1px dashed #fbbf24;">
+          먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 Apps Script 웹 앱 URL과 PIN을 연결해 주세요.
+          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정 열기</button></div>
+        </div>`;
+      } else if (!ethanCache.loaded) {
+        listHtml = `<div style="padding:12px; font-size:12px; color:#94a3b8;">Airtable 대기열을 불러오는 중입니다...</div>`;
+      } else if (list.length === 0) {
+        listHtml = `<div style="padding:12px; font-size:12px; color:#94a3b8;">표시할 항목이 없습니다.</div>`;
+      } else {
+        listHtml = list.map(item => `
+          <div class="queue-row">
+            <div>
+              <div class="queue-kw">${escapeHtml(item.keyword)}</div>
+              <div class="queue-meta">상태: ${escapeHtml(item.status)} · ${item.hasDraft ? '초안 있음' : '초안 대기'}</div>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              ${ethanCache.tab === 'standby' ? `<button type="button" class="pixel-btn sm gold" onclick="runMakeForRecord('${escapeHtml(item.id)}', '${escapeHtml(item.keyword)}')">Make 실행</button>` : ''}
+              <button type="button" class="pixel-btn sm emerald" onclick="fetchDraftForRecord('${escapeHtml(item.id)}')">초안 보기</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const draftBoxHtml = activeDraft.text ? `
+        <div class="draft-viewer">
+          <div class="draft-viewer-head">
+            <strong style="font-size:12px; color:#6ee7b7;">완성 초안: ${escapeHtml(activeDraft.keyword)}</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="pixel-btn sm emerald" onclick="copyActiveDraft(false)">초안만 복사</button>
+              <button type="button" class="pixel-btn sm primary" onclick="copyActiveDraft(true)">팩트체크+초안 복사 &amp; 우측 창</button>
+            </div>
+          </div>
+          <textarea class="draft-text" readonly>${escapeHtml(activeDraft.text)}</textarea>
+        </div>
+      ` : '';
+
+      wrap.innerHTML = `
+        <div class="ethan-panel">
+          <div class="ethan-top-bar">
+            <div class="tab-row">
+              <button type="button" class="tab-btn ${ethanCache.tab === 'standby' ? 'active' : ''}" onclick="switchEthanTab('standby')">Stand by (${ethanCache.standby.length})</button>
+              <button type="button" class="tab-btn ${ethanCache.tab === 'done' ? 'active' : ''}" onclick="switchEthanTab('done')">최근 Done (${ethanCache.recentDone.length})</button>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="pixel-btn sm teal" onclick="loadEthanQueue()">대기열 새로고침</button>
+              <button type="button" class="pixel-btn sm primary" onclick="openImgToolModal()">이미지 생성기 팝업</button>
+            </div>
+          </div>
+          <div class="queue-list">${listHtml}</div>
+          ${draftBoxHtml}
+        </div>
+      `;
+    }
+
+    function switchEthanTab(tab) {
+      ethanCache.tab = tab;
+      renderEthanPanel();
+    }
+
+    async function loadEthanQueue() {
+      if (!isBackendReady()) {
+        renderEthanPanel();
+        return;
+      }
+      ethanCache.loaded = false;
+      renderEthanPanel();
+      try {
+        const data = await callHqApi('get_airtable_queue');
+        ethanCache.standby = data.standby || [];
+        ethanCache.recentDone = data.recentDone || [];
+        ethanCache.loaded = true;
+        renderEthanPanel();
+        showToast(`Airtable 동기화 완료 (Stand by ${ethanCache.standby.length}건)`);
+      } catch (err) {
+        ethanCache.loaded = true;
+        renderEthanPanel();
+        showToast('대기열 조회 실패: ' + err.message);
+      }
+    }
+
+    async function runMakeForRecord(recordId, keyword) {
+      if (!confirm(`'${keyword}' 키워드로 Make 파이프라인 B를 실행할까요?`)) return;
+      showToast(`'${keyword}' Make 실행 신호 전송 중...`);
+      try {
+        const res = await callHqApi('trigger_make', { recordId: recordId, keyword: keyword });
+        showToast(res.message || 'Make 실행 완료! 30초 뒤 [초안 보기]를 눌러주세요.');
+      } catch (err) {
+        showToast('Make 실행 실패: ' + err.message);
+      }
+    }
+
+    async function fetchDraftForRecord(recordId) {
+      showToast('Airtable에서 초안을 불러오는 중...');
+      try {
+        const res = await callHqApi('get_record_draft', { recordId: recordId });
+        if (!res.draft || !res.draft.trim()) {
+          showToast('아직 초안이 비어 있습니다. Make 완료까지 20~30초 후 다시 눌러주세요!');
+          return;
+        }
+        activeDraft = { keyword: res.keyword, text: res.draft };
+        renderEthanPanel();
+        showToast('초안 로드 완료! [팩트체크+초안 복사]를 누르세요.');
+      } catch (err) {
+        showToast('초안 조회 실패: ' + err.message);
+      }
+    }
+
+    function copyActiveDraft(withRule03AndDock) {
+      const payload = withRule03AndDock ? (RULE03_PREFIX + activeDraft.text) : activeDraft.text;
+      copyPrompt(payload, withRule03AndDock);
+    }
+
+    // =========================================================================
+    // 5. DAILY QUESTS & PIPELINE STATE
     // =========================================================================
     const DEFAULT_QUESTS = [
       { id: 'q1', text: '① 비서실 출근 브리핑 & ② 전략분석팀 지표 3분 점검', done: false },
-      { id: 'q2', text: '④ 네이버 1편 발행 (v3.3 + 실시간 팩트체크)', done: false },
-      { id: 'q3', text: '④ 네이버 2편 예약 (교차 주제 · 4시간+ 간격)', done: false },
+      { id: 'q2', text: '④ 에단: 네이버 1편 발행 (Make + 팩트체크 + 이미지)', done: false },
+      { id: 'q3', text: '④ 에단: 네이버 2편 예약 (교차 주제 · 4시간+ 간격)', done: false },
       { id: 'q4', text: '① 비서실 퇴근 마감 (3종 문서 업데이트)', done: false }
     ];
-
-    const DEFAULT_KW_STEPS = { s1: false, s2: false, s3: false };
-
     let quests = loadJson('junes_hq_quests_v12', DEFAULT_QUESTS);
-    let kwSteps = loadJson('junes_hq_kw_steps_v1', DEFAULT_KW_STEPS);
+    let kwSteps = loadJson('junes_hq_kw_steps_v1', { s1: false, s2: false, s3: false });
 
     function loadJson(key, fallback) {
       try {
@@ -1068,7 +1251,6 @@
       } catch (e) {}
       return JSON.parse(JSON.stringify(fallback));
     }
-
     function saveJson(key, val) {
       try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
@@ -1091,7 +1273,6 @@
       const wrap = document.getElementById('questList');
       wrap.innerHTML = '';
       let doneCount = 0;
-
       quests.forEach(q => {
         if (q.done) doneCount++;
         const label = document.createElement('label');
@@ -1104,9 +1285,7 @@
         });
         wrap.appendChild(label);
       });
-
-      const pct = Math.round((doneCount / quests.length) * 100);
-      document.getElementById('xpFill').style.width = pct + '%';
+      document.getElementById('xpFill').style.width = Math.round((doneCount / quests.length) * 100) + '%';
       document.getElementById('xpText').textContent = `${doneCount}/${quests.length}`;
     }
 
@@ -1118,92 +1297,37 @@
     }
 
     // =========================================================================
-    // 5. PIXEL PORTRAIT RENDERER (32x32 픽셀 초상화)
+    // 6. PORTRAIT & MODAL HANDLERS
     // =========================================================================
     function drawPortrait(sprite) {
       const pCanvas = document.getElementById('portraitCanvas');
       const pCtx = pCanvas.getContext('2d');
       pCtx.clearRect(0, 0, 32, 32);
-
-      pCtx.fillStyle = '#0f172a';
-      pCtx.fillRect(0, 0, 32, 32);
-
-      pCtx.fillStyle = sprite.shirt;
-      pCtx.fillRect(5, 22, 22, 10);
-      pCtx.fillStyle = sprite.trim;
-      pCtx.fillRect(14, 23, 4, 9);
-      if (sprite.epaulette) {
-        pCtx.fillStyle = '#fbbf24';
-        pCtx.fillRect(5, 22, 5, 3);
-        pCtx.fillRect(22, 22, 5, 3);
-      }
-
-      pCtx.fillStyle = sprite.skin;
-      pCtx.fillRect(13, 19, 6, 4);
-      pCtx.fillRect(9, 8, 14, 12);
-
+      pCtx.fillStyle = '#0f172a'; pCtx.fillRect(0, 0, 32, 32);
+      pCtx.fillStyle = sprite.shirt; pCtx.fillRect(5, 22, 22, 10);
+      pCtx.fillStyle = sprite.trim; pCtx.fillRect(14, 23, 4, 9);
+      if (sprite.epaulette) { pCtx.fillStyle = '#fbbf24'; pCtx.fillRect(5, 22, 5, 3); pCtx.fillRect(22, 22, 5, 3); }
+      pCtx.fillStyle = sprite.skin; pCtx.fillRect(13, 19, 6, 4); pCtx.fillRect(9, 8, 14, 12);
       pCtx.fillStyle = sprite.hair;
-      if (sprite.hairStyle === 'slick') {
-        pCtx.fillRect(8, 5, 16, 5);
-        pCtx.fillRect(8, 8, 2, 5);
-        pCtx.fillRect(22, 8, 2, 5);
-      } else if (sprite.hairStyle === 'spiky') {
-        pCtx.fillRect(8, 5, 16, 4);
-        pCtx.fillRect(10, 3, 3, 2);
-        pCtx.fillRect(15, 2, 3, 3);
-        pCtx.fillRect(20, 4, 3, 2);
-        pCtx.fillRect(8, 8, 2, 4);
-        pCtx.fillRect(22, 8, 2, 4);
+      if (sprite.hairStyle === 'spiky') {
+        pCtx.fillRect(8, 5, 16, 4); pCtx.fillRect(10, 3, 3, 2); pCtx.fillRect(15, 2, 3, 3); pCtx.fillRect(20, 4, 3, 2);
+        pCtx.fillRect(8, 8, 2, 4); pCtx.fillRect(22, 8, 2, 4);
       } else if (sprite.hairStyle === 'medium') {
-        pCtx.fillRect(7, 5, 18, 5);
-        pCtx.fillRect(7, 8, 3, 10);
-        pCtx.fillRect(22, 8, 3, 10);
+        pCtx.fillRect(7, 5, 18, 5); pCtx.fillRect(7, 8, 3, 10); pCtx.fillRect(22, 8, 3, 10);
       } else {
-        pCtx.fillRect(8, 5, 16, 5);
-        pCtx.fillRect(8, 8, 2, 6);
-        pCtx.fillRect(22, 8, 2, 6);
+        pCtx.fillRect(8, 5, 16, 5); pCtx.fillRect(8, 8, 2, 6); pCtx.fillRect(22, 8, 2, 6);
       }
-
-      if (sprite.goggles) {
-        pCtx.fillStyle = '#334155';
-        pCtx.fillRect(9, 7, 14, 3);
-        pCtx.fillStyle = '#38bdf8';
-        pCtx.fillRect(10, 7, 4, 3);
-        pCtx.fillRect(18, 7, 4, 3);
-      }
-
-      pCtx.fillStyle = '#0f172a';
-      pCtx.fillRect(12, 13, 2, 2);
-      pCtx.fillRect(18, 13, 2, 2);
-
+      if (sprite.goggles) { pCtx.fillStyle = '#334155'; pCtx.fillRect(9, 7, 14, 3); pCtx.fillStyle = '#38bdf8'; pCtx.fillRect(10, 7, 4, 3); pCtx.fillRect(18, 7, 4, 3); }
+      pCtx.fillStyle = '#0f172a'; pCtx.fillRect(12, 13, 2, 2); pCtx.fillRect(18, 13, 2, 2);
       if (sprite.glasses) {
         pCtx.fillStyle = '#020617';
-        pCtx.fillRect(10, 12, 6, 1);
-        pCtx.fillRect(16, 12, 6, 1);
-        pCtx.fillRect(10, 15, 6, 1);
-        pCtx.fillRect(16, 15, 6, 1);
-        pCtx.fillRect(10, 12, 1, 4);
-        pCtx.fillRect(15, 12, 2, 4);
-        pCtx.fillRect(21, 12, 1, 4);
+        pCtx.fillRect(10, 12, 6, 1); pCtx.fillRect(16, 12, 6, 1); pCtx.fillRect(10, 15, 6, 1); pCtx.fillRect(16, 15, 6, 1);
+        pCtx.fillRect(10, 12, 1, 4); pCtx.fillRect(15, 12, 2, 4); pCtx.fillRect(21, 12, 1, 4);
       }
-
-      if (sprite.headset) {
-        pCtx.fillStyle = '#94a3b8';
-        pCtx.fillRect(7, 11, 2, 6);
-        pCtx.fillRect(23, 11, 2, 6);
-        pCtx.fillRect(21, 16, 3, 2);
-      }
-
-      if (sprite.beard) {
-        pCtx.fillStyle = sprite.hair;
-        pCtx.fillRect(11, 17, 10, 3);
-        pCtx.fillRect(13, 19, 6, 1);
-      }
+      if (sprite.headset) { pCtx.fillStyle = '#94a3b8'; pCtx.fillRect(7, 11, 2, 6); pCtx.fillRect(23, 11, 2, 6); pCtx.fillRect(21, 16, 3, 2); }
+      if (sprite.beard) { pCtx.fillStyle = sprite.hair; pCtx.fillRect(11, 17, 10, 3); pCtx.fillRect(13, 19, 6, 1); }
     }
 
-    // =========================================================================
-    // 6. MODAL & INTERACTION HANDLERS
-    // =========================================================================
     let isModalOpen = false;
 
     function openNpc(npcId) {
@@ -1230,31 +1354,29 @@
               메인 오피스를 열어둔 채 화면 오른쪽에 슬림한 Gemini 대화창을 띄웁니다.
             </div>
             <button type="button" class="pixel-btn primary" onclick="openGeminiDocked()">우측 대화창 열기</button>
-          </div>
-        `;
+          </div>`;
       } else if (npc.isStrategyLead) {
         specialWrap.innerHTML = `
           <div class="meeting-banner ${MEETING_STATUS.isToday ? 'today' : ''}">
-            <strong>[${MEETING_STATUS.label}]</strong><br/>
-            ${MEETING_STATUS.detail}
-          </div>
-        `;
+            <strong>[${MEETING_STATUS.label}]</strong><br/>${MEETING_STATUS.detail}
+          </div>`;
       } else if (npc.isTeamLead) {
         specialWrap.innerHTML = renderRyanPipelineHtml();
         bindRyanPipelineEvents();
       } else if (npc.isLevel2Slot) {
         specialWrap.innerHTML = `
           <div class="lv2-banner">
-            <strong>[Level 2 업그레이드 예정 슬롯]</strong><br/>
-            추후 Apps Script 웹앱 API 연결로 평일 모바일에서도 시트 없이 바로 채굴·확인 가능한 원격 엔진이 들어올 자리입니다.
-            <div style="margin-top:8px;">
-              <button type="button" class="pixel-btn disabled" disabled>원격 채굴 엔진 (Level 2 준비 중)</button>
-            </div>
-          </div>
-        `;
+            <strong>[Phase 3 원격 채굴 엔진 예정]</strong><br/>
+            다음 단계에서 이 자리에 뿌리 키워드 입력 + 원격 채굴 실행 버튼이 열립니다.
+            <div style="margin-top:8px;"><button type="button" class="pixel-btn disabled" disabled>원격 채굴 엔진 (Phase 3 대기)</button></div>
+          </div>`;
+      } else if (npc.isEthanLive) {
+        renderEthanPanel();
+        if (isBackendReady() && !ethanCache.loaded) {
+          loadEthanQueue();
+        }
       }
 
-      // Portals
       const portalsOuter = document.getElementById('modalPortalsWrap');
       const portalsWrap = document.getElementById('modalPortals');
       portalsWrap.innerHTML = '';
@@ -1262,18 +1384,14 @@
         portalsOuter.style.display = 'block';
         npc.portals.forEach(p => {
           const a = document.createElement('a');
-          a.href = p.url;
-          a.target = '_blank';
-          a.rel = 'noopener';
-          a.className = 'pixel-btn teal';
-          a.textContent = p.label;
+          a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+          a.className = 'pixel-btn teal'; a.textContent = p.label;
           portalsWrap.appendChild(a);
         });
       } else {
         portalsOuter.style.display = 'none';
       }
 
-      // Prompts
       const promptsWrap = document.getElementById('modalPrompts');
       const promptsOuter = document.getElementById('modalPromptsWrap');
       promptsWrap.innerHTML = '';
@@ -1290,8 +1408,7 @@
                 <button type="button" class="pixel-btn gold" data-go="${idx}">복사+우측 창</button>
               </div>
             </div>
-            <pre class="prompt-preview"></pre>
-          `;
+            <pre class="prompt-preview"></pre>`;
           card.querySelector('.prompt-preview').textContent = pr.text;
           card.querySelector('[data-copy]').addEventListener('click', () => copyPrompt(pr.text, false));
           card.querySelector('[data-go]').addEventListener('click', () => copyPrompt(pr.text, true));
@@ -1311,31 +1428,18 @@
         <div class="section-label" style="color:#5eead4;">▶ 라이언의 원스톱 발굴 미션 (${doneCnt}/3 완료)</div>
         <div class="pipeline-panel">
           <div class="pipe-step ${kwSteps.s1 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;">
-              <input type="checkbox" id="kwCheck1" ${kwSteps.s1 ? 'checked' : ''} />
-              <span class="pipe-badge">Step 1</span>
-              <span><strong>녹스</strong> — 신규 뿌리 키워드 5세트 확보</span>
-            </label>
-            <button type="button" class="pixel-btn" onclick="openNpc('knox')">녹스 호출</button>
+            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck1" ${kwSteps.s1 ? 'checked' : ''} /><span class="pipe-badge">Step 1</span><span><strong>녹스</strong> — 신규 뿌리 키워드 5세트 확보</span></label>
+            <button type="button" class="pixel-btn sm" onclick="openNpc('knox')">녹스 호출</button>
           </div>
           <div class="pipe-step ${kwSteps.s2 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;">
-              <input type="checkbox" id="kwCheck2" ${kwSteps.s2 ? 'checked' : ''} />
-              <span class="pipe-badge">Step 2</span>
-              <span><strong>제이슨</strong> — 시트 v3.5 실행 (75점↑ 자동 체크)</span>
-            </label>
-            <button type="button" class="pixel-btn" onclick="openNpc('jason')">제이슨 호출</button>
+            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck2" ${kwSteps.s2 ? 'checked' : ''} /><span class="pipe-badge">Step 2</span><span><strong>제이슨</strong> — 시트 v3.5 실행 (75점↑ 자동 체크)</span></label>
+            <button type="button" class="pixel-btn sm" onclick="openNpc('jason')">제이슨 호출</button>
           </div>
           <div class="pipe-step ${kwSteps.s3 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;">
-              <input type="checkbox" id="kwCheck3" ${kwSteps.s3 ? 'checked' : ''} />
-              <span class="pipe-badge">Step 3</span>
-              <span><strong>미카엘</strong> — 20초 모바일 확인 &amp; Stand by 전송</span>
-            </label>
-            <button type="button" class="pixel-btn" onclick="openNpc('michael')">미카엘 호출</button>
+            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck3" ${kwSteps.s3 ? 'checked' : ''} /><span class="pipe-badge">Step 3</span><span><strong>미카엘</strong> — 20초 모바일 확인 &amp; Stand by 전송</span></label>
+            <button type="button" class="pixel-btn sm" onclick="openNpc('michael')">미카엘 호출</button>
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
     function bindRyanPipelineEvents() {
@@ -1350,22 +1454,23 @@
       });
     }
 
-    function closeModal() {
-      document.getElementById('npcModal').classList.remove('open');
-      isModalOpen = false;
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      const anyOpen = ['npcModal', 'settingsModal', 'imgToolModal'].some(m => document.getElementById(m).classList.contains('open'));
+      isModalOpen = anyOpen;
     }
 
-    function handleBackdropClick(e) {
-      if (e.target.id === 'npcModal') closeModal();
+    function handleBackdropClick(e, id) {
+      if (e.target.id === id) closeModal(id);
     }
 
     function copyPrompt(text, openDock) {
       const done = () => {
         if (openDock) {
           openGeminiDocked();
-          showToast('템플릿 복사 완료! 우측 Gemini 창에 바로 붙여넣으세요.');
+          showToast('복사 완료! 우측 Gemini 창에 바로 붙여넣으세요.');
         } else {
-          showToast('템플릿이 클립보드에 복사되었습니다!');
+          showToast('클립보드에 복사되었습니다!');
         }
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1377,11 +1482,8 @@
 
     function fallbackCopy(text, cb) {
       const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); } catch (e) {}
       document.body.removeChild(ta);
       cb();
@@ -1392,94 +1494,57 @@
       t.textContent = msg;
       t.classList.add('show');
       clearTimeout(window._hqToast);
-      window._hqToast = setTimeout(() => t.classList.remove('show'), 2400);
+      window._hqToast = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
     // =========================================================================
-    // 7. 2D PIXEL RPG ENGINE (HYBRID: WASD/ARROWS + DIRECT CLICK)
+    // 7. 2D PIXEL RPG ENGINE
     // =========================================================================
     const canvas = document.getElementById('hqCanvas');
     const ctx = canvas.getContext('2d');
-    const W = canvas.width;
-    const H = canvas.height;
-
-    const player = {
-      x: 258,
-      y: 240,
-      speed: 2.9,
-      dir: 'down',
-      step: 0,
-      moving: false
-    };
-
+    const W = canvas.width, H = canvas.height;
+    const player = { x: 258, y: 240, speed: 2.9, dir: 'down', step: 0, moving: false };
     const keys = {};
-    let nearestNpcId = null;
-    let tick = 0;
+    let nearestNpcId = null, tick = 0;
 
     function isBlocked(nx, ny) {
       if (nx < 30 || nx > W - 30 || ny < 34 || ny > H - 26) return true;
       for (const id in NPCS) {
-        const n = NPCS[id];
-        const halfW = (n.deskWidth / 2) + 4;
-        if (nx > n.pos.x - halfW && nx < n.pos.x + halfW && ny > n.pos.y - 16 && ny < n.pos.y + 22) {
-          return true;
-        }
+        const n = NPCS[id], halfW = (n.deskWidth / 2) + 4;
+        if (nx > n.pos.x - halfW && nx < n.pos.x + halfW && ny > n.pos.y - 16 && ny < n.pos.y + 22) return true;
       }
       return false;
     }
 
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isModalOpen) {
-        closeModal();
+        if (document.getElementById('imgToolModal').classList.contains('open')) closeModal('imgToolModal');
+        else if (document.getElementById('settingsModal').classList.contains('open')) closeModal('settingsModal');
+        else closeModal('npcModal');
         return;
       }
       if (isModalOpen) return;
-
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) {
-        e.preventDefault();
-      }
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
       keys[e.key.toLowerCase()] = true;
-
-      if ((e.key === ' ' || e.key === 'Enter') && nearestNpcId) {
-        openNpc(nearestNpcId);
-      }
+      if ((e.key === ' ' || e.key === 'Enter') && nearestNpcId) openNpc(nearestNpcId);
     });
-
-    window.addEventListener('keyup', (e) => {
-      keys[e.key.toLowerCase()] = false;
-    });
+    window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 
     canvas.addEventListener('click', (e) => {
       if (isModalOpen) return;
       const rect = canvas.getBoundingClientRect();
       const cx = (e.clientX - rect.left) * (W / rect.width);
       const cy = (e.clientY - rect.top) * (H / rect.height);
-
-      let closestHit = null;
-      let hitDist = 48;
+      let closestHit = null, hitDist = 48;
       for (const id in NPCS) {
-        const n = NPCS[id];
-        const d = Math.hypot(cx - n.pos.x, cy - n.pos.y);
-        if (d < hitDist) {
-          hitDist = d;
-          closestHit = id;
-        }
+        const d = Math.hypot(cx - NPCS[id].pos.x, cy - NPCS[id].pos.y);
+        if (d < hitDist) { hitDist = d; closestHit = id; }
       }
-      if (closestHit) {
-        openNpc(closestHit);
-        return;
-      }
-
-      const roomDefaults = {
-        secretary: 'gemini',
-        strategy: 'clara',
-        keyword: 'ryan',
-        content: 'ethan'
-      };
+      if (closestHit) { openNpc(closestHit); return; }
+      const roomDefaults = { secretary: 'gemini', strategy: 'clara', keyword: 'ryan', content: 'ethan' };
       for (const r of ROOMS) {
         if (cx >= r.rect.x && cx <= r.rect.x + r.rect.w && cy >= r.rect.y && cy <= r.rect.y + r.rect.h) {
-          openNpc(roomDefaults[r.id]);
-          return;
+          openNpc(roomDefaults[r.id]); return;
         }
       }
     });
@@ -1487,261 +1552,129 @@
     function update() {
       tick++;
       if (isModalOpen) return;
-
       let dx = 0, dy = 0;
       if (keys['arrowup'] || keys['w']) { dy -= 1; player.dir = 'up'; }
       if (keys['arrowdown'] || keys['s']) { dy += 1; player.dir = 'down'; }
       if (keys['arrowleft'] || keys['a']) { dx -= 1; player.dir = 'left'; }
       if (keys['arrowright'] || keys['d']) { dx += 1; player.dir = 'right'; }
-
       player.moving = (dx !== 0 || dy !== 0);
       if (player.moving) {
         const len = Math.hypot(dx, dy);
-        const nx = player.x + (dx / len) * player.speed;
-        const ny = player.y + (dy / len) * player.speed;
+        const nx = player.x + (dx / len) * player.speed, ny = player.y + (dy / len) * player.speed;
         if (!isBlocked(nx, player.y)) player.x = nx;
         if (!isBlocked(player.x, ny)) player.y = ny;
         player.step += 0.22;
-      } else {
-        player.step = 0;
-      }
-
-      nearestNpcId = null;
-      let minDist = 66;
+      } else { player.step = 0; }
+      nearestNpcId = null; let minDist = 66;
       for (const id in NPCS) {
-        const n = NPCS[id];
-        const d = Math.hypot(player.x - n.pos.x, player.y - (n.pos.y + 18));
-        if (d < minDist) {
-          minDist = d;
-          nearestNpcId = id;
-        }
+        const d = Math.hypot(player.x - NPCS[id].pos.x, player.y - (NPCS[id].pos.y + 18));
+        if (d < minDist) { minDist = d; nearestNpcId = id; }
       }
     }
 
     function drawPixelCharacter(x, y, sprite, isCEO, bob) {
-      const px = Math.round(x);
-      const py = Math.round(y + bob);
-
-      ctx.fillStyle = 'rgba(0,0,0,0.35)';
-      ctx.fillRect(px - 10, Math.round(y) + 12, 20, 6);
-
+      const px = Math.round(x), py = Math.round(y + bob);
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(px - 10, Math.round(y) + 12, 20, 6);
       ctx.fillStyle = '#0f172a';
       const legOffset = (isCEO && player.moving) ? Math.sin(player.step * 2) * 3 : 0;
-      ctx.fillRect(px - 7, py + 6 + legOffset, 5, 8);
-      ctx.fillRect(px + 2, py + 6 - legOffset, 5, 8);
-
-      ctx.fillStyle = sprite.shirt;
-      ctx.fillRect(px - 9, py - 6, 18, 13);
-
-      ctx.fillStyle = sprite.trim;
-      ctx.fillRect(px - 2, py - 5, 4, 8);
-
-      if (sprite.epaulette) {
-        ctx.fillStyle = '#fbbf24';
-        ctx.fillRect(px - 9, py - 6, 4, 3);
-        ctx.fillRect(px + 5, py - 6, 4, 3);
-      }
-
-      ctx.fillStyle = sprite.skin;
-      ctx.fillRect(px - 8, py - 20, 16, 14);
-
-      ctx.fillStyle = sprite.hair;
-      ctx.fillRect(px - 9, py - 23, 18, 6);
-      if (sprite.hairStyle === 'spiky') {
-        ctx.fillRect(px - 6, py - 25, 3, 2);
-        ctx.fillRect(px, py - 26, 3, 3);
-        ctx.fillRect(px + 5, py - 25, 3, 2);
-      }
-      if (sprite.hairStyle === 'medium') {
-        ctx.fillRect(px - 9, py - 20, 3, 10);
-        ctx.fillRect(px + 6, py - 20, 3, 10);
-      } else {
-        ctx.fillRect(px - 9, py - 20, 3, 5);
-        ctx.fillRect(px + 6, py - 20, 3, 5);
-      }
-
-      if (sprite.goggles) {
-        ctx.fillStyle = '#334155';
-        ctx.fillRect(px - 7, py - 20, 14, 3);
-        ctx.fillStyle = '#38bdf8';
-        ctx.fillRect(px - 6, py - 20, 4, 3);
-        ctx.fillRect(px + 2, py - 20, 4, 3);
-      }
-
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(px - 4, py - 14, 2, 3);
-      ctx.fillRect(px + 2, py - 14, 2, 3);
-
+      ctx.fillRect(px - 7, py + 6 + legOffset, 5, 8); ctx.fillRect(px + 2, py + 6 - legOffset, 5, 8);
+      ctx.fillStyle = sprite.shirt; ctx.fillRect(px - 9, py - 6, 18, 13);
+      ctx.fillStyle = sprite.trim; ctx.fillRect(px - 2, py - 5, 4, 8);
+      if (sprite.epaulette) { ctx.fillStyle = '#fbbf24'; ctx.fillRect(px - 9, py - 6, 4, 3); ctx.fillRect(px + 5, py - 6, 4, 3); }
+      ctx.fillStyle = sprite.skin; ctx.fillRect(px - 8, py - 20, 16, 14);
+      ctx.fillStyle = sprite.hair; ctx.fillRect(px - 9, py - 23, 18, 6);
+      if (sprite.hairStyle === 'spiky') { ctx.fillRect(px - 6, py - 25, 3, 2); ctx.fillRect(px, py - 26, 3, 3); ctx.fillRect(px + 5, py - 25, 3, 2); }
+      if (sprite.hairStyle === 'medium') { ctx.fillRect(px - 9, py - 20, 3, 10); ctx.fillRect(px + 6, py - 20, 3, 10); }
+      else { ctx.fillRect(px - 9, py - 20, 3, 5); ctx.fillRect(px + 6, py - 20, 3, 5); }
+      if (sprite.goggles) { ctx.fillStyle = '#334155'; ctx.fillRect(px - 7, py - 20, 14, 3); ctx.fillStyle = '#38bdf8'; ctx.fillRect(px - 6, py - 20, 4, 3); ctx.fillRect(px + 2, py - 20, 4, 3); }
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 4, py - 14, 2, 3); ctx.fillRect(px + 2, py - 14, 2, 3);
       if (sprite.glasses) {
         ctx.fillStyle = '#020617';
-        ctx.fillRect(px - 6, py - 15, 5, 1);
-        ctx.fillRect(px + 1, py - 15, 5, 1);
-        ctx.fillRect(px - 6, py - 11, 5, 1);
-        ctx.fillRect(px + 1, py - 11, 5, 1);
-        ctx.fillRect(px - 1, py - 14, 2, 1);
+        ctx.fillRect(px - 6, py - 15, 5, 1); ctx.fillRect(px + 1, py - 15, 5, 1);
+        ctx.fillRect(px - 6, py - 11, 5, 1); ctx.fillRect(px + 1, py - 11, 5, 1); ctx.fillRect(px - 1, py - 14, 2, 1);
       }
-
-      if (sprite.headset) {
-        ctx.fillStyle = '#cbd5e1';
-        ctx.fillRect(px - 10, py - 16, 2, 6);
-        ctx.fillRect(px + 8, py - 16, 2, 6);
-      }
-
-      if (sprite.beard) {
-        ctx.fillStyle = sprite.hair;
-        ctx.fillRect(px - 5, py - 9, 10, 3);
-      }
-
-      if (isCEO) {
-        ctx.fillStyle = '#fbbf24';
-        ctx.fillRect(px - 5, py - 27, 10, 3);
-        ctx.fillRect(px - 5, py - 29, 2, 2);
-        ctx.fillRect(px - 1, py - 30, 2, 3);
-        ctx.fillRect(px + 3, py - 29, 2, 2);
-      }
+      if (sprite.headset) { ctx.fillStyle = '#cbd5e1'; ctx.fillRect(px - 10, py - 16, 2, 6); ctx.fillRect(px + 8, py - 16, 2, 6); }
+      if (sprite.beard) { ctx.fillStyle = sprite.hair; ctx.fillRect(px - 5, py - 9, 10, 3); }
+      if (isCEO) { ctx.fillStyle = '#fbbf24'; ctx.fillRect(px - 5, py - 27, 10, 3); ctx.fillRect(px - 5, py - 29, 2, 2); ctx.fillRect(px - 1, py - 30, 2, 3); ctx.fillRect(px + 3, py - 29, 2, 2); }
     }
 
     function drawRoom(room) {
-      const r = room.rect;
-      const tileSize = 20;
+      const r = room.rect, tileSize = 20;
       for (let tx = r.x; tx < r.x + r.w; tx += tileSize) {
         for (let ty = r.y; ty < r.y + r.h; ty += tileSize) {
-          const isAlt = ((Math.floor(tx / tileSize) + Math.floor(ty / tileSize)) % 2 === 0);
-          ctx.fillStyle = isAlt ? room.floorColor : room.tileAlt;
+          ctx.fillStyle = ((Math.floor(tx / tileSize) + Math.floor(ty / tileSize)) % 2 === 0) ? room.floorColor : room.tileAlt;
           ctx.fillRect(tx, ty, Math.min(tileSize, r.x + r.w - tx), Math.min(tileSize, r.y + r.h - ty));
         }
       }
-
       const hasNearest = nearestNpcId && NPCS[nearestNpcId].roomId === room.id;
       ctx.strokeStyle = hasNearest ? '#fbbf24' : '#475569';
       ctx.lineWidth = hasNearest ? 3 : 2;
       ctx.strokeRect(r.x, r.y, r.w, r.h);
 
       const labelW = Math.min(r.w - 44, Math.max(120, room.name.length * 10 + 18));
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(r.x + 10, r.y + 8, labelW, 22);
-      ctx.strokeStyle = room.accent;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(r.x + 10, r.y + 8, labelW, 22);
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 11px Galmuri11, monospace';
-      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(r.x + 10, r.y + 8, labelW, 22);
+      ctx.strokeStyle = room.accent; ctx.lineWidth = 2; ctx.strokeRect(r.x + 10, r.y + 8, labelW, 22);
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px Galmuri11, monospace'; ctx.textAlign = 'left';
       ctx.fillText(room.name, r.x + 18, r.y + 23);
 
-      // Decorative Plant
-      const px = r.x + r.w - 26;
-      const py = r.y + 20;
-      ctx.fillStyle = '#92400e';
-      ctx.fillRect(px, py + 8, 12, 9);
-      ctx.fillStyle = '#16a34a';
-      ctx.fillRect(px - 2, py, 16, 8);
-      ctx.fillStyle = '#4ade80';
-      ctx.fillRect(px + 2, py - 4, 8, 5);
+      const px = r.x + r.w - 26, py = r.y + 20;
+      ctx.fillStyle = '#92400e'; ctx.fillRect(px, py + 8, 12, 9);
+      ctx.fillStyle = '#16a34a'; ctx.fillRect(px - 2, py, 16, 8);
+      ctx.fillStyle = '#4ade80'; ctx.fillRect(px + 2, py - 4, 8, 5);
     }
 
     function drawNpcUnit(npc) {
-      const np = npc.pos;
-      const halfW = Math.floor(npc.deskWidth / 2);
-      const idleBob = Math.sin(tick * 0.06 + np.x * 0.05) * 1.1;
-
-      drawPixelCharacter(np.x, np.y - 6, npc.sprite, false, idleBob);
-
-      // Desk
+      const np = npc.pos, halfW = Math.floor(npc.deskWidth / 2);
+      drawPixelCharacter(np.x, np.y - 6, npc.sprite, false, Math.sin(tick * 0.06 + np.x * 0.05) * 1.1);
       ctx.fillStyle = (npc.isTeamLead || npc.isStrategyLead) ? '#713f12' : '#78350f';
       ctx.fillRect(np.x - halfW, np.y + 4, npc.deskWidth, 16);
       ctx.fillStyle = (npc.isTeamLead || npc.isStrategyLead) ? '#ca8a04' : '#b45309';
       ctx.fillRect(np.x - halfW, np.y + 2, npc.deskWidth, 4);
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(np.x - 13, np.y - 7, 26, 13);
+      ctx.fillStyle = npc.accent; ctx.fillRect(np.x - 10, np.y - 4, 20, 7);
+      if (Math.floor((tick + np.x) / 30) % 2 === 0) { ctx.fillStyle = '#ffffff'; ctx.fillRect(np.x - 7, np.y - 2, 5, 2); }
 
-      // Monitor
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(np.x - 13, np.y - 7, 26, 13);
-      ctx.fillStyle = npc.accent;
-      ctx.fillRect(np.x - 10, np.y - 4, 20, 7);
-      if (Math.floor((tick + np.x) / 30) % 2 === 0) {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(np.x - 7, np.y - 2, 5, 2);
-      }
-
-      // Nameplate
       const tagW = Math.max(78, npc.shortName.length * 9 + 14);
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)';
-      ctx.fillRect(np.x - tagW / 2, np.y + 23, tagW, 15);
-      ctx.fillStyle = npc.accent;
-      ctx.font = 'bold 10px Galmuri11, monospace';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)'; ctx.fillRect(np.x - tagW / 2, np.y + 23, tagW, 15);
+      ctx.fillStyle = npc.accent; ctx.font = 'bold 10px Galmuri11, monospace'; ctx.textAlign = 'center';
       ctx.fillText(npc.shortName, np.x, np.y + 34);
 
-      // 1일/15일 정기회의 자동 알림 배지 (소피아 머리 위)
       if (npc.isStrategyLead && MEETING_STATUS.isToday && nearestNpcId !== npc.id) {
         const bounce = Math.sin(tick * 0.16) * 3;
-        ctx.fillStyle = '#ef4444';
-        ctx.fillRect(np.x - 14, np.y - 48 + bounce, 28, 18);
-        ctx.strokeStyle = '#fef2f2';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(np.x - 14, np.y - 48 + bounce, 28, 18);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 11px Galmuri11, monospace';
-        ctx.fillText('!', np.x, np.y - 35 + bounce);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(np.x - 14, np.y - 48 + bounce, 28, 18);
+        ctx.strokeStyle = '#fef2f2'; ctx.lineWidth = 2; ctx.strokeRect(np.x - 14, np.y - 48 + bounce, 28, 18);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Galmuri11, monospace'; ctx.fillText('!', np.x, np.y - 35 + bounce);
       }
 
-      // Interaction Bubble
       if (nearestNpcId === npc.id) {
         const floatY = Math.sin(tick * 0.12) * 3;
-        ctx.fillStyle = '#fbbf24';
-        ctx.fillRect(np.x - 42, np.y - 46 + floatY, 84, 17);
-        ctx.strokeStyle = '#020617';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(np.x - 42, np.y - 46 + floatY, 84, 17);
-        ctx.fillStyle = '#020617';
-        ctx.font = 'bold 10px Galmuri11, monospace';
-        ctx.fillText('[Space] 말걸기', np.x, np.y - 34 + floatY);
+        ctx.fillStyle = '#fbbf24'; ctx.fillRect(np.x - 42, np.y - 46 + floatY, 84, 17);
+        ctx.strokeStyle = '#020617'; ctx.lineWidth = 2; ctx.strokeRect(np.x - 42, np.y - 46 + floatY, 84, 17);
+        ctx.fillStyle = '#020617'; ctx.font = 'bold 10px Galmuri11, monospace'; ctx.fillText('[Space] 말걸기', np.x, np.y - 34 + floatY);
       }
     }
 
     function draw() {
-      ctx.fillStyle = '#0b1120';
-      ctx.fillRect(0, 0, W, H);
-
-      // Central Hallway Carpet
+      ctx.fillStyle = '#0b1120'; ctx.fillRect(0, 0, W, H);
       ctx.fillStyle = '#1e293b';
       ctx.fillRect(20, 220, W - 40, 40);
       ctx.fillRect(240, 20, 36, 200);
       ctx.fillRect(440, 260, 36, 220);
-
       ROOMS.forEach(drawRoom);
+      for (const id in NPCS) drawNpcUnit(NPCS[id]);
 
-      for (const id in NPCS) {
-        drawNpcUnit(NPCS[id]);
-      }
-
-      // CEO Avatar
       drawPixelCharacter(player.x, player.y, {
-        shirt: '#0f172a',
-        trim: '#fbbf24',
-        hair: '#1e293b',
-        hairStyle: 'parted',
-        skin: '#fde68a',
-        glasses: false,
-        beard: false,
-        goggles: false,
-        headset: false,
-        epaulette: false
+        shirt: '#0f172a', trim: '#fbbf24', hair: '#1e293b', hairStyle: 'parted',
+        skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: false, epaulette: false
       }, true, 0);
-
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.92)';
-      ctx.fillRect(Math.round(player.x) - 18, Math.round(player.y) + 18, 36, 13);
-      ctx.fillStyle = '#020617';
-      ctx.font = 'bold 9px Galmuri11, monospace';
-      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.92)'; ctx.fillRect(Math.round(player.x) - 18, Math.round(player.y) + 18, 36, 13);
+      ctx.fillStyle = '#020617'; ctx.font = 'bold 9px Galmuri11, monospace'; ctx.textAlign = 'center';
       ctx.fillText('CEO', Math.round(player.x), Math.round(player.y) + 28);
     }
 
-    function loop() {
-      update();
-      draw();
-      requestAnimationFrame(loop);
-    }
+    function loop() { update(); draw(); requestAnimationFrame(loop); }
 
+    updateConnHud();
     initMeetingHud();
     renderQuests();
     loop();
