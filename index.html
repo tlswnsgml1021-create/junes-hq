@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JunesStory HQ v1.0 — 2D 가상 오피스</title>
+  <title>JunesStory HQ v1.1 — 2D 가상 오피스</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
   <style>
     :root {
@@ -16,6 +16,7 @@
       --muted: #94a3b8;
       --gold: #fbbf24;
       --emerald: #34d399;
+      --teal: #14b8a6;
       --sky: #38bdf8;
       --rose: #fb7185;
     }
@@ -34,7 +35,6 @@
       user-select: none;
     }
 
-    /* Pixel Box Styling */
     .pixel-box {
       background: var(--panel);
       border: 3px solid var(--border-light);
@@ -45,7 +45,7 @@
     /* Top HUD */
     .hud {
       width: 100%;
-      max-width: 980px;
+      max-width: 1060px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -54,11 +54,7 @@
       padding: 10px 14px;
       margin-bottom: 10px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
       background: var(--gold);
       color: #0f172a;
@@ -68,23 +64,10 @@
       border: 2px solid #0f172a;
       box-shadow: 2px 2px 0 #020617;
     }
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.3px;
-    }
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
+    .brand-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
-    .quest-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .quest-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .xp-wrap {
       display: flex;
       align-items: center;
@@ -132,27 +115,32 @@
     .pixel-btn.gold:hover { background: #b45309; }
     .pixel-btn.emerald { background: #059669; border-color: #6ee7b7; }
     .pixel-btn.emerald:hover { background: #047857; }
+    .pixel-btn.teal { background: #0f766e; border-color: #5eead4; }
+    .pixel-btn.teal:hover { background: #115e59; }
+    .pixel-btn.disabled {
+      background: #1e293b;
+      border-color: #475569;
+      color: #64748b;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
 
     /* Main Layout */
     .workspace {
       width: 100%;
-      max-width: 980px;
+      max-width: 1060px;
       display: grid;
-      grid-template-columns: 1fr 270px;
+      grid-template-columns: 1fr 280px;
       gap: 12px;
       align-items: start;
     }
 
-    /* Game Canvas Stage */
-    .stage-wrap {
-      padding: 8px;
-      position: relative;
-    }
+    .stage-wrap { padding: 8px; position: relative; }
     canvas#hqCanvas {
       width: 100%;
       height: auto;
       display: block;
-      background: #1a1c2c;
+      background: #111827;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       border: 2px solid #020617;
@@ -182,15 +170,9 @@
       margin: 0 1px;
     }
 
-    /* Right Sidebar: Quick Dept + Daily Quest */
-    .sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .side-card {
-      padding: 12px;
-    }
+    /* Sidebar */
+    .sidebar { display: flex; flex-direction: column; gap: 12px; }
+    .side-card { padding: 12px; }
     .side-title {
       font-size: 13px;
       font-weight: 700;
@@ -203,31 +185,56 @@
       padding-bottom: 6px;
     }
 
-    .dept-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
+    .dept-list { display: flex; flex-direction: column; gap: 6px; }
     .dept-btn {
       width: 100%;
       text-align: left;
       justify-content: space-between;
-      padding: 8px 10px;
+      padding: 7px 10px;
       background: var(--panel-dark);
       border: 2px solid var(--border);
       font-size: 12px;
     }
     .dept-btn:hover { border-color: var(--gold); background: #1e293b; }
-    .dept-tag {
-      font-size: 10px;
-      color: var(--muted);
-    }
+    .dept-tag { font-size: 10px; color: var(--muted); }
 
-    .quest-list {
+    .sub-team-box {
+      background: #0b1322;
+      border: 2px solid #115e59;
+      padding: 8px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 5px;
     }
+    .sub-team-head {
+      font-size: 11px;
+      font-weight: 700;
+      color: #5eead4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+    }
+    .sub-member-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+    }
+    .member-btn {
+      font-size: 11px;
+      padding: 6px 7px;
+      justify-content: space-between;
+      background: #132238;
+      border-color: #2dd4bf;
+    }
+    .member-btn.lead {
+      grid-column: 1 / -1;
+      background: #0f3d3e;
+      border-color: #fbbf24;
+      color: #fef3c7;
+    }
+
+    .quest-list { display: flex; flex-direction: column; gap: 8px; }
     .quest-item {
       display: flex;
       align-items: flex-start;
@@ -247,16 +254,13 @@
       height: 15px;
       cursor: pointer;
     }
-    .quest-item.done span {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
+    .quest-item.done span { text-decoration: line-through; color: var(--muted); }
 
-    /* RPG Dialogue Modal */
+    /* RPG Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.8);
       display: none;
       align-items: center;
       justify-content: center;
@@ -266,7 +270,7 @@
     .modal-backdrop.open { display: flex; }
     .modal-box {
       width: 100%;
-      max-width: 620px;
+      max-width: 650px;
       max-height: 90vh;
       overflow-y: auto;
       padding: 16px;
@@ -283,23 +287,18 @@
       padding-bottom: 10px;
       margin-bottom: 12px;
     }
-    .npc-id {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .npc-avatar {
-      width: 44px;
-      height: 44px;
+    .npc-id { display: flex; align-items: center; gap: 12px; }
+    canvas#portraitCanvas {
+      width: 56px;
+      height: 56px;
       border: 2px solid var(--gold);
       background: #1e293b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      flex-shrink: 0;
     }
     .npc-name { font-size: 15px; font-weight: 700; color: var(--gold); }
-    .npc-role { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .npc-role { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
     .dialogue-box {
       background: #1e293b;
@@ -318,10 +317,47 @@
       margin: 12px 0 6px;
       letter-spacing: 0.4px;
     }
-    .portal-grid {
+    .portal-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+
+    /* Ryan's One-Stop Pipeline Panel */
+    .pipeline-panel {
+      background: #0b1322;
+      border: 2px solid #14b8a6;
+      padding: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pipe-step {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #111827;
+      border: 2px solid #334155;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .pipe-step.done { border-color: #10b981; background: #06281e; }
+    .pipe-left { display: flex; align-items: center; gap: 8px; }
+    .pipe-left input { width: 15px; height: 15px; accent-color: #10b981; cursor: pointer; }
+    .pipe-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      background: #0f766e;
+      color: #ccfbf1;
+      border: 1px solid #5eead4;
+    }
+
+    .lv2-banner {
+      background: #172554;
+      border: 2px dashed #60a5fa;
+      padding: 9px 11px;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #dbeafe;
       margin-bottom: 12px;
     }
 
@@ -339,11 +375,7 @@
       gap: 6px;
       margin-bottom: 8px;
     }
-    .prompt-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--emerald);
-    }
+    .prompt-title { font-size: 12px; font-weight: 700; color: var(--emerald); }
     .prompt-preview {
       font-family: inherit;
       font-size: 11px;
@@ -358,7 +390,6 @@
       margin: 0;
     }
 
-    /* Toast */
     #toast {
       position: fixed;
       bottom: 20px;
@@ -376,12 +407,9 @@
       transition: all 0.2s ease;
       z-index: 100;
     }
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 860px) {
+    @media (max-width: 900px) {
       .workspace { grid-template-columns: 1fr; }
       .stage-hint { font-size: 10px; }
     }
@@ -392,10 +420,10 @@
   <!-- TOP HUD -->
   <header class="hud pixel-box">
     <div class="brand">
-      <div class="brand-badge">HQ v1.0</div>
+      <div class="brand-badge">HQ v1.1</div>
       <div>
         <div class="brand-title">JUNESSTORY 가상 오피스</div>
-        <div class="brand-sub">목표: 월 순수익 200만 원 · 4대 부서 통합 관제</div>
+        <div class="brand-sub">키워드 발굴팀 4인 개편(Level 1) · 월 200만 원 프로젝트</div>
       </div>
     </div>
 
@@ -405,7 +433,7 @@
         <div class="xp-track"><div id="xpFill" class="xp-fill"></div></div>
         <strong id="xpText" style="color: var(--emerald);">0/4</strong>
       </div>
-      <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="pixel-btn primary">✨ Gemini 열기</a>
+      <a href="https://gemini.google.com/app" target="_blank" rel="noopener" class="pixel-btn primary">Gemini 열기</a>
     </div>
   </header>
 
@@ -413,13 +441,13 @@
   <main class="workspace">
     <!-- LEFT: 2D PIXEL RPG CANVAS -->
     <section class="stage-wrap pixel-box">
-      <canvas id="hqCanvas" width="640" height="440"></canvas>
+      <canvas id="hqCanvas" width="720" height="480"></canvas>
       <div class="stage-hint">
         <div>
-          🎮 PC 이동: <span class="key-cap">W</span><span class="key-cap">A</span><span class="key-cap">S</span><span class="key-cap">D</span> 또는 <span class="key-cap">방향키</span> · 말걸기: <span class="key-cap">Space</span>
+          PC 이동: <span class="key-cap">W</span><span class="key-cap">A</span><span class="key-cap">S</span><span class="key-cap">D</span> 또는 <span class="key-cap">방향키</span> · 말걸기: <span class="key-cap">Space</span>
         </div>
         <div>
-          ⚡ 빠른 실행: <strong>부서 방이나 NPC를 바로 클릭/터치</strong>
+          빠른 실행: <strong>맵 위 NPC 또는 부서 방 직접 클릭/터치</strong>
         </div>
       </div>
     </section>
@@ -428,24 +456,47 @@
     <aside class="sidebar">
       <div class="side-card pixel-box">
         <h2 class="side-title">
-          <span>🚪 부서 바로가기</span>
+          <span>부서 · 직원 호출</span>
           <span style="font-size:10px; color:var(--muted);">1-Tap</span>
         </h2>
         <div class="dept-list">
-          <button type="button" class="pixel-btn dept-btn" onclick="openDept('strategy')">
-            <span>🏢 전략기획실</span>
+          <button type="button" class="pixel-btn dept-btn" onclick="openNpc('strategy_lead')">
+            <span>전략기획실</span>
             <span class="dept-tag">회의 · 마감</span>
           </button>
-          <button type="button" class="pixel-btn dept-btn" onclick="openDept('keyword')">
-            <span>🔍 키워드 발굴팀</span>
-            <span class="dept-tag">시트 · 지식iN</span>
-          </button>
-          <button type="button" class="pixel-btn dept-btn" onclick="openDept('content')">
-            <span>⚙️ 콘텐츠·자동화실</span>
+
+          <!-- 키워드 발굴팀 4인 전용 호출 패널 -->
+          <div class="sub-team-box">
+            <div class="sub-team-head">
+              <span>키워드 발굴팀 (4인)</span>
+              <span style="font-size:9px; color:#99f6e4;">Level 1</span>
+            </div>
+            <div class="sub-member-grid">
+              <button type="button" class="pixel-btn member-btn lead" onclick="openNpc('ryan')">
+                <span>라이언 (발굴팀장)</span>
+                <span style="font-size:10px; color:#fde68a;">원스톱 지휘</span>
+              </button>
+              <button type="button" class="pixel-btn member-btn" onclick="openNpc('knox')">
+                <span>녹스</span>
+                <span class="dept-tag">Step 1</span>
+              </button>
+              <button type="button" class="pixel-btn member-btn" onclick="openNpc('jason')">
+                <span>제이슨</span>
+                <span class="dept-tag">Step 2</span>
+              </button>
+              <button type="button" class="pixel-btn member-btn" style="grid-column: 1 / -1;" onclick="openNpc('michael')">
+                <span>미카엘 (검수 · 장전)</span>
+                <span class="dept-tag">Step 3</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="pixel-btn dept-btn" onclick="openNpc('content_mgr')">
+            <span>콘텐츠·자동화실</span>
             <span class="dept-tag">발행 · 이미지</span>
           </button>
-          <button type="button" class="pixel-btn dept-btn" onclick="openDept('analytics')">
-            <span>📊 본진 관제센터</span>
+          <button type="button" class="pixel-btn dept-btn" onclick="openNpc('analytics_lead')">
+            <span>본진 관제센터</span>
             <span class="dept-tag">애드센스 · CRO</span>
           </button>
         </div>
@@ -453,7 +504,7 @@
 
       <div class="side-card pixel-box">
         <h2 class="side-title">
-          <span>📜 오늘의 일일 퀘스트</span>
+          <span>오늘의 일일 퀘스트</span>
           <button type="button" onclick="resetQuests()" style="background:none;border:none;color:var(--muted);font-family:inherit;font-size:10px;cursor:pointer;">초기화</button>
         </h2>
         <div id="questList" class="quest-list"></div>
@@ -466,7 +517,7 @@
     <div class="modal-box">
       <div class="modal-header">
         <div class="npc-id">
-          <div id="modalAvatar" class="npc-avatar">🧑‍💼</div>
+          <canvas id="portraitCanvas" width="32" height="32"></canvas>
           <div>
             <div id="modalName" class="npc-name">NPC 이름</div>
             <div id="modalRole" class="npc-role">부서 역할</div>
@@ -476,12 +527,15 @@
       </div>
 
       <div id="modalDialogue" class="dialogue-box"></div>
+      <div id="modalSpecial"></div>
 
-      <div class="section-label">▶ 부서 전용 포털 바로가기</div>
+      <div class="section-label">▶ 전용 포털 바로가기</div>
       <div id="modalPortals" class="portal-grid"></div>
 
-      <div class="section-label">▶ 전용 경량 프롬프트 (AI 지시문 1초 복사)</div>
-      <div id="modalPrompts"></div>
+      <div id="modalPromptsWrap">
+        <div class="section-label">▶ 전용 경량 프롬프트 (1초 복사)</div>
+        <div id="modalPrompts"></div>
+      </div>
     </div>
   </div>
 
@@ -489,25 +543,72 @@
 
   <script>
     // =========================================================================
-    // 1. DEPARTMENT & NPC DATA (보안 준수: 공개 안전 URL + 경량 프롬프트만 탑재)
+    // 1. ROOM DEFINITIONS (키워드 발굴팀 방을 우상단에 넓게 배치)
     // =========================================================================
-    const DEPARTMENTS = {
-      strategy: {
+    const ROOMS = [
+      {
         id: 'strategy',
-        roomName: '전략기획실',
-        npcName: '전략기획팀장 (CEO 보좌)',
-        role: '전략집 총괄 · 월 1~2회 회의 · 일일 마감 업데이트',
-        emoji: '🧑‍💼',
-        npcColor: '#fbbf24',
-        shirtColor: '#1e3a8a',
-        rect: { x: 24, y: 24, w: 280, h: 176 },
-        floorColor: '#3b2f2f',
-        tileAlt: '#453737',
-        npcPos: { x: 164, y: 92 },
-        dialogue: '대표님, 어서 오십시오! 전략집 원본은 건드리지 않고 안전하게 보관 중입니다. 일일 작업 시작이나 마감 기록, 혹은 새 전략 2차 검증이 필요하시면 아래 지시문을 꺼내 쓰십시오.',
+        name: '전략기획실',
+        accent: '#fbbf24',
+        rect: { x: 20, y: 20, w: 236, h: 206 },
+        floorColor: '#352a2a',
+        tileAlt: '#3f3232'
+      },
+      {
+        id: 'keyword',
+        name: '키워드 발굴팀 (4인 · Lv.1)',
+        accent: '#2dd4bf',
+        rect: { x: 292, y: 20, w: 408, h: 230 },
+        floorColor: '#163036',
+        tileAlt: '#1b3a41'
+      },
+      {
+        id: 'content',
+        name: '콘텐츠·자동화실',
+        accent: '#38bdf8',
+        rect: { x: 20, y: 266, w: 320, h: 194 },
+        floorColor: '#1e293b',
+        tileAlt: '#263449'
+      },
+      {
+        id: 'analytics',
+        name: '본진 관제센터',
+        accent: '#fb7185',
+        rect: { x: 376, y: 286, w: 324, h: 174 },
+        floorColor: '#231f33',
+        tileAlt: '#2c2740'
+      }
+    ];
+
+    // =========================================================================
+    // 2. NPC DEFINITIONS (이모티콘 0개 · 통일 유니폼 + 개별 픽셀 생김새)
+    // =========================================================================
+    const NPCS = {
+      strategy_lead: {
+        id: 'strategy_lead',
+        roomId: 'strategy',
+        shortName: '기획팀장',
+        name: '전략기획팀장',
+        role: '전략기획실 · 전략집 총괄 · 일일 마감',
+        accent: '#fbbf24',
+        pos: { x: 138, y: 112 },
+        deskWidth: 68,
+        sprite: {
+          shirt: '#1e3a8a',
+          trim: '#fbbf24',
+          hair: '#1e293b',
+          hairStyle: 'parted',
+          skin: '#fde68a',
+          glasses: true,
+          beard: false,
+          goggles: false,
+          headset: false,
+          epaulette: true
+        },
+        dialogue: '대표님, 전략집 원본은 안전하게 보존 중입니다. 일일 시작 브리핑이나 마감 3종 문서 업데이트, 전략 2차 검증이 필요할 때 지시문을 꺼내 쓰십시오.',
         portals: [
-          { label: '📁 구글 드라이브', url: 'https://drive.google.com/drive/my-drive' },
-          { label: '✨ Gemini 열기', url: 'https://gemini.google.com/app' }
+          { label: '구글 드라이브', url: 'https://drive.google.com/drive/my-drive' },
+          { label: 'Gemini 열기', url: 'https://gemini.google.com/app' }
         ],
         prompts: [
           {
@@ -524,84 +625,210 @@
           }
         ]
       },
-      keyword: {
-        id: 'keyword',
-        roomName: '키워드 발굴팀',
-        npcName: '키워드 리서처',
-        role: '시트 v3.5 빈집 발굴 · Stand by 장전 · 지식iN 스캔',
-        emoji: '🔎',
-        npcColor: '#34d399',
-        shirtColor: '#065f46',
-        rect: { x: 336, y: 24, w: 280, h: 176 },
-        floorColor: '#1f363d',
-        tileAlt: '#244048',
-        npcPos: { x: 476, y: 92 },
-        dialogue: '대표님! 주말 PC에서 빈집 발굴기 v3.5(100점 스코어 + 자동 체크)를 돌리면 1주일치 대기열이 금방 찹니다. 지식iN 미채택 질문은 딱 3~5분만 스캔하고 빠져나오는 것 잊지 마세요!',
+
+      // --- 키워드 발굴팀 4인 (통일 유니폼: 다크 틸 필드 재킷 #0f766e) ---
+      ryan: {
+        id: 'ryan',
+        roomId: 'keyword',
+        shortName: '팀장 라이언',
+        name: '라이언 (발굴팀장)',
+        role: '키워드 발굴팀 총괄 · 주간 대기열 14건 지휘',
+        accent: '#fbbf24',
+        pos: { x: 496, y: 88 },
+        deskWidth: 78,
+        isTeamLead: true,
+        sprite: {
+          shirt: '#0f766e',
+          trim: '#fbbf24',
+          hair: '#451a03',
+          hairStyle: 'slick',
+          skin: '#fcd34d',
+          glasses: false,
+          beard: true,
+          goggles: false,
+          headset: false,
+          epaulette: true
+        },
+        dialogue: '대표님, 발굴팀 가동 준비 완료됐습니다. 바쁘시면 제 자리에서 아래 Step 1→2→3 원스톱 미션 패널로 한 번에 지휘하시고, 세부 작업은 녹스·제이슨·미카엘에게 바로 지시하시면 됩니다.',
         portals: [
-          { label: '📊 구글 스프레드시트', url: 'https://docs.google.com/spreadsheets/' },
-          { label: '🥝 블랙키위(보조)', url: 'https://blackkiwi.net/' },
-          { label: '💡 네이버 지식iN', url: 'https://kin.naver.com/' }
+          { label: '구글 시트 (v3.5)', url: 'https://docs.google.com/spreadsheets/' },
+          { label: 'Airtable 대기열', url: 'https://airtable.com/' }
         ],
         prompts: [
           {
-            title: '① 새 뿌리 키워드 추천 요청 (경량)',
-            text: `현재 내 본진 주제(건강보험 환급금·숨은 보험금·휴면예금·카드 포인트·리볼빙 해지·근로장려금·청년월세·햇살론 유스·소상공인 정책자금)와 연결되는 네이버 빈집 발굴기(v3.5)용 신규 뿌리 키워드 5개를 추천해 줘. 검색 의도가 뚜렷하고 본진 전환이 잘 되는 실수요 1~2단어 위주로 뽑아줘.`
-          },
-          {
-            title: '② 지식iN 미채택 질문 1분 답변 생성',
-            text: `아래 네이버 지식iN 질문에 대해 홍보 티 나지 않는 성실한 1차 정보 답변을 작성해 줘. (해요체, 핵심 조건 요약 + 마지막에 본진 정리본 참고 안내 문구 자연스럽게 연결. 팩트 확인이 필요한 수치는 실시간 웹 검색으로 먼저 검증해 줘)\n\n[질문 붙여넣기]: `
+            title: '주간 키워드 포트폴리오 점검 요청',
+            text: `구글 드라이브의 'Adsense 실전 로그북' 내 현재 Stand by 대기열 14건과 발행 이력을 보고, 다음 주간 발굴 때 보강해야 할 부족 카테고리(생활 환급금 / 정부 지원금 / 신용·금융)와 신규 뿌리 키워드 방향을 3줄로 제안해 줘.`
           }
         ]
       },
-      content: {
-        id: 'content',
-        roomName: '콘텐츠·자동화실',
-        npcName: '콘텐츠 발행 매니저',
-        role: 'Airtable · Make v3.3 · 실시간 팩트체크 · 이미지 v1.1.2',
-        emoji: '⚙️',
-        npcColor: '#38bdf8',
-        shirtColor: '#1d4ed8',
-        rect: { x: 24, y: 240, w: 280, h: 176 },
-        floorColor: '#1e293b',
-        tileAlt: '#263449',
-        npcPos: { x: 164, y: 312 },
-        dialogue: '평일 3분 컷 발행 라인 가동 중입니다! Airtable에서 버튼 누른 뒤 Make v3.3 초안을 복사해서 아래 [초경량 검수 프롬프트]에 붙여넣으시면 실시간 팩트체크와 이미지 블록을 한 번에 끝내드립니다.',
+
+      knox: {
+        id: 'knox',
+        roomId: 'keyword',
+        shortName: '녹스 (S1)',
+        name: '녹스 (Step 1 · 정찰)',
+        role: '키워드 발굴팀 · 신규 뿌리 키워드 & 시즌 선점',
+        accent: '#5eead4',
+        pos: { x: 364, y: 184 },
+        deskWidth: 66,
+        sprite: {
+          shirt: '#0f766e',
+          trim: '#5eead4',
+          hair: '#eab308',
+          hairStyle: 'spiky',
+          skin: '#fde68a',
+          glasses: false,
+          beard: false,
+          goggles: true,
+          headset: false,
+          epaulette: false
+        },
+        dialogue: '대표님! 새 사냥터 찾으실 타이밍인가요? 본진 10대 주제랑 이달 시즌 일정에 맞춰서 시트 A10에 바로 넣을 뿌리 키워드랑 노이즈 차단 단어 5세트 뽑아드릴게요.',
         portals: [
-          { label: '📋 Airtable 대기열', url: 'https://airtable.com/' },
-          { label: '⚡ Make 시나리오', url: 'https://eu1.make.com/' },
-          { label: '🎨 이미지 생성기', url: 'https://tlswnsgml1021-create.github.io/junes-img-tool/' },
-          { label: '🟢 네이버 블로그', url: 'https://blog.naver.com/tlswnsgml1021' }
+          { label: '구글 시트 (설정_입력)', url: 'https://docs.google.com/spreadsheets/' },
+          { label: '네이버 데이터랩', url: 'https://datalab.naver.com/' }
         ],
         prompts: [
           {
-            title: '① [평일 주력] Make v3.3 초안 실시간 팩트체크 (초경량)',
+            title: 'Step 1: 시트 v3.5용 뿌리 키워드 5세트 추천',
+            text: `내 애드센스 본진 10대 주제(건강보험 환급금·국세/통신비 환급·숨은 보험금·휴면예금·카드 포인트·리볼빙 해지·근로장려금·청년월세·햇살론 유스·소상공인 정책자금)와 현재 시점(월별 시즌 포함)에 맞는 네이버 빈집 발굴기 v3.5용 신규 뿌리 키워드 5세트를 추천해 줘.\n출력은 시트 A10:B14에 바로 넣을 수 있게 [뿌리 키워드(1~2단어) | 필수 포함 단어] 표 형식으로 줘.`
+          }
+        ]
+      },
+
+      jason: {
+        id: 'jason',
+        roomId: 'keyword',
+        shortName: '제이슨 (S2)',
+        name: '제이슨 (Step 2 · 채굴)',
+        role: '키워드 발굴팀 · 공식 API v3.5 채굴 & 100점 스코어링',
+        accent: '#5eead4',
+        pos: { x: 496, y: 184 },
+        deskWidth: 66,
+        isLevel2Slot: true,
+        sprite: {
+          shirt: '#0f766e',
+          trim: '#5eead4',
+          hair: '#0f172a',
+          hairStyle: 'neat',
+          skin: '#fef08a',
+          glasses: true,
+          beard: false,
+          goggles: false,
+          headset: true,
+          epaulette: false
+        },
+        dialogue: '공식 API v3.5 엔진 대기 중입니다. 시트 상단 [준스토리 발굴기 > 2. 빈집 키워드 자동 발굴 실행]만 누르시면 Airtable 중복 제외하고 75점 이상 상위 15건까지 자동 체크해 드립니다.',
+        portals: [
+          { label: '구글 시트 v3.5 열기', url: 'https://docs.google.com/spreadsheets/' }
+        ],
+        prompts: [
+          {
+            title: 'v3.5 점수 기준 튜닝 상담',
+            text: `현재 구글 시트 빈집 발굴기 v3.5(상위3 빈틈 30 + 최근30일 제목 25 + 상위100 제목 15 + 검색량 300~3,000 우대 15 + 누적포화도 10 + 노후도 5, 75점↑ 자동 체크)를 돌려봤는데, 아래 결과에서 가중치를 조정할 부분이 있는지 진단해 줘.\n\n[발굴 결과 붙여넣기]: `
+          }
+        ]
+      },
+
+      michael: {
+        id: 'michael',
+        roomId: 'keyword',
+        shortName: '미카엘 (S3)',
+        name: '미카엘 (Step 3 · 검수/장전)',
+        role: '키워드 발굴팀 · 20초 모바일 확인 & Airtable 전송',
+        accent: '#5eead4',
+        pos: { x: 628, y: 184 },
+        deskWidth: 66,
+        sprite: {
+          shirt: '#0f766e',
+          trim: '#5eead4',
+          hair: '#334155',
+          hairStyle: 'medium',
+          skin: '#fde68a',
+          glasses: false,
+          beard: false,
+          goggles: false,
+          headset: false,
+          epaulette: false
+        },
+        dialogue: '제이슨이 자동 체크해 둔 상위 후보만 [모바일 확인 ↗]으로 20초만 훑어봐 주세요. 인플루언서 도배 키워드만 체크 풀고 [3. 선택한 키워드 Airtable 전송] 누르시면 Stand by 장전 완료입니다.',
+        portals: [
+          { label: '구글 시트 (발굴결과)', url: 'https://docs.google.com/spreadsheets/' },
+          { label: 'Airtable Stand by 확인', url: 'https://airtable.com/' },
+          { label: '블랙키위 (보조 교차검증)', url: 'https://blackkiwi.net/' }
+        ],
+        prompts: []
+      },
+
+      // --- 타 부서 NPC ---
+      content_mgr: {
+        id: 'content_mgr',
+        roomId: 'content',
+        shortName: '발행매니저',
+        name: '콘텐츠 발행 매니저',
+        role: '콘텐츠·자동화실 · Make v3.3 · 실시간 팩트체크 · 이미지 v1.1.2',
+        accent: '#38bdf8',
+        pos: { x: 180, y: 356 },
+        deskWidth: 74,
+        sprite: {
+          shirt: '#1d4ed8',
+          trim: '#93c5fd',
+          hair: '#7c2d12',
+          hairStyle: 'medium',
+          skin: '#fde68a',
+          glasses: false,
+          beard: false,
+          goggles: false,
+          headset: true,
+          epaulette: false
+        },
+        dialogue: '평일 3분 컷 발행 라인 가동 중입니다! Airtable에서 버튼 누른 뒤 Make v3.3 초안을 아래 [초경량 검수 프롬프트]에 붙여넣으시면 실시간 팩트체크와 v1.1.2 이미지 블록을 한 번에 끝내드립니다.',
+        portals: [
+          { label: 'Airtable 대기열', url: 'https://airtable.com/' },
+          { label: 'Make 시나리오', url: 'https://eu1.make.com/' },
+          { label: '이미지 생성기 v1.1.2', url: 'https://tlswnsgml1021-create.github.io/junes-img-tool/' },
+          { label: '네이버 블로그', url: 'https://blog.naver.com/tlswnsgml1021' }
+        ],
+        prompts: [
+          {
+            title: '[평일 주력] Make v3.3 초안 실시간 팩트체크 (초경량)',
             text: `[RULE-03 강제] 아래 Make v3.3 네이버 초안을 받자마자 기존 지식 추정 검수 금지! 반드시 실시간 웹 검색을 최우선 실행해 최신 약관·금액·기간·앱 메뉴명을 1차 팩트체크해 줘.\n검증 후 ① 추천 제목, ② [확인] 태그 제거된 최종 해요체 복붙본(마크다운·외부링크 금지), ③ 브릿지 안내 문구 1줄, ④ 안전 태그 5개, ⑤ 이미지 생성기 v1.1.2 복붙 블록(카테고리/배지/제목/서브/표제목/표기준/표항목/하단팁)을 한 번에 출력해 줘.\n\n[Make 초안 붙여넣기]: `
           }
         ]
       },
-      analytics: {
-        id: 'analytics',
-        roomName: '본진 관제센터',
-        npcName: '수익 관제 분석가',
-        role: 'index001 · 애드센스 5지표 · GA4 · MS Clarity CRO',
-        emoji: '📊',
-        npcColor: '#fb7185',
-        shirtColor: '#881337',
-        rect: { x: 336, y: 240, w: 280, h: 176 },
-        floorColor: '#231f33',
-        tileAlt: '#2c2740',
-        npcPos: { x: 476, y: 312 },
-        dialogue: '대표님, 현재 최우선 임무는 네이버 유입이 비노출 브릿지를 거쳐 본진(index001) PV와 애드센스 수익으로 전환되는지 확인하는 것입니다! 100~300세션이 모이면 Clarity 히트맵 수술에 들어갑니다.',
+
+      analytics_lead: {
+        id: 'analytics_lead',
+        roomId: 'analytics',
+        shortName: '관제분석가',
+        name: '수익 관제 분석가',
+        role: '본진 관제센터 · 애드센스 5지표 · GA4 · MS Clarity CRO',
+        accent: '#fb7185',
+        pos: { x: 538, y: 368 },
+        deskWidth: 74,
+        sprite: {
+          shirt: '#881337',
+          trim: '#fda4af',
+          hair: '#0f172a',
+          hairStyle: 'parted',
+          skin: '#fde68a',
+          glasses: true,
+          beard: false,
+          goggles: false,
+          headset: false,
+          epaulette: false
+        },
+        dialogue: '대표님, 지금 최우선 지표는 네이버 유입이 비노출 브릿지를 거쳐 본진(index001) PV와 애드센스 수익으로 전환되는지 여부입니다. 100~300세션이 모이면 Clarity 히트맵 수술에 들어갑니다.',
         portals: [
-          { label: '🏠 1층 대문 (index001)', url: 'https://index001.junesstory.com' },
-          { label: '💰 애드센스', url: 'https://adsense.google.com/' },
-          { label: '📈 GA4', url: 'https://analytics.google.com/' },
-          { label: '🔥 MS Clarity', url: 'https://clarity.microsoft.com/' },
-          { label: '🔍 서치콘솔', url: 'https://search.google.com/search-console' }
+          { label: '1층 대문 (index001)', url: 'https://index001.junesstory.com' },
+          { label: '애드센스', url: 'https://adsense.google.com/' },
+          { label: 'GA4', url: 'https://analytics.google.com/' },
+          { label: 'MS Clarity', url: 'https://clarity.microsoft.com/' },
+          { label: '서치콘솔', url: 'https://search.google.com/search-console' }
         ],
         prompts: [
           {
-            title: '① 브릿지 전환율 & 애드센스 5지표 정밀 진단',
+            title: '브릿지 전환율 & 애드센스 5지표 정밀 진단',
             text: `구글 드라이브의 'Adsense 현황 리포트'를 참고해서 오늘 내가 가져온 네이버 조회수·브릿지 읽음 수·애드센스 5지표(PV/RPM/CPC/CTR)를 분석해 줘. 전환 누수가 어디서 생기는지 냉정하게 진단하고 바로 적용할 개선 액션 1가지만 딱 짚어줘.\n\n[오늘 지표 입력]: `
           }
         ]
@@ -609,29 +836,30 @@
     };
 
     // =========================================================================
-    // 2. DAILY QUESTS (localStorage)
+    // 3. STATE: DAILY QUESTS + KEYWORD PIPELINE CHECKS
     // =========================================================================
     const DEFAULT_QUESTS = [
-      { id: 'q1', text: '전날 발행 노출·브릿지·애드센스 3분 점검', done: false },
+      { id: 'q1', text: '전날 노출·브릿지·애드센스 3분 점검', done: false },
       { id: 'q2', text: '네이버 1편 발행 (v3.3 + 실시간 팩트체크)', done: false },
       { id: 'q3', text: '네이버 2편 예약 (교차 주제 · 4시간+ 간격)', done: false },
       { id: 'q4', text: '마감 로그북·현황 리포트 업데이트', done: false }
     ];
 
-    let quests = loadQuests();
+    const DEFAULT_KW_STEPS = { s1: false, s2: false, s3: false };
 
-    function loadQuests() {
+    let quests = loadJson('junes_hq_quests_v1', DEFAULT_QUESTS);
+    let kwSteps = loadJson('junes_hq_kw_steps_v1', DEFAULT_KW_STEPS);
+
+    function loadJson(key, fallback) {
       try {
-        const saved = localStorage.getItem('junes_hq_quests_v1');
+        const saved = localStorage.getItem(key);
         if (saved) return JSON.parse(saved);
       } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_QUESTS));
+      return JSON.parse(JSON.stringify(fallback));
     }
 
-    function saveQuests() {
-      try {
-        localStorage.setItem('junes_hq_quests_v1', JSON.stringify(quests));
-      } catch (e) {}
+    function saveJson(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
     }
 
     function renderQuests() {
@@ -646,7 +874,7 @@
         label.innerHTML = `<input type="checkbox" ${q.done ? 'checked' : ''} /><span>${q.text}</span>`;
         label.querySelector('input').addEventListener('change', (e) => {
           q.done = e.target.checked;
-          saveQuests();
+          saveJson('junes_hq_quests_v1', quests);
           renderQuests();
         });
         wrap.appendChild(label);
@@ -659,70 +887,241 @@
 
     function resetQuests() {
       quests = JSON.parse(JSON.stringify(DEFAULT_QUESTS));
-      saveQuests();
+      saveJson('junes_hq_quests_v1', quests);
       renderQuests();
       showToast('일일 퀘스트를 초기화했습니다.');
     }
 
     // =========================================================================
-    // 3. MODAL & CLIPBOARD HANDLERS
+    // 4. PIXEL PORTRAIT RENDERER (대화창 전용 32x32 픽셀 초상화)
+    // =========================================================================
+    function drawPortrait(sprite) {
+      const pCanvas = document.getElementById('portraitCanvas');
+      const pCtx = pCanvas.getContext('2d');
+      pCtx.clearRect(0, 0, 32, 32);
+
+      // Background
+      pCtx.fillStyle = '#0f172a';
+      pCtx.fillRect(0, 0, 32, 32);
+
+      // Shoulders / Uniform
+      pCtx.fillStyle = sprite.shirt;
+      pCtx.fillRect(5, 22, 22, 10);
+      // Collar / Trim
+      pCtx.fillStyle = sprite.trim;
+      pCtx.fillRect(14, 23, 4, 9);
+      if (sprite.epaulette) {
+        pCtx.fillStyle = '#fbbf24';
+        pCtx.fillRect(5, 22, 5, 3);
+        pCtx.fillRect(22, 22, 5, 3);
+      }
+
+      // Neck & Face
+      pCtx.fillStyle = sprite.skin;
+      pCtx.fillRect(13, 19, 6, 4);
+      pCtx.fillRect(9, 8, 14, 12);
+
+      // Hair styles
+      pCtx.fillStyle = sprite.hair;
+      if (sprite.hairStyle === 'slick') {
+        pCtx.fillRect(8, 5, 16, 5);
+        pCtx.fillRect(8, 8, 2, 5);
+        pCtx.fillRect(22, 8, 2, 5);
+      } else if (sprite.hairStyle === 'spiky') {
+        pCtx.fillRect(8, 5, 16, 4);
+        pCtx.fillRect(10, 3, 3, 2);
+        pCtx.fillRect(15, 2, 3, 3);
+        pCtx.fillRect(20, 4, 3, 2);
+        pCtx.fillRect(8, 8, 2, 4);
+        pCtx.fillRect(22, 8, 2, 4);
+      } else if (sprite.hairStyle === 'medium') {
+        pCtx.fillRect(7, 5, 18, 5);
+        pCtx.fillRect(7, 8, 3, 10);
+        pCtx.fillRect(22, 8, 3, 10);
+      } else {
+        pCtx.fillRect(8, 5, 16, 5);
+        pCtx.fillRect(8, 8, 2, 6);
+        pCtx.fillRect(22, 8, 2, 6);
+      }
+
+      // Goggles on forehead (Knox)
+      if (sprite.goggles) {
+        pCtx.fillStyle = '#334155';
+        pCtx.fillRect(9, 7, 14, 3);
+        pCtx.fillStyle = '#38bdf8';
+        pCtx.fillRect(10, 7, 4, 3);
+        pCtx.fillRect(18, 7, 4, 3);
+      }
+
+      // Eyes
+      pCtx.fillStyle = '#0f172a';
+      pCtx.fillRect(12, 13, 2, 2);
+      pCtx.fillRect(18, 13, 2, 2);
+
+      // Glasses (Jason / Strategy / Analytics)
+      if (sprite.glasses) {
+        pCtx.fillStyle = '#020617';
+        pCtx.fillRect(10, 12, 6, 1);
+        pCtx.fillRect(16, 12, 6, 1);
+        pCtx.fillRect(10, 15, 6, 1);
+        pCtx.fillRect(16, 15, 6, 1);
+        pCtx.fillRect(10, 12, 1, 4);
+        pCtx.fillRect(15, 12, 2, 4);
+        pCtx.fillRect(21, 12, 1, 4);
+      }
+
+      // Headset (Jason / Content)
+      if (sprite.headset) {
+        pCtx.fillStyle = '#94a3b8';
+        pCtx.fillRect(7, 11, 2, 6);
+        pCtx.fillRect(23, 11, 2, 6);
+        pCtx.fillRect(21, 16, 3, 2);
+      }
+
+      // Beard (Ryan)
+      if (sprite.beard) {
+        pCtx.fillStyle = sprite.hair;
+        pCtx.fillRect(11, 17, 10, 3);
+        pCtx.fillRect(13, 19, 6, 1);
+      }
+    }
+
+    // =========================================================================
+    // 5. MODAL & INTERACTION HANDLERS
     // =========================================================================
     let isModalOpen = false;
+    let activeNpcId = null;
 
-    function openDept(deptId) {
-      const dept = DEPARTMENTS[deptId];
-      if (!dept) return;
+    function openNpc(npcId) {
+      const npc = NPCS[npcId];
+      if (!npc) return;
+      activeNpcId = npcId;
 
-      // CEO 아바타를 해당 NPC 앞자리로 살짝 이동 (시각적 재미)
-      player.x = dept.npcPos.x;
-      player.y = dept.npcPos.y + 42;
+      // CEO 아바타를 해당 NPC 책상 앞으로 이동
+      player.x = npc.pos.x;
+      player.y = Math.min(H - 34, npc.pos.y + 42);
       player.dir = 'up';
 
-      document.getElementById('modalAvatar').textContent = dept.emoji;
-      document.getElementById('modalName').textContent = dept.npcName;
-      document.getElementById('modalRole').textContent = `${dept.roomName} · ${dept.role}`;
-      document.getElementById('modalDialogue').textContent = `"${dept.dialogue}"`;
+      drawPortrait(npc.sprite);
+      document.getElementById('modalName').textContent = npc.name;
+      document.getElementById('modalRole').textContent = npc.role;
+      document.getElementById('modalDialogue').textContent = `"${npc.dialogue}"`;
 
+      // Special section: Ryan's One-Stop Pipeline OR Jason's Level 2 Slot
+      const specialWrap = document.getElementById('modalSpecial');
+      specialWrap.innerHTML = '';
+
+      if (npc.isTeamLead) {
+        specialWrap.innerHTML = renderRyanPipelineHtml();
+        bindRyanPipelineEvents();
+      } else if (npc.isLevel2Slot) {
+        specialWrap.innerHTML = `
+          <div class="lv2-banner">
+            <strong>[Level 2 업그레이드 예정 슬롯]</strong><br/>
+            Level 1 테스트가 끝나면 이 자리에 <strong>[제이슨, 원격 채굴 실행!]</strong> 버튼이 열립니다. (Apps Script 웹앱 API 연결로 평일 모바일에서도 시트 없이 바로 채굴·확인 가능)
+            <div style="margin-top:8px;">
+              <button type="button" class="pixel-btn disabled" disabled>원격 채굴 엔진 (Level 2 준비 중)</button>
+            </div>
+          </div>
+        `;
+      }
+
+      // Portals
       const portalsWrap = document.getElementById('modalPortals');
       portalsWrap.innerHTML = '';
-      dept.portals.forEach(p => {
+      npc.portals.forEach(p => {
         const a = document.createElement('a');
         a.href = p.url;
         a.target = '_blank';
         a.rel = 'noopener';
-        a.className = 'pixel-btn';
+        a.className = 'pixel-btn teal';
         a.textContent = p.label;
         portalsWrap.appendChild(a);
       });
 
+      // Prompts
       const promptsWrap = document.getElementById('modalPrompts');
+      const promptsOuter = document.getElementById('modalPromptsWrap');
       promptsWrap.innerHTML = '';
-      dept.prompts.forEach((pr, idx) => {
-        const card = document.createElement('div');
-        card.className = 'prompt-card';
-        card.innerHTML = `
-          <div class="prompt-head">
-            <span class="prompt-title">${pr.title}</span>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="pixel-btn emerald" data-copy="${idx}">📋 복사</button>
-              <button type="button" class="pixel-btn gold" data-go="${idx}">🚀 복사+Gemini</button>
+      if (npc.prompts && npc.prompts.length > 0) {
+        promptsOuter.style.display = 'block';
+        npc.prompts.forEach((pr, idx) => {
+          const card = document.createElement('div');
+          card.className = 'prompt-card';
+          card.innerHTML = `
+            <div class="prompt-head">
+              <span class="prompt-title">${pr.title}</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="pixel-btn emerald" data-copy="${idx}">복사</button>
+                <button type="button" class="pixel-btn gold" data-go="${idx}">복사+Gemini</button>
+              </div>
             </div>
-          </div>
-          <pre class="prompt-preview"></pre>
-        `;
-        card.querySelector('.prompt-preview').textContent = pr.text;
-        card.querySelector('[data-copy]').addEventListener('click', () => copyPrompt(pr.text, false));
-        card.querySelector('[data-go]').addEventListener('click', () => copyPrompt(pr.text, true));
-        promptsWrap.appendChild(card);
-      });
+            <pre class="prompt-preview"></pre>
+          `;
+          card.querySelector('.prompt-preview').textContent = pr.text;
+          card.querySelector('[data-copy]').addEventListener('click', () => copyPrompt(pr.text, false));
+          card.querySelector('[data-go]').addEventListener('click', () => copyPrompt(pr.text, true));
+          promptsWrap.appendChild(card);
+        });
+      } else {
+        promptsOuter.style.display = 'none';
+      }
 
       document.getElementById('npcModal').classList.add('open');
       isModalOpen = true;
     }
 
+    function renderRyanPipelineHtml() {
+      const doneCnt = [kwSteps.s1, kwSteps.s2, kwSteps.s3].filter(Boolean).length;
+      return `
+        <div class="section-label" style="color:#5eead4;">▶ 라이언의 원스톱 발굴 미션 (${doneCnt}/3 완료)</div>
+        <div class="pipeline-panel">
+          <div class="pipe-step ${kwSteps.s1 ? 'done' : ''}">
+            <label class="pipe-left" style="cursor:pointer;">
+              <input type="checkbox" id="kwCheck1" ${kwSteps.s1 ? 'checked' : ''} />
+              <span class="pipe-badge">Step 1</span>
+              <span><strong>녹스</strong> — 신규 뿌리 키워드 5세트 확보</span>
+            </label>
+            <button type="button" class="pixel-btn" onclick="openNpc('knox')">녹스 호출</button>
+          </div>
+
+          <div class="pipe-step ${kwSteps.s2 ? 'done' : ''}">
+            <label class="pipe-left" style="cursor:pointer;">
+              <input type="checkbox" id="kwCheck2" ${kwSteps.s2 ? 'checked' : ''} />
+              <span class="pipe-badge">Step 2</span>
+              <span><strong>제이슨</strong> — 시트 v3.5 실행 (75점↑ 자동 체크)</span>
+            </label>
+            <button type="button" class="pixel-btn" onclick="openNpc('jason')">제이슨 호출</button>
+          </div>
+
+          <div class="pipe-step ${kwSteps.s3 ? 'done' : ''}">
+            <label class="pipe-left" style="cursor:pointer;">
+              <input type="checkbox" id="kwCheck3" ${kwSteps.s3 ? 'checked' : ''} />
+              <span class="pipe-badge">Step 3</span>
+              <span><strong>미카엘</strong> — 20초 모바일 확인 &amp; Stand by 전송</span>
+            </label>
+            <button type="button" class="pixel-btn" onclick="openNpc('michael')">미카엘 호출</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindRyanPipelineEvents() {
+      ['1', '2', '3'].forEach(num => {
+        const el = document.getElementById('kwCheck' + num);
+        if (!el) return;
+        el.addEventListener('change', (e) => {
+          kwSteps['s' + num] = e.target.checked;
+          saveJson('junes_hq_kw_steps_v1', kwSteps);
+          openNpc('ryan');
+        });
+      });
+    }
+
     function closeModal() {
       document.getElementById('npcModal').classList.remove('open');
       isModalOpen = false;
+      activeNpcId = null;
     }
 
     function handleBackdropClick(e) {
@@ -762,7 +1161,7 @@
     }
 
     // =========================================================================
-    // 4. 2D PIXEL RPG ENGINE (HYBRID: WASD/ARROWS + DIRECT CLICK)
+    // 6. 2D PIXEL RPG ENGINE (HYBRID: WASD/ARROWS + DIRECT NPC/ROOM CLICK)
     // =========================================================================
     const canvas = document.getElementById('hqCanvas');
     const ctx = canvas.getContext('2d');
@@ -770,25 +1169,24 @@
     const H = canvas.height;
 
     const player = {
-      x: 320,
-      y: 220,
-      speed: 2.6,
+      x: 274,
+      y: 256,
+      speed: 2.8,
       dir: 'down',
       step: 0,
       moving: false
     };
 
     const keys = {};
-    let nearestDept = null;
+    let nearestNpcId = null;
     let tick = 0;
 
-    // Wall obstacles (corridors open in the center X=304..336, Y=200..240)
     function isBlocked(nx, ny) {
-      if (nx < 34 || nx > W - 34 || ny < 36 || ny > H - 30) return true;
-      // Desks right in front of each NPC
-      for (const k in DEPARTMENTS) {
-        const np = DEPARTMENTS[k].npcPos;
-        if (nx > np.x - 36 && nx < np.x + 36 && ny > np.y - 16 && ny < np.y + 24) {
+      if (nx < 30 || nx > W - 30 || ny < 34 || ny > H - 26) return true;
+      for (const id in NPCS) {
+        const n = NPCS[id];
+        const halfW = (n.deskWidth / 2) + 4;
+        if (nx > n.pos.x - halfW && nx < n.pos.x + halfW && ny > n.pos.y - 16 && ny < n.pos.y + 22) {
           return true;
         }
       }
@@ -807,8 +1205,8 @@
       }
       keys[e.key.toLowerCase()] = true;
 
-      if ((e.key === ' ' || e.key === 'Enter') && nearestDept) {
-        openDept(nearestDept);
+      if ((e.key === ' ' || e.key === 'Enter') && nearestNpcId) {
+        openNpc(nearestNpcId);
       }
     });
 
@@ -816,19 +1214,39 @@
       keys[e.key.toLowerCase()] = false;
     });
 
-    // Click / Touch directly on a room or NPC
+    // Click / Touch directly on an NPC (priority) or Room
     canvas.addEventListener('click', (e) => {
       if (isModalOpen) return;
       const rect = canvas.getBoundingClientRect();
-      const scaleX = W / rect.width;
-      const scaleY = H / rect.height;
-      const cx = (e.clientX - rect.left) * scaleX;
-      const cy = (e.clientY - rect.top) * scaleY;
+      const cx = (e.clientX - rect.left) * (W / rect.width);
+      const cy = (e.clientY - rect.top) * (H / rect.height);
 
-      for (const id in DEPARTMENTS) {
-        const r = DEPARTMENTS[id].rect;
-        if (cx >= r.x && cx <= r.x + r.w && cy >= r.y && cy <= r.y + r.h) {
-          openDept(id);
+      // 1) Check direct NPC hitbox first
+      let closestHit = null;
+      let hitDist = 48;
+      for (const id in NPCS) {
+        const n = NPCS[id];
+        const d = Math.hypot(cx - n.pos.x, cy - n.pos.y);
+        if (d < hitDist) {
+          hitDist = d;
+          closestHit = id;
+        }
+      }
+      if (closestHit) {
+        openNpc(closestHit);
+        return;
+      }
+
+      // 2) Fallback: clicking empty space inside a room opens its lead NPC
+      const roomDefaults = {
+        strategy: 'strategy_lead',
+        keyword: 'ryan',
+        content: 'content_mgr',
+        analytics: 'analytics_lead'
+      };
+      for (const r of ROOMS) {
+        if (cx >= r.rect.x && cx <= r.rect.x + r.rect.w && cy >= r.rect.y && cy <= r.rect.y + r.rect.h) {
+          openNpc(roomDefaults[r.id]);
           return;
         }
       }
@@ -851,25 +1269,24 @@
         const ny = player.y + (dy / len) * player.speed;
         if (!isBlocked(nx, player.y)) player.x = nx;
         if (!isBlocked(player.x, ny)) player.y = ny;
-        player.step += 0.2;
+        player.step += 0.22;
       } else {
         player.step = 0;
       }
 
-      // Check proximity to NPCs
-      nearestDept = null;
-      let minDist = 72;
-      for (const id in DEPARTMENTS) {
-        const np = DEPARTMENTS[id].npcPos;
-        const d = Math.hypot(player.x - np.x, player.y - (np.y + 20));
+      nearestNpcId = null;
+      let minDist = 66;
+      for (const id in NPCS) {
+        const n = NPCS[id];
+        const d = Math.hypot(player.x - n.pos.x, player.y - (n.pos.y + 18));
         if (d < minDist) {
           minDist = d;
-          nearestDept = id;
+          nearestNpcId = id;
         }
       }
     }
 
-    function drawPixelCharacter(x, y, shirtColor, hairColor, isCEO, bob) {
+    function drawPixelCharacter(x, y, sprite, isCEO, bob) {
       const px = Math.round(x);
       const py = Math.round(y + bob);
 
@@ -883,30 +1300,79 @@
       ctx.fillRect(px - 7, py + 6 + legOffset, 5, 8);
       ctx.fillRect(px + 2, py + 6 - legOffset, 5, 8);
 
-      // Body / Shirt
-      ctx.fillStyle = shirtColor;
+      // Body / Uniform
+      ctx.fillStyle = sprite.shirt;
       ctx.fillRect(px - 9, py - 6, 18, 13);
 
-      // Tie or Collar
-      ctx.fillStyle = isCEO ? '#fbbf24' : '#e2e8f0';
+      // Tie / Trim
+      ctx.fillStyle = sprite.trim;
       ctx.fillRect(px - 2, py - 5, 4, 8);
 
+      // Team Lead Epaulettes
+      if (sprite.epaulette) {
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(px - 9, py - 6, 4, 3);
+        ctx.fillRect(px + 5, py - 6, 4, 3);
+      }
+
       // Head
-      ctx.fillStyle = '#fde68a';
+      ctx.fillStyle = sprite.skin;
       ctx.fillRect(px - 8, py - 20, 16, 14);
 
       // Hair
-      ctx.fillStyle = hairColor;
+      ctx.fillStyle = sprite.hair;
       ctx.fillRect(px - 9, py - 23, 18, 6);
-      ctx.fillRect(px - 9, py - 20, 3, 5);
-      ctx.fillRect(px + 6, py - 20, 3, 5);
+      if (sprite.hairStyle === 'spiky') {
+        ctx.fillRect(px - 6, py - 25, 3, 2);
+        ctx.fillRect(px, py - 26, 3, 3);
+        ctx.fillRect(px + 5, py - 25, 3, 2);
+      }
+      if (sprite.hairStyle === 'medium') {
+        ctx.fillRect(px - 9, py - 20, 3, 10);
+        ctx.fillRect(px + 6, py - 20, 3, 10);
+      } else {
+        ctx.fillRect(px - 9, py - 20, 3, 5);
+        ctx.fillRect(px + 6, py - 20, 3, 5);
+      }
+
+      // Goggles (Knox)
+      if (sprite.goggles) {
+        ctx.fillStyle = '#334155';
+        ctx.fillRect(px - 7, py - 20, 14, 3);
+        ctx.fillStyle = '#38bdf8';
+        ctx.fillRect(px - 6, py - 20, 4, 3);
+        ctx.fillRect(px + 2, py - 20, 4, 3);
+      }
 
       // Eyes
       ctx.fillStyle = '#0f172a';
       ctx.fillRect(px - 4, py - 14, 2, 3);
       ctx.fillRect(px + 2, py - 14, 2, 3);
 
-      // CEO Crown Badge
+      // Glasses (Jason / etc)
+      if (sprite.glasses) {
+        ctx.fillStyle = '#020617';
+        ctx.fillRect(px - 6, py - 15, 5, 1);
+        ctx.fillRect(px + 1, py - 15, 5, 1);
+        ctx.fillRect(px - 6, py - 11, 5, 1);
+        ctx.fillRect(px + 1, py - 11, 5, 1);
+        ctx.fillRect(px - 1, py - 14, 2, 1);
+      }
+
+      // Headset (Jason / Content)
+      if (sprite.headset) {
+        ctx.fillStyle = '#cbd5e1';
+        ctx.fillRect(px - 10, py - 16, 2, 6);
+        ctx.fillRect(px + 8, py - 16, 2, 6);
+      }
+
+      // Beard (Ryan)
+      if (sprite.beard) {
+        ctx.fillStyle = sprite.hair;
+        ctx.fillRect(px - 5, py - 9, 10, 3);
+      }
+
+      // CEO Crown
       if (isCEO) {
         ctx.fillStyle = '#fbbf24';
         ctx.fillRect(px - 5, py - 27, 10, 3);
@@ -916,83 +1382,87 @@
       }
     }
 
-    function drawRoom(dept) {
-      const r = dept.rect;
-
-      // Checkered Pixel Floor
+    function drawRoom(room) {
+      const r = room.rect;
       const tileSize = 20;
       for (let tx = r.x; tx < r.x + r.w; tx += tileSize) {
         for (let ty = r.y; ty < r.y + r.h; ty += tileSize) {
-          const isAlt = ((tx / tileSize + ty / tileSize) % 2 === 0);
-          ctx.fillStyle = isAlt ? dept.floorColor : dept.tileAlt;
+          const isAlt = ((Math.floor(tx / tileSize) + Math.floor(ty / tileSize)) % 2 === 0);
+          ctx.fillStyle = isAlt ? room.floorColor : room.tileAlt;
           ctx.fillRect(tx, ty, Math.min(tileSize, r.x + r.w - tx), Math.min(tileSize, r.y + r.h - ty));
         }
       }
 
       // Room Border
-      ctx.strokeStyle = (nearestDept === dept.id) ? '#fbbf24' : '#475569';
-      ctx.lineWidth = (nearestDept === dept.id) ? 3 : 2;
+      const hasNearest = nearestNpcId && NPCS[nearestNpcId].roomId === room.id;
+      ctx.strokeStyle = hasNearest ? '#fbbf24' : '#475569';
+      ctx.lineWidth = hasNearest ? 3 : 2;
       ctx.strokeRect(r.x, r.y, r.w, r.h);
 
-      // Top Room Signboard
+      // Signboard
+      const labelW = Math.min(r.w - 48, Math.max(126, room.name.length * 10 + 18));
       ctx.fillStyle = '#0f172a';
-      ctx.fillRect(r.x + 10, r.y + 8, 136, 22);
-      ctx.strokeStyle = dept.npcColor;
+      ctx.fillRect(r.x + 10, r.y + 8, labelW, 22);
+      ctx.strokeStyle = room.accent;
       ctx.lineWidth = 2;
-      ctx.strokeRect(r.x + 10, r.y + 8, 136, 22);
+      ctx.strokeRect(r.x + 10, r.y + 8, labelW, 22);
       ctx.fillStyle = '#f8fafc';
-      ctx.font = 'bold 12px Galmuri11, monospace';
+      ctx.font = 'bold 11px Galmuri11, monospace';
       ctx.textAlign = 'left';
-      ctx.fillText(dept.roomName, r.x + 18, r.y + 23);
+      ctx.fillText(room.name, r.x + 18, r.y + 23);
 
-      // Decorative Pixel Plant in Corner
-      const px = r.x + r.w - 28;
-      const py = r.y + 22;
+      // Decorative Plant
+      const px = r.x + r.w - 26;
+      const py = r.y + 20;
       ctx.fillStyle = '#92400e';
-      ctx.fillRect(px, py + 8, 14, 10);
+      ctx.fillRect(px, py + 8, 12, 9);
       ctx.fillStyle = '#16a34a';
-      ctx.fillRect(px - 2, py, 18, 9);
+      ctx.fillRect(px - 2, py, 16, 8);
       ctx.fillStyle = '#4ade80';
-      ctx.fillRect(px + 2, py - 4, 10, 6);
+      ctx.fillRect(px + 2, py - 4, 8, 5);
+    }
 
-      // NPC Behind Desk
-      const np = dept.npcPos;
-      const idleBob = Math.sin(tick * 0.06 + np.x) * 1.2;
-      drawPixelCharacter(np.x, np.y - 6, dept.shirtColor, '#1e293b', false, idleBob);
+    function drawNpcUnit(npc) {
+      const np = npc.pos;
+      const halfW = Math.floor(npc.deskWidth / 2);
+      const idleBob = Math.sin(tick * 0.06 + np.x * 0.05) * 1.1;
 
-      // Pixel Desk
-      ctx.fillStyle = '#78350f';
-      ctx.fillRect(np.x - 36, np.y + 4, 72, 18);
-      ctx.fillStyle = '#b45309';
-      ctx.fillRect(np.x - 36, np.y + 2, 72, 5);
+      // Character behind desk
+      drawPixelCharacter(np.x, np.y - 6, npc.sprite, false, idleBob);
 
-      // Pixel Monitor on Desk
+      // Desk
+      ctx.fillStyle = npc.isTeamLead ? '#713f12' : '#78350f';
+      ctx.fillRect(np.x - halfW, np.y + 4, npc.deskWidth, 16);
+      ctx.fillStyle = npc.isTeamLead ? '#ca8a04' : '#b45309';
+      ctx.fillRect(np.x - halfW, np.y + 2, npc.deskWidth, 4);
+
+      // Monitor
       ctx.fillStyle = '#0f172a';
-      ctx.fillRect(np.x - 14, np.y - 8, 28, 14);
-      ctx.fillStyle = dept.npcColor;
-      ctx.fillRect(np.x - 11, np.y - 5, 22, 8);
-      // Blinking screen pixel
-      if (Math.floor(tick / 30) % 2 === 0) {
+      ctx.fillRect(np.x - 13, np.y - 7, 26, 13);
+      ctx.fillStyle = npc.accent;
+      ctx.fillRect(np.x - 10, np.y - 4, 20, 7);
+      if (Math.floor((tick + np.x) / 30) % 2 === 0) {
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(np.x - 8, np.y - 3, 6, 2);
+        ctx.fillRect(np.x - 7, np.y - 2, 5, 2);
       }
 
-      // NPC Name Tag
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-      ctx.fillRect(np.x - 54, np.y + 26, 108, 16);
-      ctx.fillStyle = dept.npcColor;
+      // Nameplate
+      const tagW = Math.max(76, npc.shortName.length * 9 + 14);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+      ctx.fillRect(np.x - tagW / 2, np.y + 23, tagW, 15);
+      ctx.fillStyle = npc.accent;
       ctx.font = 'bold 10px Galmuri11, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(dept.npcName.split(' ')[0], np.x, np.y + 38);
+      ctx.fillText(npc.shortName, np.x, np.y + 34);
 
-      // Interaction Prompt Bubble when CEO is nearby
-      if (nearestDept === dept.id) {
+      // Interaction Bubble
+      if (nearestNpcId === npc.id) {
         const floatY = Math.sin(tick * 0.12) * 3;
         ctx.fillStyle = '#fbbf24';
-        ctx.fillRect(np.x - 42, np.y - 46 + floatY, 84, 18);
+        ctx.fillRect(np.x - 42, np.y - 46 + floatY, 84, 17);
         ctx.strokeStyle = '#020617';
         ctx.lineWidth = 2;
-        ctx.strokeRect(np.x - 42, np.y - 46 + floatY, 84, 18);
+        ctx.strokeRect(np.x - 42, np.y - 46 + floatY, 84, 17);
         ctx.fillStyle = '#020617';
         ctx.font = 'bold 10px Galmuri11, monospace';
         ctx.fillText('[Space] 말걸기', np.x, np.y - 34 + floatY);
@@ -1000,35 +1470,37 @@
     }
 
     function draw() {
-      // Base Hallway Floor
-      ctx.fillStyle = '#111827';
+      // Base Hallway
+      ctx.fillStyle = '#0b1120';
       ctx.fillRect(0, 0, W, H);
 
-      // Central Cross Hallway Carpet
+      // Central Hallway Carpet
       ctx.fillStyle = '#1e293b';
-      ctx.fillRect(304, 24, 32, H - 48);
-      ctx.fillRect(24, 200, W - 48, 40);
+      ctx.fillRect(256, 20, 36, H - 40);
+      ctx.fillRect(20, 226, W - 40, 40);
 
-      // Center HQ Emblem
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(286, 206, 68, 28);
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(286, 206, 68, 28);
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 11px Galmuri11, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('HQ 로비', 320, 224);
+      // Draw 4 Rooms
+      ROOMS.forEach(drawRoom);
 
-      // Draw 4 Departments
-      for (const id in DEPARTMENTS) {
-        drawRoom(DEPARTMENTS[id]);
+      // Draw All NPCs
+      for (const id in NPCS) {
+        drawNpcUnit(NPCS[id]);
       }
 
       // Draw CEO Avatar
-      drawPixelCharacter(player.x, player.y, '#0f172a', '#1e293b', true, 0);
+      drawPixelCharacter(player.x, player.y, {
+        shirt: '#0f172a',
+        trim: '#fbbf24',
+        hair: '#1e293b',
+        hairStyle: 'parted',
+        skin: '#fde68a',
+        glasses: false,
+        beard: false,
+        goggles: false,
+        headset: false,
+        epaulette: false
+      }, true, 0);
 
-      // CEO Label
       ctx.fillStyle = 'rgba(251, 191, 36, 0.92)';
       ctx.fillRect(Math.round(player.x) - 18, Math.round(player.y) + 18, 36, 13);
       ctx.fillStyle = '#020617';
@@ -1043,7 +1515,6 @@
       requestAnimationFrame(loop);
     }
 
-    // Init
     renderQuests();
     loop();
   </script>
