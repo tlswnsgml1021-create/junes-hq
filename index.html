@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JunesStory HQ v2.1 — 4층 가상 사옥 (Pure RPG · 단톡방 연동)</title>
+  <title>JunesStory HQ v2.2 — 4층 가상 사옥 (Pure RPG · 3F 안전 필터)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
   <style>
     :root {
@@ -186,7 +186,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 740px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
       padding: 16px; background: #0f172a; border: 4px solid #e2e8f0; box-shadow: 0 8px 0 #020617;
     }
     .modal-box.wide { max-width: 1040px; height: 90vh; display: flex; flex-direction: column; }
@@ -306,13 +306,19 @@
       resize: vertical; user-select: text;
     }
 
-    .mine-table-wrap { max-height: 250px; overflow: auto; border: 2px solid #334155; background: #020617; margin-top: 8px; }
+    .mine-table-wrap { max-height: 270px; overflow: auto; border: 2px solid #334155; background: #020617; margin-top: 8px; }
     table.mine-table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; }
     table.mine-table th, table.mine-table td { padding: 6px 7px; border-bottom: 1px solid #1e293b; white-space: nowrap; }
     table.mine-table th { background: #1e293b; color: #93c5fd; position: sticky; top: 0; z-index: 2; }
     table.mine-table tr.hi-score { background: rgba(16, 185, 129, 0.14); }
+    table.mine-table tr.warn-row { background: rgba(153, 27, 27, 0.18); opacity: 0.78; }
     .score-pill { display: inline-block; padding: 2px 6px; font-weight: 700; border-radius: 3px; background: #334155; color: #e2e8f0; }
     .score-pill.good { background: #059669; color: #fff; }
+    .sat-pill { display: inline-block; padding: 2px 6px; font-weight: 700; border-radius: 3px; font-size: 10.5px; }
+    .sat-pill.good { background: #064e3b; color: #6ee7b7; border: 1px solid #10b981; }
+    .sat-pill.warn { background: #78350f; color: #fde68a; border: 1px solid #f59e0b; }
+    .sat-pill.bad { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; }
+    .ban-tag { display: inline-block; margin-left: 4px; padding: 1px 4px; font-size: 9.5px; background: #991b1b; color: #fecaca; border: 1px solid #fca5a5; border-radius: 2px; }
 
     .pipeline-panel {
       background: #0b1322; border: 2px solid #14b8a6; padding: 10px; margin-bottom: 12px;
@@ -332,7 +338,7 @@
     .prompt-title { font-size: 12px; font-weight: 700; color: var(--emerald); }
     .prompt-preview {
       font-family: inherit; font-size: 11.5px; line-height: 1.55; color: #cbd5e1; white-space: pre-wrap;
-      max-height: 125px; overflow-y: auto; background: #0f172a; padding: 8px; border: 1px solid #334155; margin: 0;
+      max-height: 140px; overflow-y: auto; background: #0f172a; padding: 8px; border: 1px solid #334155; margin: 0;
     }
 
     .form-group { margin-bottom: 8px; }
@@ -364,10 +370,10 @@
   <!-- TOP HUD -->
   <header class="hud pixel-box">
     <div class="brand">
-      <div class="brand-badge">HQ v2.1</div>
+      <div class="brand-badge">HQ v2.2</div>
       <div>
         <div class="brand-title">JUNESSTORY 4층 가상 사옥</div>
-        <div class="brand-sub">Pure RPG 엘리베이터 · 전 직원 우측 단톡방 연동 · 3F 키워드_성과_모음집 DB</div>
+        <div class="brand-sub">Pure RPG 엘리베이터 · 전 직원 우측 단톡방 연동 · 3F 안전 필터(포화도≤20·금칙어 차단)</div>
       </div>
     </div>
 
@@ -590,6 +596,9 @@
     // 0. BACKEND API CLIENT & UTILS
     // =========================================================================
     const CFG_KEY = 'junes_hq_backend_cfg_v1';
+    const NAVER_BAN_WORDS = ['대출', '상담', '유발', '수익보장', '성인', '도박'];
+    const SAFE_SAT_LIMIT = 20;
+
     let backendCfg = loadJson(CFG_KEY, { url: '', pin: '' });
     let activeNpcId = null;
 
@@ -721,7 +730,7 @@
       },
       3: {
         num: 3, code: '3F', name: '키워드 발굴팀',
-        subtitle: '라이언(총괄) · 녹스(S1) · 제이슨(API채굴) · 미카엘(장전)',
+        subtitle: '라이언(총괄) · 녹스(S1) · 제이슨(API채굴) · 미카엘(안전검수)',
         accent: '#2dd4bf', wallColor: '#0f2429', floorColor: '#142d33', tileAlt: '#19383f',
         carpet: { x: 280, y: 125, w: 280, h: 110, color: '#115e59', border: '#14b8a6' },
         expansionLabel: '향후 확장 구역 · 지식iN 사냥 / 시즌 발굴 파트'
@@ -800,7 +809,7 @@
         name: '라이언 (발굴팀장 · Phase 3 LIVE)', role: '3F 키워드 발굴팀 총괄 · 키워드_성과_모음집 점검 & 원격 채굴 지휘',
         accent: '#fbbf24', pos: { x: 420, y: 175 }, deskWidth: 96, isTeamLead: true,
         sprite: { shirt: '#0f766e', trim: '#fbbf24', hair: '#451a03', hairStyle: 'slick', skin: '#fcd34d', glasses: false, beard: true, goggles: false, headset: false, epaulette: true },
-        dialogue: '대표님, 3F 전용 DB(키워드_성과_모음집)와 원격 채굴 엔진이 준비되어 있습니다! 아래 Step 1→2→3 순서대로 녹스·제이슨·미카엘에게 지시해 주십시오.',
+        dialogue: '대표님, 3F 전용 DB(키워드_성과_모음집)와 안전 필터가 가동 중입니다! 아래 Step 1→2→3 순서대로 녹스(2개씩 짝꿍) · 제이슨 · 미카엘에게 지시해 주십시오.',
         portals: [
           { label: '구글 시트 (대량 발굴용)', url: 'https://docs.google.com/spreadsheets/' },
           { label: 'Airtable 대기열', url: 'https://airtable.com/' }
@@ -811,33 +820,33 @@
       },
       knox: {
         id: 'knox', floor: 3, shortName: '녹스(S1)',
-        name: '녹스 (정찰 · Step 1)', role: '3F 키워드 발굴팀 · 키워드_성과_모음집 기반 뿌리 키워드 & 꼬리물기 정찰',
+        name: '녹스 (정찰 · Step 1 v2.2)', role: '3F 키워드 발굴팀 · 본진 직결 뿌리 5세트 & 제이슨 2개 컷 짝꿍 정찰',
         accent: '#5eead4', pos: { x: 180, y: 315 }, deskWidth: 82,
         sprite: { shirt: '#0f766e', trim: '#5eead4', hair: '#eab308', hairStyle: 'spiky', skin: '#fde68a', glasses: false, beard: false, goggles: true, headset: false, epaulette: false },
-        dialogue: '대표님! 제가 구글 드라이브의 키워드_성과_모음집 먼저 싹 훑고, 중복·과밀 주제는 피하면서 효자 글 꼬리물기랑 부족 카테고리 뿌리 키워드 5세트 뽑아올게요!',
+        dialogue: '대표님! 키워드_성과_모음집 훑고 본진 20편 브릿지에 딱 붙는 뿌리 5세트를 제이슨 2개 컷 규격(뿌리+필수단어 짝꿍)에 맞춰서 바로 뽑아드릴게요!',
         portals: [{ label: '네이버 데이터랩', url: 'https://datalab.naver.com/' }],
         prompts: [
-          { title: 'Step 1: 제이슨 원격 채굴용 뿌리 키워드 5세트 정찰 (전용 DB 연동)', text: `[3F 키워드 발굴팀 · 녹스(정찰) 호출]\n먼저 구글 드라이브의 '키워드_성과_모음집'을 읽고 와서 아래 3가지 원칙대로 제이슨에게 넘길 신규 뿌리 키워드 5세트를 뽑아 줘.\n1. 탄약이 부족한 카테고리를 최우선 보충하고, 소진 완료(재탕 금지) 시리즈 및 Stand by 과밀 주제는 제외할 것.\n2. 조회수가 터진 효자 글의 꼬리물기 확장, 월별 시즌 선점(현재 시점 기준), 40~60대 금융·공공기관 고객센터 상담원 연결 틈새를 고루 섞을 것.\n3. 롱테일이 잘리지 않게 뿌리는 1~2단어, 필수 포함 단어는 노이즈 차단용 핵심 명사 1개(또는 공란)로만 지정할 것.\n\n출력 형식: ① [카테고리 | 뿌리 키워드 | 필수 포함 단어 | 선정 근거] 표, ② 제이슨 입력창에 바로 복붙할 수 있는 쉼표 구분 1줄 요약.` }
+          { title: 'Step 1: 제이슨 2개 컷 맞춤 뿌리 5세트 정찰 (v2.2 강화판)', text: `[3F 키워드 발굴팀 · 녹스(정찰) 호출]\n먼저 구글 드라이브의 '키워드_성과_모음집'을 읽고 와서 아래 4가지 원칙대로 제이슨에게 넘길 신규 뿌리 키워드 5세트를 뽑아 줘.\n1. 탄약·중복 제어: 탄약이 부족한 카테고리(#aros3 등)를 최우선 보충하고, 소진 완료(재탕 금지) 시리즈·Stand by 과밀 주제·직전 기발굴 뿌리(리볼빙, 휴면예금, 숨은 보험금, 카드 포인트, 청년월세)의 단순 재투입은 제외할 것. (단, 특정 기관·카드사·세부 행동어 꼬리물기는 허용)\n2. 수익·전환 정렬: 효자 글 꼬리물기, 40~60대 금융·공공기관 고객센터 전화번호 틈새, 현재 시점 시즌 선점을 고루 섞되, 반드시 본진 20편(#aros1~3) 브릿지로 자연스럽게 연결 가능한 주제에 한정할 것.\n3. API 수율·안전 규격: 레드오션 대키워드로 25개 슬롯이 낭비되지 않게 넓은 단일 대명사(보험, 카드, 세금 등)와 네이버 금칙어(대출, 상담)를 피하고, 구체적 제도·기관·행동이 결합된 1~2단어 뿌리와 노이즈 차단용 핵심 명사 1개(필수 포함 단어)를 반드시 짝지어 지정할 것.\n4. 제이슨 2개 컷 맞춤 출력 형식:\n   ① [카테고리 | 뿌리 키워드 | 필수 포함 단어 | 선정 근거] 표\n   ② 제이슨 입력창(최대 2개 제한)에 그대로 복붙할 수 있게 1회차(2개)·2회차(2개)·3회차(1개)로 나누어 각각 [뿌리 키워드 1줄]과 [필수 포함 단어 1줄] 짝꿍 출력.` }
         ]
       },
       jason: {
         id: 'jason', floor: 3, shortName: '제이슨(S2)',
-        name: '제이슨 (채굴 · Phase 3 LIVE)', role: '3F 키워드 발굴팀 · 공식 API v3.5 원격 채굴 & 100점 스코어링',
+        name: '제이슨 (채굴 · Phase 3 LIVE)', role: '3F 키워드 발굴팀 · 공식 API 원격 채굴 & 안전 필터 연동',
         accent: '#5eead4', pos: { x: 390, y: 315 }, deskWidth: 82, isJasonLive: true,
         sprite: { shirt: '#0f766e', trim: '#5eead4', hair: '#0f172a', hairStyle: 'neat', skin: '#fef08a', glasses: true, beard: false, goggles: false, headset: true, epaulette: false },
-        dialogue: '원격 채굴 엔진 온라인! 녹스가 뽑아준 뿌리 키워드 1~2개만 넣어주시면 Airtable 중복을 자동 제거하고 100점 빈집점수(75점↑ 자동 체크)를 뽑아 미카엘 책상으로 넘겨드립니다.',
+        dialogue: '원격 채굴 엔진 온라인! 녹스가 묶어준 1회차(뿌리 2개 + 필수 포함 단어)를 넣으시면 중복·금칙어·고포화도 레드오션을 걸러 미카엘 책상으로 넘겨드립니다.',
         portals: [{ label: '구글 시트 v3.5 (대량용)', url: 'https://docs.google.com/spreadsheets/' }],
         prompts: []
       },
       michael: {
         id: 'michael', floor: 3, shortName: '미카엘(S3)',
-        name: '미카엘 (검수/장전 · Phase 3 LIVE)', role: '3F 키워드 발굴팀 · 20초 모바일 확인 & Airtable 원클릭 전송',
+        name: '미카엘 (검수/장전 · 안전 필터 LIVE)', role: '3F 키워드 발굴팀 · 포화도≤20·금칙어 차단 · 모바일/블랙키위 교차검증',
         accent: '#5eead4', pos: { x: 600, y: 315 }, deskWidth: 82, isMichaelLive: true,
         sprite: { shirt: '#0f766e', trim: '#5eead4', hair: '#334155', hairStyle: 'medium', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: false, epaulette: false },
-        dialogue: '제이슨이 넘겨준 후보 중 75점 이상은 이미 체크해 뒀습니다. [모바일 ↗] 버튼으로 20초만 훑어보시고 챔피언 키워드만 골라 [Airtable Stand by 전송]을 누르세요!',
+        dialogue: '포화도 20 초과 레드오션과 네이버 금칙어는 제가 미리 체크 해제해 뒀습니다! [모바일 ↗]로 실제 상단 빈틈과 광고 도배 여부만 확인한 뒤 [Airtable 전송]을 누르세요.',
         portals: [
           { label: 'Airtable 대기열 확인', url: 'https://airtable.com/' },
-          { label: '블랙키위 (보조)', url: 'https://blackkiwi.net/' }
+          { label: '블랙키위 (교차검증)', url: 'https://blackkiwi.net/' }
         ],
         prompts: []
       },
@@ -1218,9 +1227,26 @@
     }
 
     // =========================================================================
-    // 4. PHASE 3: JASON & MICHAEL
+    // 4. PHASE 3: JASON & MICHAEL (v2.2 SAFETY FILTER + 2-ROOT GUARD)
     // =========================================================================
     let kwMineState = { rootsText: '', mustText: '', running: false, lastSummary: '', results: [] };
+
+    function applySafetyFilterToResults(rawResults) {
+      let filteredOutCnt = 0;
+      const list = (rawResults || []).map(item => {
+        const kw = String(item.keyword || '');
+        const satNum = Number(item.saturation);
+        const isBanned = NAVER_BAN_WORDS.some(w => kw.includes(w));
+        const isRedOcean = !Number.isNaN(satNum) && satNum > SAFE_SAT_LIMIT;
+        let checked = Boolean(item.checked);
+        if (checked && (isBanned || isRedOcean)) {
+          checked = false;
+          filteredOutCnt++;
+        }
+        return Object.assign({}, item, { isBanned: isBanned, isRedOcean: isRedOcean, checked: checked });
+      });
+      return { list: list, filteredOutCnt: filteredOutCnt };
+    }
 
     function renderJasonPanel() {
       const wrap = document.getElementById('modalSpecial');
@@ -1236,16 +1262,16 @@
       wrap.innerHTML = `
         <div class="live-panel teal-border">
           <div class="form-group">
-            <label class="form-label" for="jasonRootsInput">뿌리 키워드 입력 (1~2개 권장, 쉼표로 구분)</label>
-            <input id="jasonRootsInput" type="text" class="form-input" placeholder="예: 햇살론 유스, 건강보험 환급금" value="${escapeHtml(kwMineState.rootsText)}" />
+            <label class="form-label" for="jasonRootsInput">뿌리 키워드 입력 (최대 2개 — 3개 이상 넣으면 앞 2개만 분석됨)</label>
+            <input id="jasonRootsInput" type="text" class="form-input" placeholder="예: 소상공인 정책자금, 리볼빙 선결제" value="${escapeHtml(kwMineState.rootsText)}" />
           </div>
           <div class="form-group">
-            <label class="form-label" for="jasonMustInput">필수 포함 단어 (선택 — 비워두면 전체 채굴)</label>
-            <input id="jasonMustInput" type="text" class="form-input" placeholder="예: 환급, 해지 (쉼표 구분)" value="${escapeHtml(kwMineState.mustText)}" />
+            <label class="form-label" for="jasonMustInput">필수 포함 단어 (강력 권장 — 비우면 본진 이탈 노이즈·금칙어 유입)</label>
+            <input id="jasonMustInput" type="text" class="form-input" placeholder="예: 소상공인, 리볼빙 (쉼표 구분)" value="${escapeHtml(kwMineState.mustText)}" />
           </div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <button type="button" class="pixel-btn emerald" id="jasonRunBtn" ${kwMineState.running ? 'disabled' : ''} onclick="runJasonMining()">
-              ${kwMineState.running ? 'API 채굴 중... (10~20초 소요)' : '원격 채굴 실행 (v3.5 엔진)'}
+              ${kwMineState.running ? 'API 채굴 중... (10~20초 소요)' : '원격 채굴 실행 (안전 필터 연동)'}
             </button>
             ${resCount > 0 ? `<button type="button" class="pixel-btn gold" onclick="openNpc('michael')">미카엘에게 검수/장전 넘기기 (${resCount}건) →</button>` : ''}
           </div>
@@ -1259,18 +1285,25 @@
       kwMineState.mustText = mustEl ? mustEl.value.trim() : '';
       if (!kwMineState.rootsText) { showToast('뿌리 키워드를 1~2개 입력해 주세요!'); return; }
 
+      const rootTokens = kwMineState.rootsText.split(',').map(s => s.trim()).filter(Boolean);
+      if (rootTokens.length > 2) {
+        showToast(`뿌리 ${rootTokens.length}개 감지! 시간 제한으로 앞 2개(${rootTokens.slice(0, 2).join(', ')})만 채굴합니다.`);
+      }
+
       kwMineState.running = true;
       kwMineState.lastSummary = '네이버 자동완성 + 검색광고 + 블로그 API + Airtable 중복 제외 실행 중...';
       renderJasonPanel();
 
       try {
         const data = await callHqApi('mine_keywords', { roots: kwMineState.rootsText, mustInclude: kwMineState.mustText });
-        kwMineState.results = data.results || [];
-        kwMineState.lastSummary = `채굴 완료! [${data.rootsUsed.join(', ')}] 분석 ${data.analyzedCount}건 (중복 자동 제외 ${data.skippedDuplicates}건 · 75점↑ 자동 체크 ${data.autoCheckedCount}건)`;
+        const filtered = applySafetyFilterToResults(data.results || []);
+        kwMineState.results = filtered.list;
+        const safeCheckedCnt = kwMineState.results.filter(x => x.checked).length;
+        kwMineState.lastSummary = `채굴 완료! [${data.rootsUsed.join(', ')}] 분석 ${data.analyzedCount}건 (중복 제외 ${data.skippedDuplicates}건 · 안전 자동체크 ${safeCheckedCnt}건 · 레드오션/금칙어 차단 ${filtered.filteredOutCnt}건)`;
         kwMineState.running = false;
         kwSteps.s2 = true; saveJson('junes_hq_kw_steps_v1', kwSteps);
         renderJasonPanel();
-        showToast(`채굴 완료! 미카엘에게 ${kwMineState.results.length}건 전달 준비됨`);
+        showToast(`채굴 완료! 안전 필터 통과 ${safeCheckedCnt}건 선별됨`);
       } catch (err) {
         kwMineState.running = false; kwMineState.lastSummary = '채굴 실패: ' + err.message;
         renderJasonPanel(); showToast('채굴 실패: ' + err.message);
@@ -1289,30 +1322,46 @@
         return;
       }
       const selectedCnt = list.filter(x => x.checked).length;
-      const rowsHtml = list.map((item, idx) => `
-        <tr class="${item.score >= 75 ? 'hi-score' : ''}">
+      const rowsHtml = list.map((item, idx) => {
+        const satVal = Number(item.saturation);
+        const satCls = Number.isNaN(satVal) ? '' : (satVal <= 10 ? 'good' : (satVal <= SAFE_SAT_LIMIT ? 'warn' : 'bad'));
+        const rowCls = (item.isBanned || item.isRedOcean) ? 'warn-row' : (item.score >= 75 ? 'hi-score' : '');
+        const banBadge = item.isBanned ? `<span class="ban-tag">금칙어</span>` : '';
+        return `
+        <tr class="${rowCls}">
           <td><input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleMineCheck(${idx}, this.checked)" style="accent-color:#10b981; cursor:pointer;" /></td>
-          <td><strong>${escapeHtml(item.keyword)}</strong></td>
-          <td><span class="score-pill ${item.score >= 75 ? 'good' : ''}">${item.score}점</span></td>
+          <td><strong>${escapeHtml(item.keyword)}</strong>${banBadge}</td>
+          <td><span class="score-pill ${item.score >= 75 && !item.isRedOcean && !item.isBanned ? 'good' : ''}">${item.score}점</span></td>
           <td>${item.vol.toLocaleString()}</td>
           <td>${item.recent30Title}건</td>
           <td>${item.top3Gap}/3</td>
-          <td>${item.saturation}</td>
-          <td><a href="${escapeHtml(item.mobileUrl)}" target="_blank" rel="noopener" class="pixel-btn sm">모바일 ↗</a></td>
-        </tr>`).join('');
+          <td><span class="sat-pill ${satCls}">${item.saturation}</span></td>
+          <td>
+            <div style="display:flex; gap:4px;">
+              <a href="${escapeHtml(item.mobileUrl)}" target="_blank" rel="noopener" class="pixel-btn sm">모바일 ↗</a>
+              <button type="button" class="pixel-btn sm" onclick="copyKeywordOnly(${idx})">복사</button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
 
       wrap.innerHTML = `
         <div class="live-panel teal-border">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
             <div style="font-size:12px; color:#99f6e4;">채굴 후보 <strong>${list.length}건</strong> · 현재 선택 <strong style="color:#fde68a;">${selectedCnt}건</strong></div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="pixel-btn sm teal" onclick="selectSafeCandidatesOnly()">안전 후보만 선택 (포화도≤20)</button>
+              <button type="button" class="pixel-btn sm" onclick="clearAllMineChecks()">전체 해제</button>
               <button type="button" class="pixel-btn sm" onclick="openNpc('jason')">← 추가 채굴</button>
               <button type="button" class="pixel-btn sm emerald" id="michaelPushBtn" onclick="pushSelectedToAirtable()">선택 ${selectedCnt}건 Airtable 전송</button>
             </div>
           </div>
+          <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">
+            ※ 포화도 기준: <span style="color:#6ee7b7;">초록 ≤10 (빈집)</span> · <span style="color:#fde68a;">노랑 10~20 (검토)</span> · <span style="color:#fca5a5;">빨강 &gt;20 (레드오션 자동 차단)</span>
+          </div>
           <div class="mine-table-wrap">
             <table class="mine-table">
-              <thead><tr><th>선택</th><th>키워드</th><th>빈집점수</th><th>월검색량</th><th>30일제목</th><th>상위3빈틈</th><th>포화도</th><th>검수</th></tr></thead>
+              <thead><tr><th>선택</th><th>키워드</th><th>점수</th><th>월검색량</th><th>30일제목</th><th>상위3빈틈</th><th>포화도</th><th>검수</th></tr></thead>
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
@@ -1321,6 +1370,32 @@
 
     function toggleMineCheck(idx, checked) {
       if (kwMineState.results[idx]) { kwMineState.results[idx].checked = checked; renderMichaelPanel(); }
+    }
+
+    function selectSafeCandidatesOnly() {
+      let cnt = 0;
+      kwMineState.results.forEach(item => {
+        const isSafe = !item.isBanned && !item.isRedOcean && item.score >= 70;
+        item.checked = isSafe;
+        if (isSafe) cnt++;
+      });
+      renderMichaelPanel();
+      showToast(`안전 후보(포화도≤20 · 금칙어 제외 · 70점↑) ${cnt}건만 선택했습니다.`);
+    }
+
+    function clearAllMineChecks() {
+      kwMineState.results.forEach(item => { item.checked = false; });
+      renderMichaelPanel();
+      showToast('모든 선택을 해제했습니다.');
+    }
+
+    function copyKeywordOnly(idx) {
+      const item = kwMineState.results[idx];
+      if (!item) return;
+      const done = () => showToast(`'${item.keyword}' 복사 완료! 블랙키위에 바로 붙여넣으세요.`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(item.keyword).then(done).catch(() => fallbackCopy(item.keyword, done));
+      } else { fallbackCopy(item.keyword, done); }
     }
 
     async function pushSelectedToAirtable() {
@@ -1616,15 +1691,15 @@
         <div class="section-label" style="color:#5eead4;">▶ 라이언의 원스톱 발굴 미션 (${doneCnt}/3 완료)</div>
         <div class="pipeline-panel">
           <div class="pipe-step ${kwSteps.s1 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck1" ${kwSteps.s1 ? 'checked' : ''} /><span class="pipe-badge">Step 1</span><span><strong>녹스</strong> — 신규 뿌리 키워드 5세트 확보</span></label>
+            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck1" ${kwSteps.s1 ? 'checked' : ''} /><span class="pipe-badge">Step 1</span><span><strong>녹스</strong> — 뿌리 5세트 확보 (2개씩+필수단어 짝꿍)</span></label>
             <button type="button" class="pixel-btn sm" onclick="openNpc('knox')">녹스 호출</button>
           </div>
           <div class="pipe-step ${kwSteps.s2 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck2" ${kwSteps.s2 ? 'checked' : ''} /><span class="pipe-badge">Step 2</span><span><strong>제이슨</strong> — 원격 채굴 실행 (75점↑ 자동 체크)</span></label>
+            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck2" ${kwSteps.s2 ? 'checked' : ''} /><span class="pipe-badge">Step 2</span><span><strong>제이슨</strong> — 원격 채굴 실행 (포화도≤20·금칙어 자동 차단)</span></label>
             <button type="button" class="pixel-btn sm emerald" onclick="openNpc('jason')">제이슨 채굴</button>
           </div>
           <div class="pipe-step ${kwSteps.s3 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck3" ${kwSteps.s3 ? 'checked' : ''} /><span class="pipe-badge">Step 3</span><span><strong>미카엘</strong> — 20초 모바일 확인 &amp; Stand by 전송</span></label>
+            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck3" ${kwSteps.s3 ? 'checked' : ''} /><span class="pipe-badge">Step 3</span><span><strong>미카엘</strong> — 모바일·블랙키위 교차검증 &amp; Stand by 전송</span></label>
             <button type="button" class="pixel-btn sm gold" onclick="openNpc('michael')">미카엘 장전</button>
           </div>
         </div>`;
