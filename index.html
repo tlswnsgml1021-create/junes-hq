@@ -3,51 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JunesStory HQ v2.5 — 4층 가상 사옥 (2F 하루·애드센스API·고정지출)</title>
+  <title>JunesStory HQ v2.6 — 4층 가상 사옥 (5지표 풀세트 · 회장님 에디션)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-dark: #111827;
-      --border: #475569;
-      --border-light: #94a3b8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --gold: #fbbf24;
-      --emerald: #34d399;
-      --teal: #14b8a6;
-      --sky: #38bdf8;
-      --indigo: #818cf8;
-      --rose: #fb7185;
+      --bg: #0f172a; --panel: #1e293b; --panel-dark: #111827;
+      --border: #475569; --border-light: #94a3b8;
+      --text: #f8fafc; --muted: #94a3b8;
+      --gold: #fbbf24; --emerald: #34d399; --teal: #14b8a6;
+      --sky: #38bdf8; --indigo: #818cf8; --rose: #fb7185;
     }
 
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; background: var(--bg); color: var(--text);
       font-family: 'Galmuri11', 'Pretendard', -apple-system, BlinkMacSystemFont, monospace;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 12px;
-      user-select: none;
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+      padding: 12px; user-select: none;
     }
 
     .pixel-box {
-      background: var(--panel);
-      border: 3px solid var(--border-light);
-      box-shadow: 0 4px 0 #020617, inset 0 0 0 2px #0f172a;
-      border-radius: 4px;
+      background: var(--panel); border: 3px solid var(--border-light);
+      box-shadow: 0 4px 0 #020617, inset 0 0 0 2px #0f172a; border-radius: 4px;
     }
 
     /* Top HUD */
     .hud {
-      width: 100%; max-width: 1120px;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 10px 14px; margin-bottom: 10px;
+      width: 100%; max-width: 1120px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; margin-bottom: 10px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
@@ -56,7 +40,6 @@
     }
     .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; }
     .brand-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
     .hud-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .floor-pill {
@@ -64,36 +47,21 @@
       background: #0b1322; border: 2px solid var(--gold);
       padding: 6px 10px; font-size: 11.5px; font-weight: 700; color: #fde68a;
     }
-
     .meeting-pill {
       display: inline-flex; align-items: center; gap: 6px;
       background: var(--panel-dark); border: 2px solid var(--border);
       padding: 6px 10px; font-size: 11px; color: #cbd5e1; cursor: pointer;
     }
-    .meeting-pill.alert {
-      background: #7f1d1d; border-color: #fca5a5; color: #fef2f2;
-      animation: pulseBorder 1.2s infinite;
-    }
-    @keyframes pulseBorder {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 113, 133, 0.7); }
-      50% { box-shadow: 0 0 0 4px rgba(251, 113, 133, 0.25); }
-    }
+    .meeting-pill.alert { background: #7f1d1d; border-color: #fca5a5; color: #fef2f2; animation: pulseBorder 1.2s infinite; }
+    @keyframes pulseBorder { 0%, 100% { box-shadow: 0 0 0 0 rgba(251,113,133,0.7); } 50% { box-shadow: 0 0 0 4px rgba(251,113,133,0.25); } }
 
     .conn-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 10px; font-size: 11px; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; font-size: 11px; font-weight: 700;
       border: 2px solid var(--border); background: #1e293b; color: #cbd5e1; cursor: pointer;
     }
     .conn-pill.connected { background: #064e3b; border-color: #34d399; color: #d1fae5; }
     .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; }
     .conn-pill.connected .conn-dot { background: #34d399; }
-
-    .xp-wrap {
-      display: flex; align-items: center; gap: 8px;
-      background: var(--panel-dark); padding: 6px 10px; border: 2px solid var(--border); font-size: 12px;
-    }
-    .xp-track { width: 78px; height: 12px; background: #020617; border: 2px solid var(--border); overflow: hidden; }
-    .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #34d399); transition: width 0.25s ease; }
 
     .pixel-btn {
       font-family: inherit; font-size: 12px; font-weight: 700; color: var(--text);
@@ -114,16 +82,10 @@
     .pixel-btn.teal:hover { background: #115e59; }
     .pixel-btn.danger { background: #991b1b; border-color: #fca5a5; }
     .pixel-btn.danger:hover { background: #7f1d1d; }
-    .pixel-btn:disabled {
-      background: #1e293b; border-color: #475569; color: #64748b; cursor: not-allowed; box-shadow: none;
-    }
+    .pixel-btn:disabled { background: #1e293b; border-color: #475569; color: #64748b; cursor: not-allowed; box-shadow: none; }
 
     /* Main Layout */
-    .workspace {
-      width: 100%; max-width: 1120px;
-      display: grid; grid-template-columns: 1fr 290px; gap: 12px; align-items: start;
-    }
-
+    .workspace { width: 100%; max-width: 1120px; display: grid; grid-template-columns: 1fr 290px; gap: 12px; align-items: start; }
     .stage-wrap { padding: 8px; position: relative; }
     .canvas-shell { position: relative; overflow: hidden; }
     canvas#hqCanvas {
@@ -132,13 +94,11 @@
       border: 2px solid #020617; cursor: pointer; touch-action: manipulation;
     }
     .floor-fade {
-      position: absolute; inset: 0; background: #020617;
-      display: flex; align-items: center; justify-content: center;
+      position: absolute; inset: 0; background: #020617; display: flex; align-items: center; justify-content: center;
       color: var(--gold); font-size: 16px; font-weight: 700; letter-spacing: 1px;
       opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
     }
     .floor-fade.active { opacity: 1; pointer-events: auto; }
-
     .stage-hint {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
       gap: 6px; margin-top: 8px; padding: 6px 8px;
@@ -146,7 +106,7 @@
     }
     .key-cap { display: inline-block; background: #334155; border: 1px solid #94a3b8; padding: 1px 5px; font-size: 10px; color: #fff; margin: 0 1px; }
 
-    /* Sidebar */
+    /* Sidebar Dropdown Directory */
     .sidebar { display: flex; flex-direction: column; gap: 12px; }
     .side-card { padding: 12px; }
     .side-title {
@@ -154,40 +114,34 @@
       display: flex; align-items: center; justify-content: space-between;
       border-bottom: 2px solid var(--border); padding-bottom: 6px;
     }
-
-    .dept-list { display: flex; flex-direction: column; gap: 7px; }
-    .floor-group {
-      background: #0b1322; border: 2px solid #334155; padding: 7px;
-      display: flex; flex-direction: column; gap: 5px; transition: border-color 0.2s, opacity 0.2s;
+    .dept-list { display: flex; flex-direction: column; gap: 8px; }
+    .floor-group { background: #0b1322; border: 2px solid #334155; transition: border-color 0.2s, opacity 0.2s; }
+    .floor-group.other-floor { opacity: 0.72; }
+    .floor-group.active-floor { border-color: var(--gold); box-shadow: inset 0 0 0 1px rgba(251,191,36,0.35); opacity: 1; }
+    .floor-acc-btn {
+      width: 100%; background: transparent; border: none; color: inherit; font-family: inherit;
+      padding: 9px 10px; display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; font-size: 12px; font-weight: 700; text-align: left;
     }
-    .floor-group.other-floor { opacity: 0.62; }
-    .floor-group.active-floor { border-color: var(--gold); box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.35); opacity: 1; }
-    .floor-group-head { font-size: 11px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 2px; }
-    .floor-here-tag { font-size: 9.5px; padding: 1px 5px; background: var(--gold); color: #020617; font-weight: 900; }
-    .sub-member-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-    .member-btn { font-size: 11px; padding: 5px 7px; justify-content: space-between; background: #132238; border-color: #475569; }
-    .member-btn.full { grid-column: 1 / -1; }
-    .member-btn.lead { grid-column: 1 / -1; background: #0f3d3e; border-color: #fbbf24; color: #fef3c7; }
-    .member-btn.lead-blue { grid-column: 1 / -1; background: #1e3a8a; border-color: #fbbf24; color: #fef3c7; }
+    .floor-acc-btn:hover { background: rgba(255,255,255,0.04); }
+    .floor-here-tag { font-size: 9.5px; padding: 1px 5px; background: var(--gold); color: #020617; font-weight: 900; margin-left: 6px; }
+    .acc-arrow { font-size: 10px; color: var(--muted); transition: transform 0.15s; }
+    .floor-group.open .acc-arrow { transform: rotate(180deg); color: var(--gold); }
+    .floor-acc-body { display: none; padding: 0 8px 8px; flex-direction: column; gap: 5px; border-top: 1px solid #1e293b; padding-top: 7px; }
+    .floor-group.open .floor-acc-body { display: flex; }
+    .member-btn { width: 100%; font-size: 11px; padding: 6px 8px; justify-content: space-between; background: #132238; border-color: #475569; }
+    .member-btn.lead { background: #0f3d3e; border-color: #fbbf24; color: #fef3c7; }
+    .member-btn.lead-blue { background: #1e3a8a; border-color: #fbbf24; color: #fef3c7; }
     .dept-tag { font-size: 10px; color: var(--muted); }
-
-    .quest-list { display: flex; flex-direction: column; gap: 7px; }
-    .quest-item {
-      display: flex; align-items: flex-start; gap: 8px; font-size: 11.5px; line-height: 1.45;
-      cursor: pointer; padding: 6px 8px; background: var(--panel-dark); border: 2px solid transparent;
-    }
-    .quest-item:hover { border-color: var(--border); }
-    .quest-item input { margin-top: 2px; accent-color: var(--emerald); width: 15px; height: 15px; cursor: pointer; }
-    .quest-item.done span { text-decoration: line-through; color: var(--muted); }
 
     /* RPG Modals */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
+      position: fixed; inset: 0; background: rgba(2,6,23,0.82);
       display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 800px; max-height: 90vh; overflow-y: auto;
       padding: 16px; background: #0f172a; border: 4px solid #e2e8f0; box-shadow: 0 8px 0 #020617;
     }
     .modal-box.wide { max-width: 1040px; height: 90vh; display: flex; flex-direction: column; }
@@ -204,58 +158,30 @@
     .npc-role { font-size: 11px; color: var(--muted); margin-top: 3px; }
 
     /* Elevator Modal Panel */
-    .elev-panel {
-      display: flex; flex-direction: column; gap: 8px;
-      background: #0b1322; border: 3px solid #64748b; padding: 12px;
-    }
-    .elev-led {
-      background: #020617; border: 2px solid #334155; padding: 8px 12px;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 13px; color: #f87171; font-weight: 700; margin-bottom: 4px;
-    }
+    .elev-panel { display: flex; flex-direction: column; gap: 8px; background: #0b1322; border: 3px solid #64748b; padding: 12px; }
+    .elev-led { background: #020617; border: 2px solid #334155; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #f87171; font-weight: 700; margin-bottom: 4px; }
     .elev-btn {
       width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 14px; background: #1e293b; border: 2px solid #64748b;
-      color: #f8fafc; font-family: inherit; cursor: pointer; text-align: left;
-      box-shadow: 0 3px 0 #020617; transition: transform 0.08s, border-color 0.15s;
+      padding: 11px 14px; background: #1e293b; border: 2px solid #64748b; color: #f8fafc;
+      font-family: inherit; cursor: pointer; text-align: left; box-shadow: 0 3px 0 #020617;
     }
     .elev-btn:hover:not(:disabled) { border-color: var(--gold); background: #263449; }
-    .elev-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 #020617; }
-    .elev-btn.current {
-      background: #0f2942; border-color: var(--gold); cursor: default; box-shadow: none;
-    }
-    .elev-num {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 36px; height: 36px; background: #020617; border: 2px solid #94a3b8;
-      font-size: 14px; font-weight: 900; color: var(--gold); flex-shrink: 0;
-    }
+    .elev-btn.current { background: #0f2942; border-color: var(--gold); cursor: default; box-shadow: none; }
+    .elev-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: #020617; border: 2px solid #94a3b8; font-size: 14px; font-weight: 900; color: var(--gold); flex-shrink: 0; }
     .elev-btn.current .elev-num { background: var(--gold); color: #020617; border-color: #fef3c7; }
     .elev-info { flex: 1; }
     .elev-title { font-size: 13px; font-weight: 700; }
     .elev-desc { font-size: 10.5px; color: #94a3b8; margin-top: 2px; }
 
-    .dialogue-box {
-      background: #1e293b; border: 2px solid var(--border-light); padding: 12px;
-      font-size: 13px; line-height: 1.6; margin-bottom: 14px; color: #f1f5f9;
-    }
-
+    .dialogue-box { background: #1e293b; border: 2px solid var(--border-light); padding: 12px; font-size: 13px; line-height: 1.6; margin-bottom: 14px; color: #f1f5f9; }
     .section-label { font-size: 11px; font-weight: 700; color: var(--sky); margin: 12px 0 6px; letter-spacing: 0.4px; }
     .portal-grid { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-
-    .dock-hero {
-      background: linear-gradient(135deg, #1e1b4b, #0f172a); border: 2px solid #818cf8;
-      padding: 12px; margin-bottom: 12px; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 10px;
-    }
+    .dock-hero { background: linear-gradient(135deg, #1e1b4b, #0f172a); border: 2px solid #818cf8; padding: 12px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .dock-hero-text { font-size: 12px; line-height: 1.5; color: #e0e7ff; }
-
-    .meeting-banner {
-      background: #1e293b; border: 2px solid #fbbf24; padding: 10px 12px;
-      font-size: 12px; line-height: 1.55; color: #fef3c7; margin-bottom: 12px;
-    }
+    .meeting-banner { background: #1e293b; border: 2px solid #fbbf24; padding: 10px 12px; font-size: 12px; line-height: 1.55; color: #fef3c7; margin-bottom: 12px; }
     .meeting-banner.today { background: #7f1d1d; border-color: #fca5a5; color: #fef2f2; }
 
-    /* Live Automation Panels */
+    /* Live Panels */
     .live-panel { background: #0b1322; border: 2px solid #38bdf8; padding: 12px; margin-bottom: 12px; }
     .live-panel.teal-border { border-color: #14b8a6; }
     .live-panel.gold-border { border-color: #fbbf24; }
@@ -266,15 +192,13 @@
     .haru-day-box { background: #111827; border: 2px solid #334155; padding: 10px; }
     .haru-day-head { font-size: 12px; font-weight: 700; color: #fde68a; margin-bottom: 8px; border-bottom: 1px solid #334155; padding-bottom: 5px; display: flex; justify-content: space-between; }
     .haru-mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .haru-mini-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
 
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-      gap: 8px; margin-bottom: 10px;
-    }
-    .kpi-card { background: #111827; border: 2px solid #334155; padding: 8px 10px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 7px; margin-bottom: 10px; }
+    .kpi-card { background: #111827; border: 2px solid #334155; padding: 7px 9px; }
     .kpi-label { font-size: 10px; color: #94a3b8; }
-    .kpi-val { font-size: 15px; font-weight: 700; color: #f8fafc; margin-top: 3px; }
-    .kpi-sub { font-size: 10px; color: #64748b; margin-top: 2px; }
+    .kpi-val { font-size: 14px; font-weight: 700; color: #f8fafc; margin-top: 3px; }
+    .kpi-sub { font-size: 9.5px; color: #64748b; margin-top: 2px; }
 
     .goal-box { background: #111827; border: 2px solid #fbbf24; padding: 9px 10px; margin-bottom: 10px; }
     .goal-head { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 5px; }
@@ -287,41 +211,28 @@
     .fixed-form-grid { display: grid; grid-template-columns: 2fr 1.2fr 1fr 1.2fr; gap: 6px; margin-top: 8px; }
     @media (max-width: 640px) { .fixed-form-grid { grid-template-columns: 1fr 1fr; } }
 
-    canvas.chart-canvas {
-      width: 100%; height: 170px; display: block;
-      background: #020617; border: 2px solid #334155; margin-bottom: 10px;
-    }
+    canvas.chart-canvas { width: 100%; height: 170px; display: block; background: #020617; border: 2px solid #334155; margin-bottom: 10px; }
 
     .ethan-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .tab-row { display: flex; gap: 6px; }
-    .tab-btn {
-      font-family: inherit; font-size: 11px; font-weight: 700; padding: 5px 10px;
-      background: #1e293b; color: #94a3b8; border: 2px solid #475569; cursor: pointer;
-    }
+    .tab-btn { font-family: inherit; font-size: 11px; font-weight: 700; padding: 5px 10px; background: #1e293b; color: #94a3b8; border: 2px solid #475569; cursor: pointer; }
     .tab-btn.active { background: #0284c7; color: #fff; border-color: #7dd3fc; }
 
     .queue-list { display: flex; flex-direction: column; gap: 6px; max-height: 220px; overflow-y: auto; padding-right: 4px; }
-    .queue-row {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      background: #111827; border: 2px solid #334155; padding: 8px 10px; font-size: 12px;
-    }
+    .queue-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #111827; border: 2px solid #334155; padding: 8px 10px; font-size: 12px; }
     .queue-kw { font-weight: 700; color: #f8fafc; }
     .queue-meta { font-size: 10px; color: #94a3b8; margin-top: 2px; }
 
     .draft-viewer { margin-top: 10px; background: #020617; border: 2px solid #34d399; padding: 10px; }
     .draft-viewer-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
-    .draft-text {
-      width: 100%; min-height: 140px; max-height: 240px; background: #0f172a; color: #e2e8f0;
-      border: 1px solid #334155; padding: 8px; font-family: inherit; font-size: 11.5px; line-height: 1.55;
-      resize: vertical; user-select: text;
-    }
+    .draft-text { width: 100%; min-height: 140px; max-height: 240px; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; padding: 8px; font-family: inherit; font-size: 11.5px; line-height: 1.55; resize: vertical; user-select: text; }
 
     .mine-table-wrap { max-height: 270px; overflow: auto; border: 2px solid #334155; background: #020617; margin-top: 8px; }
     table.mine-table { width: 100%; border-collapse: collapse; font-size: 11px; text-align: left; }
     table.mine-table th, table.mine-table td { padding: 6px 7px; border-bottom: 1px solid #1e293b; white-space: nowrap; }
     table.mine-table th { background: #1e293b; color: #93c5fd; position: sticky; top: 0; z-index: 2; }
-    table.mine-table tr.hi-score { background: rgba(16, 185, 129, 0.14); }
-    table.mine-table tr.warn-row { background: rgba(153, 27, 27, 0.18); opacity: 0.78; }
+    table.mine-table tr.hi-score { background: rgba(16,185,129,0.14); }
+    table.mine-table tr.warn-row { background: rgba(153,27,27,0.18); opacity: 0.78; }
     .score-pill { display: inline-block; padding: 2px 6px; font-weight: 700; border-radius: 3px; background: #334155; color: #e2e8f0; }
     .score-pill.good { background: #059669; color: #fff; }
     .sat-pill { display: inline-block; padding: 2px 6px; font-weight: 700; border-radius: 3px; font-size: 10.5px; }
@@ -330,14 +241,8 @@
     .sat-pill.bad { background: #7f1d1d; color: #fca5a5; border: 1px solid #ef4444; }
     .ban-tag { display: inline-block; margin-left: 4px; padding: 1px 4px; font-size: 9.5px; background: #991b1b; color: #fecaca; border: 1px solid #fca5a5; border-radius: 2px; }
 
-    .pipeline-panel {
-      background: #0b1322; border: 2px solid #14b8a6; padding: 10px; margin-bottom: 12px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .pipe-step {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-      background: #111827; border: 2px solid #334155; padding: 8px 10px; font-size: 12px;
-    }
+    .pipeline-panel { background: #0b1322; border: 2px solid #14b8a6; padding: 10px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .pipe-step { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: #111827; border: 2px solid #334155; padding: 8px 10px; font-size: 12px; }
     .pipe-step.done { border-color: #10b981; background: #06281e; }
     .pipe-left { display: flex; align-items: center; gap: 8px; }
     .pipe-left input { width: 15px; height: 15px; accent-color: #10b981; cursor: pointer; }
@@ -346,17 +251,11 @@
     .prompt-card { background: #020617; border: 2px solid var(--border); padding: 10px; margin-bottom: 10px; }
     .prompt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
     .prompt-title { font-size: 12px; font-weight: 700; color: var(--emerald); }
-    .prompt-preview {
-      font-family: inherit; font-size: 11.5px; line-height: 1.55; color: #cbd5e1; white-space: pre-wrap;
-      max-height: 140px; overflow-y: auto; background: #0f172a; padding: 8px; border: 1px solid #334155; margin: 0;
-    }
+    .prompt-preview { font-family: inherit; font-size: 11.5px; line-height: 1.55; color: #cbd5e1; white-space: pre-wrap; max-height: 140px; overflow-y: auto; background: #0f172a; padding: 8px; border: 1px solid #334155; margin: 0; }
 
     .form-group { margin-bottom: 6px; }
     .form-label { display: block; font-size: 10.5px; color: #cbd5e1; margin-bottom: 2px; font-weight: 700; }
-    .form-input {
-      width: 100%; padding: 6px 8px; background: #020617; border: 2px solid var(--border);
-      color: #f8fafc; font-family: inherit; font-size: 11.5px; user-select: text;
-    }
+    .form-input { width: 100%; padding: 6px 8px; background: #020617; border: 2px solid var(--border); color: #f8fafc; font-family: inherit; font-size: 11.5px; user-select: text; }
     .form-input:focus { outline: none; border-color: var(--sky); }
 
     iframe#imgToolFrame { flex: 1; width: 100%; border: 2px solid var(--border); background: #ffffff; }
@@ -369,10 +268,7 @@
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 920px) {
-      .workspace { grid-template-columns: 1fr; }
-      .stage-hint { font-size: 10px; }
-    }
+    @media (max-width: 920px) { .workspace { grid-template-columns: 1fr; } .stage-hint { font-size: 10px; } }
   </style>
 </head>
 <body>
@@ -380,10 +276,10 @@
   <!-- TOP HUD -->
   <header class="hud pixel-box">
     <div class="brand">
-      <div class="brand-badge">HQ v2.5</div>
+      <div class="brand-badge">HQ v2.6</div>
       <div>
         <div class="brand-title">JUNESSTORY 4층 가상 사옥</div>
-        <div class="brand-sub">Pure RPG 엘리베이터 · 2F 하루(이틀치+애드센스API) · 아더 고정지출 · 3F 제이슨 단일화</div>
+        <div class="brand-sub">Pure RPG 엘리베이터 · 애드센스 5지표 자동 수집 · 3F 제이슨 단일화</div>
       </div>
     </div>
 
@@ -396,11 +292,6 @@
       <button type="button" id="meetingHudBtn" class="meeting-pill" onclick="handleMeetingHudClick()">
         <span id="meetingHudText">정기회의 계산 중...</span>
       </button>
-      <div class="xp-wrap">
-        <span>진도</span>
-        <div class="xp-track"><div id="xpFill" class="xp-fill"></div></div>
-        <strong id="xpText" style="color: var(--emerald);">0/4</strong>
-      </div>
       <button type="button" class="pixel-btn primary" onclick="openGeminiDocked()">우측 단톡방 열기</button>
     </div>
   </header>
@@ -422,87 +313,80 @@
       </div>
     </section>
 
+    <!-- SIDEBAR (DROPDOWN DIRECTORY ONLY) -->
     <aside class="sidebar">
       <div class="side-card pixel-box">
         <h2 class="side-title">
           <span>사옥 층별 안내도</span>
-          <span style="font-size:10px; color:var(--muted);">1F~4F</span>
+          <span style="font-size:10px; color:var(--muted);">클릭하여 펼치기</span>
         </h2>
         <div class="dept-list">
           <div class="floor-group" id="sideFloor1">
-            <div class="floor-group-head" style="color:#a5b4fc;">
-              <span>1F 개인 비서실</span>
-              <span class="floor-here-tag" id="hereTag1" style="display:none;">현재 층</span>
-            </div>
-            <div class="sub-member-grid">
-              <button type="button" class="pixel-btn member-btn full" onclick="tryOpenNpcFromSidebar('gemini')">
-                <span>제미나이 (개인 비서)</span><span class="dept-tag" style="color:#c7d2fe;">출근·퇴근</span>
+            <button type="button" class="floor-acc-btn" style="color:#a5b4fc;" onclick="toggleFloorAccordion(1)">
+              <span>1F 개인 비서실 <span class="floor-here-tag" id="hereTag1" style="display:none;">현재 층</span></span>
+              <span class="acc-arrow">▼</span>
+            </button>
+            <div class="floor-acc-body">
+              <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('gemini')">
+                <span>제미나이</span><span class="dept-tag" style="color:#c7d2fe;">출퇴근 · 리포트</span>
               </button>
             </div>
           </div>
 
           <div class="floor-group" id="sideFloor2">
-            <div class="floor-group-head" style="color:#93c5fd;">
-              <span>2F 전략분석팀 (4인)</span>
-              <span class="floor-here-tag" id="hereTag2" style="display:none;">현재 층</span>
-            </div>
-            <div class="sub-member-grid">
+            <button type="button" class="floor-acc-btn" style="color:#93c5fd;" onclick="toggleFloorAccordion(2)">
+              <span>2F 전략분석팀 <span class="floor-here-tag" id="hereTag2" style="display:none;">현재 층</span></span>
+              <span class="acc-arrow">▼</span>
+            </button>
+            <div class="floor-acc-body">
               <button type="button" class="pixel-btn member-btn lead-blue" onclick="tryOpenNpcFromSidebar('haru')">
-                <span>하루 (총책임자)</span><span style="font-size:10px; color:#fde68a;">이틀치·공유</span>
+                <span>하루 (총책임자)</span><span class="dept-tag" style="color:#fde68a;">5지표 수집·공유</span>
               </button>
               <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('clara')">
-                <span>클라라</span><span class="dept-tag" style="color:#93c5fd;">통계</span>
+                <span>클라라</span><span class="dept-tag" style="color:#93c5fd;">트래픽·RPM 차트</span>
               </button>
               <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('arthur')">
-                <span>아더</span><span class="dept-tag" style="color:#fde68a;">금융</span>
+                <span>아더</span><span class="dept-tag" style="color:#fde68a;">손익 · 고정지출</span>
               </button>
-              <button type="button" class="pixel-btn member-btn full" onclick="tryOpenNpcFromSidebar('sophia')">
-                <span>소피아 (회의 팀장)</span><span class="dept-tag" id="sideMeetingTag" style="color:#fca5a5;">1·15일 회의</span>
+              <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('sophia')">
+                <span>소피아</span><span class="dept-tag" id="sideMeetingTag" style="color:#fca5a5;">1·15일 회의</span>
               </button>
             </div>
           </div>
 
           <div class="floor-group" id="sideFloor3">
-            <div class="floor-group-head" style="color:#5eead4;">
-              <span>3F 키워드 발굴팀 (4인)</span>
-              <span class="floor-here-tag" id="hereTag3" style="display:none;">현재 층</span>
-            </div>
-            <div class="sub-member-grid">
+            <button type="button" class="floor-acc-btn" style="color:#5eead4;" onclick="toggleFloorAccordion(3)">
+              <span>3F 키워드 발굴팀 <span class="floor-here-tag" id="hereTag3" style="display:none;">현재 층</span></span>
+              <span class="acc-arrow">▼</span>
+            </button>
+            <div class="floor-acc-body">
               <button type="button" class="pixel-btn member-btn lead" onclick="tryOpenNpcFromSidebar('ryan')">
-                <span>라이언 (발굴팀장)</span><span style="font-size:10px; color:#fde68a;">원스톱</span>
+                <span>라이언 (팀장)</span><span class="dept-tag" style="color:#fde68a;">발굴 총괄</span>
               </button>
               <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('knox')">
-                <span>녹스</span><span class="dept-tag">S1</span>
+                <span>녹스</span><span class="dept-tag">뿌리 정찰</span>
               </button>
               <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('jason')">
-                <span>제이슨</span><span class="dept-tag" style="color:#5eead4;">채굴</span>
+                <span>제이슨</span><span class="dept-tag" style="color:#5eead4;">40건 API 채굴</span>
               </button>
-              <button type="button" class="pixel-btn member-btn full" onclick="tryOpenNpcFromSidebar('michael')">
-                <span>미카엘 (검수·장전)</span><span class="dept-tag" style="color:#5eead4;">전송</span>
+              <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('michael')">
+                <span>미카엘</span><span class="dept-tag" style="color:#5eead4;">검수 · 장전</span>
               </button>
             </div>
           </div>
 
           <div class="floor-group" id="sideFloor4">
-            <div class="floor-group-head" style="color:#7dd3fc;">
-              <span>4F 컨텐츠 발행 팀</span>
-              <span class="floor-here-tag" id="hereTag4" style="display:none;">현재 층</span>
-            </div>
-            <div class="sub-member-grid">
-              <button type="button" class="pixel-btn member-btn full" onclick="tryOpenNpcFromSidebar('ethan')">
-                <span>에단 (네이버 발행)</span><span class="dept-tag" style="color:#7dd3fc;">LIVE</span>
+            <button type="button" class="floor-acc-btn" style="color:#7dd3fc;" onclick="toggleFloorAccordion(4)">
+              <span>4F 컨텐츠 발행 팀 <span class="floor-here-tag" id="hereTag4" style="display:none;">현재 층</span></span>
+              <span class="acc-arrow">▼</span>
+            </button>
+            <div class="floor-acc-body">
+              <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('ethan')">
+                <span>에단</span><span class="dept-tag" style="color:#7dd3fc;">네이버 발행</span>
               </button>
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="side-card pixel-box">
-        <h2 class="side-title">
-          <span>오늘의 일일 퀘스트</span>
-          <button type="button" onclick="resetQuests()" style="background:none;border:none;color:var(--muted);font-family:inherit;font-size:10px;cursor:pointer;">초기화</button>
-        </h2>
-        <div id="questList" class="quest-list"></div>
       </div>
     </aside>
   </main>
@@ -518,10 +402,7 @@
         <button type="button" class="pixel-btn" onclick="closeModal('elevatorModal')">내리기 (ESC)</button>
       </div>
       <div class="elev-panel">
-        <div class="elev-led">
-          <span>FLOOR INDICATOR</span>
-          <span id="elevLedText">NOW: 1F</span>
-        </div>
+        <div class="elev-led"><span>FLOOR INDICATOR</span><span id="elevLedText">NOW: 1F</span></div>
         <div id="elevButtonsWrap" style="display:flex; flex-direction:column; gap:8px;"></div>
       </div>
     </div>
@@ -540,15 +421,12 @@
         </div>
         <button type="button" class="pixel-btn" onclick="closeModal('npcModal')">닫기 (ESC)</button>
       </div>
-
       <div id="modalDialogue" class="dialogue-box"></div>
       <div id="modalSpecial"></div>
-
       <div id="modalPortalsWrap">
         <div class="section-label">▶ 전용 포털 바로가기</div>
         <div id="modalPortals" class="portal-grid"></div>
       </div>
-
       <div id="modalPromptsWrap">
         <div class="section-label">▶ 전 직원 단톡방 호출 프롬프트 (순수 복사 → 기존 우측 창에 붙여넣기)</div>
         <div id="modalPrompts"></div>
@@ -566,18 +444,9 @@
         </div>
         <button type="button" class="pixel-btn" onclick="closeModal('settingsModal')">닫기</button>
       </div>
-
-      <div class="form-group">
-        <label class="form-label" for="apiUrlInput">Apps Script 웹 앱 URL (.../exec)</label>
-        <input id="apiUrlInput" type="text" class="form-input" placeholder="https://script.google.com/macros/s/.../exec" />
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="apiPinInput">접속 비밀번호 (HQ_ACCESS_KEY)</label>
-        <input id="apiPinInput" type="password" class="form-input" placeholder="Apps Script에 설정한 PIN 입력" />
-      </div>
-
+      <div class="form-group"><label class="form-label" for="apiUrlInput">Apps Script 웹 앱 URL (.../exec)</label><input id="apiUrlInput" type="text" class="form-input" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+      <div class="form-group"><label class="form-label" for="apiPinInput">접속 비밀번호 (HQ_ACCESS_KEY)</label><input id="apiPinInput" type="password" class="form-input" placeholder="Apps Script에 설정한 PIN 입력" /></div>
       <div id="settingsStatus" style="font-size:11.5px; color:#94a3b8; margin-bottom:12px;"></div>
-
       <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between;">
         <button type="button" class="pixel-btn emerald" onclick="testAndSaveBackend()">연결 테스트 &amp; 저장</button>
         <button type="button" class="pixel-btn danger" onclick="clearBackendConfig()">공용 PC 로그아웃 (초기화)</button>
@@ -610,8 +479,13 @@
     // =========================================================================
     const CFG_KEY = 'junes_hq_backend_cfg_v1';
     const NAVER_BAN_WORDS = ['대출', '상담', '유발', '수익보장', '성인', '도박', '채용', '연봉', '면접', '주가', '알바', '인턴', '합격'];
-    const SAFE_SAT_LIMIT = 20;
-    const NICHE_SAT_LIMIT = 80;
+    const SAFE_SAT_LIMIT = 20, NICHE_SAT_LIMIT = 80;
+
+    function loadJson(key, fallback) {
+      try { const saved = localStorage.getItem(key); if (saved) return JSON.parse(saved); } catch (e) {}
+      return JSON.parse(JSON.stringify(fallback));
+    }
+    function saveJson(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
 
     let backendCfg = loadJson(CFG_KEY, { url: '', pin: '' });
     let activeNpcId = null;
@@ -625,8 +499,7 @@
     function getTodayKst() { return getOffsetDateKst(0); }
 
     function updateConnHud() {
-      const btn = document.getElementById('connHudBtn');
-      const txt = document.getElementById('connHudText');
+      const btn = document.getElementById('connHudBtn'), txt = document.getElementById('connHudText');
       if (isBackendReady()) { btn.classList.add('connected'); txt.textContent = '백엔드 연결됨'; }
       else { btn.classList.remove('connected'); txt.textContent = '백엔드 미연결'; }
     }
@@ -635,9 +508,7 @@
       if (!isBackendReady()) throw new Error('먼저 상단 [백엔드 미연결] 버튼을 눌러 연결해 주세요.');
       const payload = Object.assign({ action: action, pin: backendCfg.pin }, extraPayload || {});
       const res = await fetch(backendCfg.url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload)
       });
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || '서버 처리 오류');
@@ -658,20 +529,16 @@
       const url = document.getElementById('apiUrlInput').value.trim();
       const pin = document.getElementById('apiPinInput').value.trim();
       const statusEl = document.getElementById('settingsStatus');
-      if (!url.startsWith('https://script.google.com/')) {
-        statusEl.style.color = '#fca5a5'; statusEl.textContent = '올바른 웹 앱 URL(.../exec)을 입력해 주세요.'; return;
-      }
+      if (!url.startsWith('https://script.google.com/')) { statusEl.style.color = '#fca5a5'; statusEl.textContent = '올바른 웹 앱 URL(.../exec)을 입력해 주세요.'; return; }
       if (!pin) { statusEl.style.color = '#fca5a5'; statusEl.textContent = 'PIN을 입력해 주세요.'; return; }
 
       statusEl.style.color = '#fde68a'; statusEl.textContent = '중앙 백엔드와 통신 테스트 중...';
       const prev = Object.assign({}, backendCfg);
-      backendCfg = { url: url, pin: pin };
+      backendCfg = { url, pin };
       try {
         const data = await callHqApi('ping');
-        saveJson(CFG_KEY, backendCfg);
-        updateConnHud();
-        statusEl.style.color = '#6ee7b7';
-        statusEl.textContent = `연결 성공! (${data.version})`;
+        saveJson(CFG_KEY, backendCfg); updateConnHud();
+        statusEl.style.color = '#6ee7b7'; statusEl.textContent = `연결 성공! (${data.version})`;
         showToast('HQ 중앙 백엔드 연결 완료!');
       } catch (err) {
         backendCfg = prev; updateConnHud();
@@ -682,8 +549,7 @@
     function clearBackendConfig() {
       backendCfg = { url: '', pin: '' };
       try { localStorage.removeItem(CFG_KEY); } catch (e) {}
-      document.getElementById('apiUrlInput').value = '';
-      document.getElementById('apiPinInput').value = '';
+      document.getElementById('apiUrlInput').value = ''; document.getElementById('apiPinInput').value = '';
       document.getElementById('settingsStatus').style.color = '#94a3b8';
       document.getElementById('settingsStatus').textContent = '저장된 연결 정보를 모두 삭제했습니다.';
       updateConnHud(); showToast('백엔드 연결 정보를 초기화했습니다.');
@@ -700,11 +566,8 @@
     // 1. REGULAR MEETING TRACKER & RIGHT-DOCKED GROUP CHAT (GEMINI)
     // =========================================================================
     function getMeetingStatus() {
-      const now = new Date();
-      const y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
-      if (d === 1 || d === 15) {
-        return { isToday: true, dDay: 0, label: `오늘 정기회의! (${m + 1}월 ${d}일)`, detail: `오늘은 매월 ${d}일 정기 전략기획팀 회의 날입니다!` };
-      }
+      const now = new Date(), y = now.getFullYear(), m = now.getMonth(), d = now.getDate();
+      if (d === 1 || d === 15) return { isToday: true, dDay: 0, label: `오늘 정기회의! (${m + 1}월 ${d}일)`, detail: `오늘은 매월 ${d}일 정기 전략기획팀 회의 날입니다!` };
       let targetDate, targetText;
       if (d < 15) { targetDate = new Date(y, m, 15); targetText = `${m + 1}월 15일`; }
       else { targetDate = new Date(y, m + 1, 1); targetText = `${targetDate.getMonth() + 1}월 1일`; }
@@ -729,49 +592,26 @@
     const ELEVATOR = { x: 42, y: 24, w: 88, h: 66, spawnX: 86, spawnY: 132 };
 
     const FLOORS = {
-      1: {
-        num: 1, code: '1F', name: '개인 비서실',
-        subtitle: 'CEO 로비 · 전 직원 단톡방 오픈 · 출근/퇴근 브리핑',
-        accent: '#818cf8', wallColor: '#1a1840', floorColor: '#1e1b4b', tileAlt: '#252259',
-        carpet: { x: 250, y: 150, w: 320, h: 150, color: '#312e81', border: '#6366f1' },
-        expansionLabel: '향후 확장 구역 · 비서실 세부 파트'
-      },
-      2: {
-        num: 2, code: '2F', name: '전략분석팀',
-        subtitle: '하루(총책임자) · 클라라(통계) · 아더(금융/고정지출) · 소피아(회의 팀장)',
-        accent: '#60a5fa', wallColor: '#132043', floorColor: '#172554', tileAlt: '#1d2f66',
-        carpet: { x: 280, y: 125, w: 280, h: 110, color: '#1e3a8a', border: '#3b82f6' },
-        expansionLabel: '전략 회의 라운지 · 향후 CRO 분석 파트 확장'
-      },
-      3: {
-        num: 3, code: '3F', name: '키워드 발굴팀',
-        subtitle: '라이언(총괄) · 녹스(S1) · 제이슨(40건 단일채굴) · 미카엘(안전검수)',
-        accent: '#2dd4bf', wallColor: '#0f2429', floorColor: '#142d33', tileAlt: '#19383f',
-        carpet: { x: 280, y: 125, w: 280, h: 110, color: '#115e59', border: '#14b8a6' },
-        expansionLabel: '향후 확장 구역 · 지식iN 사냥 / 시즌 발굴 파트'
-      },
-      4: {
-        num: 4, code: '4F', name: '컨텐츠 발행 팀',
-        subtitle: '에단(네이버 발행) · Airtable/Make 원격 실행 · 이미지 스튜디오',
-        accent: '#38bdf8', wallColor: '#0a1c30', floorColor: '#0c233c', tileAlt: '#112e4e',
-        carpet: { x: 250, y: 155, w: 320, h: 150, color: '#0c4a6e', border: '#0284c7' },
-        expansionLabel: '향후 확장 구역 · 스레드 / 본진 21편 확장 스튜디오'
-      }
+      1: { num: 1, code: '1F', name: '개인 비서실', subtitle: 'CEO 로비 · 전 직원 단톡방 오픈 · 출퇴근 & 현황 리포트', accent: '#818cf8', wallColor: '#1a1840', floorColor: '#1e1b4b', tileAlt: '#252259', carpet: { x: 250, y: 150, w: 320, h: 150, color: '#312e81', border: '#6366f1' }, expansionLabel: '향후 확장 구역 · 비서실 세부 파트' },
+      2: { num: 2, code: '2F', name: '전략분석팀', subtitle: '하루(5지표 수집) · 클라라(통계/RPM 차트) · 아더(금융/고정지출) · 소피아(회의 팀장)', accent: '#60a5fa', wallColor: '#132043', floorColor: '#172554', tileAlt: '#1d2f66', carpet: { x: 280, y: 125, w: 280, h: 110, color: '#1e3a8a', border: '#3b82f6' }, expansionLabel: '전략 회의 라운지 · 향후 CRO 분석 파트 확장' },
+      3: { num: 3, code: '3F', name: '키워드 발굴팀', subtitle: '라이언(총괄) · 녹스(S1) · 제이슨(40건 단일채굴) · 미카엘(안전검수)', accent: '#2dd4bf', wallColor: '#0f2429', floorColor: '#142d33', tileAlt: '#19383f', carpet: { x: 280, y: 125, w: 280, h: 110, color: '#115e59', border: '#14b8a6' }, expansionLabel: '향후 확장 구역 · 지식iN 사냥 / 시즌 발굴 파트' },
+      4: { num: 4, code: '4F', name: '컨텐츠 발행 팀', subtitle: '에단(네이버 발행) · Airtable/Make 원격 실행 · 이미지 스튜디오', accent: '#38bdf8', wallColor: '#0a1c30', floorColor: '#0c233c', tileAlt: '#112e4e', carpet: { x: 250, y: 155, w: 320, h: 150, color: '#0c4a6e', border: '#0284c7' }, expansionLabel: '향후 확장 구역 · 스레드 / 본진 21편 확장 스튜디오' }
     };
 
-    let currentFloor = 1;
-    let isTransitioning = false;
+    let currentFloor = 1, isTransitioning = false;
 
     const RULE03_PREFIX = `[4F 컨텐츠 발행 팀 · 에단 호출 | RULE-03 강제]\n아래 Make v3.3 네이버 초안을 받자마자 기존 지식 추정 검수 금지! 반드시 실시간 웹 검색을 최우선 실행해 최신 약관·금액·기간·앱 메뉴명을 1차 팩트체크해 줘.\n검증 후 ① 추천 제목, ② [확인] 태그 제거된 최종 해요체 복붙본(마크다운·외부링크 금지), ③ 브릿지 안내 문구 1줄, ④ 안전 태그 5개, ⑤ 이미지 생성기 v1.1.2 복붙 블록(카테고리/배지/제목/서브/표제목/표기준/표항목/하단팁)을 한 번에 출력해 줘.\n\n[Make 초안]:\n`;
 
     const NPCS = {
       gemini: {
         id: 'gemini', floor: 1, shortName: '제미나이(비서)',
-        name: '제미나이 (개인 비서)', role: '1F 개인 비서실 · 전 직원 단톡방 개설 · 출근/퇴근 고정 템플릿',
+        name: '제미나이 (개인 비서)', role: '1F 개인 비서실 · 전 직원 단톡방 개설 · 출근/퇴근 & 현황 리포트',
         accent: '#a5b4fc', pos: { x: 410, y: 225 }, deskWidth: 108, isSecretary: true,
         sprite: { shirt: '#4f46e5', trim: '#e0e7ff', hair: '#312e81', hairStyle: 'medium', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: true, epaulette: false },
-        dialogue: '준희야, 어서 와! 오른쪽에 전 직원 단톡방 한 번만 딱 띄워두고, 각 층 직원들 프롬프트는 복사해서 그 방에 계속 붙여넣기만 하면 내가 배역 바꿔가며 다 이어받을게!',
-        portals: [],
+        dialogue: "준희야, 어서 와! 아래 '우측 단톡방 열기'를 작동시키면 모든 직원들을 실시간으로 호출해서 대화할 수 있어. 현황 리포트도 여기서 바로 열 수 있게 준비해 뒀어.",
+        portals: [
+          { label: 'Adsense 현황 리포트 (CEO 대시보드)', url: 'https://docs.google.com/document/d/1_MTTrU9t1XuNBsRKSPL8-X4KK8g6WbMKF-hfWU9yUdU/edit' }
+        ],
         prompts: [
           { title: '고정 템플릿 ① — 오늘의 프로젝트 작업 재개 (출근)', text: `[1F 개인 비서실 · 제미나이 호출]\n구글 드라이브의 '일일 지시사항' 파일 확인하고 그 안의 지침대로 오늘의 프로젝트 작업을 재개해줘` },
           { title: '고정 템플릿 ② — 오늘 작업 내용 전체 업데이트 (퇴근)', text: `[1F 개인 비서실 · 제미나이 호출]\n오늘은 여기까지 하자, 구글 드라이브의 '일일 지시사항' 파일 확인하고 그 안의 지침대로 오늘 이루어진 모든 작업 내용(키워드_성과_모음집 포함)을 업데이트 부탁해` }
@@ -779,10 +619,10 @@
       },
       haru: {
         id: 'haru', floor: 2, shortName: '하루(총책임자)',
-        name: '하루 (전략분석팀 총책임자 · LIVE)', role: '2F 전략분석팀 총괄 · 어제/오늘 이틀 치 수집 · 애드센스 자동 스크랩 · 전 팀 공유',
+        name: '하루 (전략분석팀 총책임자 · 5지표 LIVE)', role: '2F 전략분석팀 총괄 · 어제/오늘 5지표 수집 · 애드센스 자동 스크랩 · 전 팀 공유',
         accent: '#fbbf24', pos: { x: 420, y: 175 }, deskWidth: 96, isHaruLive: true, isTeamLead: true,
         sprite: { shirt: '#1e3a8a', trim: '#fbbf24', hair: '#0f172a', hairStyle: 'slick', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: true, epaulette: true },
-        dialogue: '대표님, 애드센스 숫자는 버튼 한 번으로 제가 자동 수집해 올게요! 네이버 조회수·브릿지 읽음만 채워서 [전 팀 공유] 누르시면 클라라와 아더 차트가 즉시 업데이트됩니다.',
+        dialogue: '대표님, 애드센스 5지표(PV·수익·RPM·CPC·CTR)는 버튼 한 번으로 자동 수집해 옵니다! 네이버 조회수·브릿지 읽음만 채워 [전 팀 공유]를 누르시면 클라라와 아더 차트가 즉시 갱신됩니다.',
         portals: [
           { label: '네이버 블로그 통계', url: 'https://blog.naver.com/tlswnsgml1021' },
           { label: '애드센스 (5지표)', url: 'https://adsense.google.com/' },
@@ -793,10 +633,10 @@
       },
       clara: {
         id: 'clara', floor: 2, shortName: '클라라(통계)',
-        name: '클라라 (통계 팀장 · 차트 대시보드)', role: '2F 전략분석팀 · 하루 공유 데이터 시각화 · 어제 vs 오늘 증감 · 14일 트래픽 추이',
+        name: '클라라 (통계 팀장 · 5지표 추세 분석)', role: '2F 전략분석팀 · 트래픽 추이 + 애드센스 5지표(RPM·CPC·CTR) 멀티 차트',
         accent: '#93c5fd', pos: { x: 180, y: 315 }, deskWidth: 82, isClaraLive: true,
         sprite: { shirt: '#1e3a8a', trim: '#93c5fd', hair: '#78350f', hairStyle: 'medium', skin: '#fde68a', glasses: true, beard: false, goggles: false, headset: false, epaulette: false },
-        dialogue: '대표님, 하루 팀장님이 공유해 준 이틀 치 데이터와 최근 14일 트래픽 추이를 그래프로 정리해 두었습니다. 데이터 수정은 하루 팀장님께 넘겨주시면 바로 반영됩니다!',
+        dialogue: '대표님, 하루 팀장님이 공유해 준 트래픽 지표와 애드센스 5지표(RPM·CPC·CTR) 추세를 2개 차트로 분리해 정리해 두었습니다!',
         portals: [
           { label: '구글 서치콘솔', url: 'https://search.google.com/search-console' },
           { label: 'MS Clarity', url: 'https://clarity.microsoft.com/' }
@@ -857,8 +697,7 @@
         accent: '#5eead4', pos: { x: 390, y: 315 }, deskWidth: 82, isJasonLive: true,
         sprite: { shirt: '#0f766e', trim: '#5eead4', hair: '#0f172a', hairStyle: 'neat', skin: '#fef08a', glasses: true, beard: false, goggles: false, headset: true, epaulette: false },
         dialogue: '원격 채굴 엔진 온라인! 1회당 최대 40건(뿌리 2개 × 각 20건 균등 배분)을 자동완성 4종까지 긁어 중복·금칙어·노이즈를 차단해 미카엘에게 넘겨드립니다.',
-        portals: [],
-        prompts: []
+        portals: [], prompts: []
       },
       michael: {
         id: 'michael', floor: 3, shortName: '미카엘(S3)',
@@ -889,12 +728,16 @@
 
     function getCurrentFloorNpcs() { return Object.values(NPCS).filter(n => n.floor === currentFloor); }
 
+    function toggleFloorAccordion(num) {
+      const el = document.getElementById('sideFloor' + num);
+      if (el) el.classList.toggle('open');
+    }
+
     function updateFloorUi() {
       const f = FLOORS[currentFloor];
       document.getElementById('hudFloorBadge').textContent = `현재 위치: ${f.code} ${f.name}`;
       [1, 2, 3, 4].forEach(num => {
-        const box = document.getElementById('sideFloor' + num);
-        const tag = document.getElementById('hereTag' + num);
+        const box = document.getElementById('sideFloor' + num), tag = document.getElementById('hereTag' + num);
         if (!box || !tag) return;
         if (num === currentFloor) { box.classList.add('active-floor'); box.classList.remove('other-floor'); tag.style.display = 'inline-block'; }
         else { box.classList.remove('active-floor'); box.classList.add('other-floor'); tag.style.display = 'none'; }
@@ -904,53 +747,36 @@
     function openElevatorModal() {
       if (isTransitioning) return;
       document.getElementById('elevLedText').textContent = `NOW: ${FLOORS[currentFloor].code} ${FLOORS[currentFloor].name}`;
-      const wrap = document.getElementById('elevButtonsWrap');
-      wrap.innerHTML = '';
+      const wrap = document.getElementById('elevButtonsWrap'); wrap.innerHTML = '';
       [4, 3, 2, 1].forEach(num => {
         const f = FLOORS[num], isCurrent = (num === currentFloor);
-        const alertBadge = (num === 2 && MEETING_STATUS.isToday)
-          ? `<span style="background:#ef4444; color:#fff; font-size:10px; padding:2px 6px; border:1px solid #fecaca;">회의!</span>` : '';
+        const alertBadge = (num === 2 && MEETING_STATUS.isToday) ? `<span style="background:#ef4444; color:#fff; font-size:10px; padding:2px 6px; border:1px solid #fecaca;">회의!</span>` : '';
         const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'elev-btn' + (isCurrent ? ' current' : '');
-        btn.disabled = isCurrent;
-        btn.innerHTML = `
-          <div class="elev-num">${f.code}</div>
-          <div class="elev-info"><div class="elev-title">${f.name} ${alertBadge}</div><div class="elev-desc">${f.subtitle}</div></div>
-          <div style="font-size:11px; font-weight:700; color:${isCurrent ? '#fbbf24' : '#94a3b8'};">${isCurrent ? '현재 층' : '이동 →'}</div>`;
+        btn.type = 'button'; btn.className = 'elev-btn' + (isCurrent ? ' current' : ''); btn.disabled = isCurrent;
+        btn.innerHTML = `<div class="elev-num">${f.code}</div><div class="elev-info"><div class="elev-title">${f.name} ${alertBadge}</div><div class="elev-desc">${f.subtitle}</div></div><div style="font-size:11px; font-weight:700; color:${isCurrent ? '#fbbf24' : '#94a3b8'};">${isCurrent ? '현재 층' : '이동 →'}</div>`;
         if (!isCurrent) btn.addEventListener('click', () => moveToFloor(num));
         wrap.appendChild(btn);
       });
-      document.getElementById('elevatorModal').classList.add('open');
-      isModalOpen = true;
+      document.getElementById('elevatorModal').classList.add('open'); isModalOpen = true;
     }
 
     function moveToFloor(targetFloor) {
       if (targetFloor === currentFloor || isTransitioning) return;
-      closeModal('elevatorModal');
-      isTransitioning = true; walkTarget = null;
+      closeModal('elevatorModal'); isTransitioning = true; walkTarget = null;
       const fade = document.getElementById('floorFade');
       fade.textContent = `${targetFloor > currentFloor ? '▲' : '▼'} ${FLOORS[targetFloor].code} ${FLOORS[targetFloor].name} 이동 중...`;
       fade.classList.add('active');
       setTimeout(() => {
         currentFloor = targetFloor;
         player.x = ELEVATOR.spawnX; player.y = ELEVATOR.spawnY; player.dir = 'down'; player.moving = false;
-        nearestNpcId = null; nearElevator = false;
-        updateFloorUi();
-        setTimeout(() => {
-          fade.classList.remove('active'); isTransitioning = false;
-          showToast(`딩동! ${FLOORS[currentFloor].code} ${FLOORS[currentFloor].name}에 도착했습니다.`);
-        }, 180);
+        nearestNpcId = null; nearElevator = false; updateFloorUi();
+        setTimeout(() => { fade.classList.remove('active'); isTransitioning = false; showToast(`딩동! ${FLOORS[currentFloor].code} ${FLOORS[currentFloor].name}에 도착했습니다.`); }, 180);
       }, 240);
     }
 
     function tryOpenNpcFromSidebar(npcId) {
-      const npc = NPCS[npcId];
-      if (!npc) return;
-      if (npc.floor !== currentFloor) {
-        showToast(`${npc.shortName}은(는) ${FLOORS[npc.floor].code}에 있습니다! 좌측 상단 엘리베이터를 타세요.`);
-        return;
-      }
+      const npc = NPCS[npcId]; if (!npc) return;
+      if (npc.floor !== currentFloor) { showToast(`${npc.shortName}은(는) ${FLOORS[npc.floor].code}에 있습니다! 좌측 상단 엘리베이터를 타세요.`); return; }
       openNpc(npcId);
     }
 
@@ -960,27 +786,22 @@
     }
 
     // =========================================================================
-    // 3. PHASE 4: 2F 전략분석팀 (하루 · 클라라 · 아더)
+    // 3. PHASE 4: 2F 전략분석팀 (하루 · 클라라 5지표 · 아더 고정지출)
     // =========================================================================
     let metricsCache = { loaded: false, fxRate: 1400, currentMonth: '', summary: null, fixedExpenses: [], records: [] };
+    let claraChartTab = 'traffic';
 
     async function loadMetricsData(rerenderTarget) {
       if (!isBackendReady()) { rerender2F(rerenderTarget); return; }
       try {
         const data = await callHqApi('get_metrics');
         metricsCache = {
-          loaded: true,
-          fxRate: data.fxRate || 1400,
-          currentMonth: data.currentMonth || '',
-          summary: data.summary || null,
-          fixedExpenses: data.fixedExpenses || [],
-          records: data.records || []
+          loaded: true, fxRate: data.fxRate || 1400, currentMonth: data.currentMonth || '',
+          summary: data.summary || null, fixedExpenses: data.fixedExpenses || [], records: data.records || []
         };
         rerender2F(activeNpcId);
       } catch (err) {
-        metricsCache.loaded = true;
-        showToast('지표 불러오기 실패: ' + err.message);
-        rerender2F(activeNpcId);
+        metricsCache.loaded = true; showToast('지표 불러오기 실패: ' + err.message); rerender2F(activeNpcId);
       }
     }
 
@@ -990,29 +811,23 @@
       if (target === 'arthur') renderArthurPanel();
     }
 
-    // --- 하루 (총책임자: 어제+오늘 동시 입력 & 애드센스 자동 스크랩 & 전 팀 공유) ---
     function renderHaruPanel() {
-      const wrap = document.getElementById('modalSpecial');
-      if (!wrap) return;
+      const wrap = document.getElementById('modalSpecial'); if (!wrap) return;
       if (!isBackendReady()) {
-        wrap.innerHTML = `<div class="live-panel gold-border" style="color:#fde68a; font-size:12px;">
-          먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.
-          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div>
-        </div>`;
+        wrap.innerHTML = `<div class="live-panel gold-border" style="color:#fde68a; font-size:12px;">먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.<div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div></div>`;
         return;
       }
 
-      const yDate = getOffsetDateKst(-1);
-      const tDate = getOffsetDateKst(0);
+      const yDate = getOffsetDateKst(-1), tDate = getOffsetDateKst(0);
       const yRec = metricsCache.records.find(r => r.date === yDate) || {};
       const tRec = metricsCache.records.find(r => r.date === tDate) || {};
 
       wrap.innerHTML = `
         <div class="live-panel gold-border">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-            <strong style="font-size:12px; color:#fde68a;">▶ 어제 · 오늘 이틀 치 데이터 통합 수집 &amp; 전 팀 공유</strong>
+            <strong style="font-size:12px; color:#fde68a;">▶ 어제 · 오늘 이틀 치 5지표 통합 수집 &amp; 전 팀 공유</strong>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="pixel-btn sm primary" id="adsenseAutoBtn" onclick="autoFetchAdsense2Days()">애드센스 어제/오늘 자동 불러오기</button>
+              <button type="button" class="pixel-btn sm primary" id="adsenseAutoBtn" onclick="autoFetchAdsense2Days()">애드센스 5지표 자동 불러오기</button>
               <button type="button" class="pixel-btn sm teal" onclick="loadMetricsData('haru')">시트 새로고침</button>
             </div>
           </div>
@@ -1027,6 +842,11 @@
                 <div class="form-group"><label class="form-label">애드센스 PV</label><input id="hYPv" type="number" min="0" class="form-input" value="${yRec.adsensePv ?? ''}" placeholder="자동수집" /></div>
                 <div class="form-group"><label class="form-label">애드센스 수익($)</label><input id="hYRev" type="number" step="0.01" min="0" class="form-input" value="${yRec.revenueUsd ?? ''}" placeholder="자동수집" /></div>
               </div>
+              <div class="haru-mini-grid-3">
+                <div class="form-group"><label class="form-label">RPM($)</label><input id="hYRpm" type="number" step="0.01" min="0" class="form-input" value="${yRec.rpm ?? ''}" placeholder="자동" /></div>
+                <div class="form-group"><label class="form-label">CPC($)</label><input id="hYCpc" type="number" step="0.01" min="0" class="form-input" value="${yRec.cpc ?? ''}" placeholder="자동" /></div>
+                <div class="form-group"><label class="form-label">CTR(%)</label><input id="hYCtr" type="number" step="0.01" min="0" class="form-input" value="${yRec.ctr ?? ''}" placeholder="자동" /></div>
+              </div>
               <div class="form-group"><label class="form-label">어제 메모</label><input id="hYMemo" type="text" class="form-input" value="${escapeHtml(yRec.memo || '')}" placeholder="예: 토요일 패턴" /></div>
             </div>
 
@@ -1039,6 +859,11 @@
                 <div class="form-group"><label class="form-label">애드센스 PV</label><input id="hTPv" type="number" min="0" class="form-input" value="${tRec.adsensePv ?? ''}" placeholder="자동수집" /></div>
                 <div class="form-group"><label class="form-label">애드센스 수익($)</label><input id="hTRev" type="number" step="0.01" min="0" class="form-input" value="${tRec.revenueUsd ?? ''}" placeholder="자동수집" /></div>
               </div>
+              <div class="haru-mini-grid-3">
+                <div class="form-group"><label class="form-label">RPM($)</label><input id="hTRpm" type="number" step="0.01" min="0" class="form-input" value="${tRec.rpm ?? ''}" placeholder="자동" /></div>
+                <div class="form-group"><label class="form-label">CPC($)</label><input id="hTCpc" type="number" step="0.01" min="0" class="form-input" value="${tRec.cpc ?? ''}" placeholder="자동" /></div>
+                <div class="form-group"><label class="form-label">CTR(%)</label><input id="hTCtr" type="number" step="0.01" min="0" class="form-input" value="${tRec.ctr ?? ''}" placeholder="자동" /></div>
+              </div>
               <div class="form-group"><label class="form-label">오늘 메모</label><input id="hTMemo" type="text" class="form-input" value="${escapeHtml(tRec.memo || '')}" placeholder="예: 30~31호 발행" /></div>
             </div>
           </div>
@@ -1046,9 +871,9 @@
           <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
             <button type="button" class="pixel-btn emerald" id="haruShareBtn" onclick="submitHaru2Days()">이틀 치 저장 &amp; 클라라·아더에게 공유</button>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="pixel-btn sm" onclick="openNpc('clara')">클라라 그래프 →</button>
+              <button type="button" class="pixel-btn sm" onclick="openNpc('clara')">클라라 차트 →</button>
               <button type="button" class="pixel-btn sm gold" onclick="openNpc('arthur')">아더 손익 →</button>
-              <button type="button" class="pixel-btn sm primary" onclick="copyHaruBriefingPrompt()">단톡방 이틀치 분석 요청</button>
+              <button type="button" class="pixel-btn sm primary" onclick="copyHaruBriefingPrompt()">단톡방 5지표 분석 요청</button>
             </div>
           </div>
         </div>
@@ -1057,22 +882,28 @@
 
     async function autoFetchAdsense2Days() {
       const btn = document.getElementById('adsenseAutoBtn');
-      if (btn) { btn.disabled = true; btn.textContent = '애드센스 수집 중...'; }
+      if (btn) { btn.disabled = true; btn.textContent = '5지표 수집 중...'; }
       try {
         const res = await callHqApi('fetch_adsense_2days');
         if (res.yesterday) {
           document.getElementById('hYPv').value = res.yesterday.pv;
           document.getElementById('hYRev').value = res.yesterday.revUsd;
+          document.getElementById('hYRpm').value = res.yesterday.rpm;
+          document.getElementById('hYCpc').value = res.yesterday.cpc;
+          document.getElementById('hYCtr').value = res.yesterday.ctr;
         }
         if (res.today) {
           document.getElementById('hTPv').value = res.today.pv;
           document.getElementById('hTRev').value = res.today.revUsd;
+          document.getElementById('hTRpm').value = res.today.rpm;
+          document.getElementById('hTCpc').value = res.today.cpc;
+          document.getElementById('hTCtr').value = res.today.ctr;
         }
-        showToast(res.message || '애드센스 자동 수집 완료!');
+        showToast(res.message || '애드센스 5지표 자동 수집 완료!');
       } catch (err) {
         showToast('애드센스 자동 수집 실패: ' + err.message);
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '애드센스 어제/오늘 자동 불러오기'; }
+        if (btn) { btn.disabled = false; btn.textContent = '애드센스 5지표 자동 불러오기'; }
       }
     }
 
@@ -1087,8 +918,10 @@
             bridgeReads: Number(document.getElementById('hYBridge').value || 0),
             adsensePv: Number(document.getElementById('hYPv').value || 0),
             revenueUsd: Number(document.getElementById('hYRev').value || 0),
-            expenseKrw: 0,
-            memo: document.getElementById('hYMemo').value || ''
+            rpm: Number(document.getElementById('hYRpm').value || 0),
+            cpc: Number(document.getElementById('hYCpc').value || 0),
+            ctr: Number(document.getElementById('hYCtr').value || 0),
+            expenseKrw: 0, memo: document.getElementById('hYMemo').value || ''
           },
           {
             date: document.getElementById('hTDate').value,
@@ -1096,17 +929,18 @@
             bridgeReads: Number(document.getElementById('hTBridge').value || 0),
             adsensePv: Number(document.getElementById('hTPv').value || 0),
             revenueUsd: Number(document.getElementById('hTRev').value || 0),
-            expenseKrw: 0,
-            memo: document.getElementById('hTMemo').value || ''
+            rpm: Number(document.getElementById('hTRpm').value || 0),
+            cpc: Number(document.getElementById('hTCpc').value || 0),
+            ctr: Number(document.getElementById('hTCtr').value || 0),
+            expenseKrw: 0, memo: document.getElementById('hTMemo').value || ''
           }
         ];
-        const data = await callHqApi('log_metrics_batch', { items: items });
+        const data = await callHqApi('log_metrics_batch', { items });
         metricsCache = {
           loaded: true, fxRate: data.fxRate || 1400, currentMonth: data.currentMonth || '',
           summary: data.summary || null, fixedExpenses: data.fixedExpenses || [], records: data.records || []
         };
-        showToast(data.message || '전 팀 공유 완료! 클라라·아더 그래프가 갱신되었습니다.');
-        renderHaruPanel();
+        showToast(data.message || '전 팀 공유 완료!'); renderHaruPanel();
       } catch (err) {
         showToast('공유 실패: ' + err.message);
         if (btn) { btn.disabled = false; btn.textContent = '이틀 치 저장 & 클라라·아더에게 공유'; }
@@ -1115,115 +949,95 @@
 
     function copyHaruBriefingPrompt() {
       const yDate = getOffsetDateKst(-1), tDate = getOffsetDateKst(0);
-      const yRec = metricsCache.records.find(r => r.date === yDate) || { naverViews: 0, bridgeReads: 0, adsensePv: 0, revenueUsd: 0 };
-      const tRec = metricsCache.records.find(r => r.date === tDate) || { naverViews: 0, bridgeReads: 0, adsensePv: 0, revenueUsd: 0 };
-      const prompt = `[2F 전략분석팀 · 하루(총책임자) 호출]\n구글 드라이브의 'Adsense 현황 리포트'를 기준으로 어제와 오늘 이틀 치 지표를 비교 분석해 줘. 전환 누수 지점과 내일 최우선 개선 액션 1가지만 냉정하게 브리핑해 줘.\n\n- 어제(${yDate}): 네이버조회 ${yRec.naverViews} / 브릿지읽음 ${yRec.bridgeReads} / 애드센스PV ${yRec.adsensePv} / 수익 $${yRec.revenueUsd}\n- 오늘(${tDate}): 네이버조회 ${tRec.naverViews} / 브릿지읽음 ${tRec.bridgeReads} / 애드센스PV ${tRec.adsensePv} / 수익 $${tRec.revenueUsd}`;
-      copyPrompt(prompt);
+      const yR = metricsCache.records.find(r => r.date === yDate) || { naverViews:0, bridgeReads:0, adsensePv:0, revenueUsd:0, rpm:0, cpc:0, ctr:0 };
+      const tR = metricsCache.records.find(r => r.date === tDate) || { naverViews:0, bridgeReads:0, adsensePv:0, revenueUsd:0, rpm:0, cpc:0, ctr:0 };
+      copyPrompt(`[2F 전략분석팀 · 하루(총책임자) 호출]\n구글 드라이브의 'Adsense 현황 리포트'를 기준으로 어제와 오늘 이틀 치 5지표를 비교 분석해 줘. 전환 누수 지점과 내일 최우선 개선 액션 1가지만 냉정하게 브리핑해 줘.\n\n- 어제(${yDate}): 네이버 ${yR.naverViews} / 브릿지 ${yR.bridgeReads} / PV ${yR.adsensePv} / 수익 $${yR.revenueUsd} / RPM $${yR.rpm} / CPC $${yR.cpc} / CTR ${yR.ctr}%\n- 오늘(${tDate}): 네이버 ${tR.naverViews} / 브릿지 ${tR.bridgeReads} / PV ${tR.adsensePv} / 수익 $${tR.revenueUsd} / RPM $${tR.rpm} / CPC $${tR.cpc} / CTR ${tR.ctr}%`);
     }
 
-    // --- 클라라 (통계 팀장: 하루 공유 데이터 시각화 전용) ---
+    function switchClaraTab(tab) { claraChartTab = tab; renderClaraPanel(); }
+
     function renderClaraPanel() {
-      const wrap = document.getElementById('modalSpecial');
-      if (!wrap) return;
+      const wrap = document.getElementById('modalSpecial'); if (!wrap) return;
       if (!isBackendReady()) {
-        wrap.innerHTML = `<div class="live-panel blue-border" style="color:#fde68a; font-size:12px;">
-          먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.
-          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div>
-        </div>`;
+        wrap.innerHTML = `<div class="live-panel blue-border" style="color:#fde68a; font-size:12px;">먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.<div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div></div>`;
         return;
       }
 
       const recs = metricsCache.records || [];
-      const yRec = recs.find(r => r.date === getOffsetDateKst(-1)) || { naverViews: 0, bridgeReads: 0, adsensePv: 0 };
-      const tRec = recs.find(r => r.date === getOffsetDateKst(0)) || { naverViews: 0, bridgeReads: 0, adsensePv: 0 };
-      const recent7 = recs.slice(-7);
-      const avgNaver = recent7.length ? Math.round(recent7.reduce((s, r) => s + r.naverViews, 0) / recent7.length) : 0;
+      const yRec = recs.find(r => r.date === getOffsetDateKst(-1)) || { naverViews:0, bridgeReads:0, adsensePv:0, rpm:0, cpc:0, ctr:0 };
+      const tRec = recs.find(r => r.date === getOffsetDateKst(0)) || { naverViews:0, bridgeReads:0, adsensePv:0, rpm:0, cpc:0, ctr:0 };
+
+      const legendHtml = claraChartTab === 'traffic'
+        ? `■ 파랑: 네이버 조회수 &nbsp;&nbsp; ■ 초록: 브릿지 읽음 &nbsp;&nbsp; ■ 노랑: 애드센스 PV`
+        : `■ 노랑: 페이지 RPM($) &nbsp;&nbsp; ■ 분홍: 페이지 CTR(%) &nbsp;&nbsp; ■ 하늘: CPC($)`;
 
       wrap.innerHTML = `
         <div class="live-panel blue-border">
           <div class="kpi-grid">
-            <div class="kpi-card"><div class="kpi-label">네이버 조회 (어제→오늘)</div><div class="kpi-val" style="color:#60a5fa;">${yRec.naverViews} → ${tRec.naverViews}</div><div class="kpi-sub">7일 평균 ${avgNaver}회</div></div>
-            <div class="kpi-card"><div class="kpi-label">브릿지 읽음 (어제→오늘)</div><div class="kpi-val" style="color:#34d399;">${yRec.bridgeReads} → ${tRec.bridgeReads}</div><div class="kpi-sub">전환 핵심 지표</div></div>
-            <div class="kpi-card"><div class="kpi-label">애드센스 PV (어제→오늘)</div><div class="kpi-val" style="color:#fbbf24;">${yRec.adsensePv} → ${tRec.adsensePv}</div><div class="kpi-sub">기록 ${recs.length}일 누적</div></div>
+            <div class="kpi-card"><div class="kpi-label">네이버 (어제→오늘)</div><div class="kpi-val" style="color:#60a5fa;">${yRec.naverViews} → ${tRec.naverViews}</div></div>
+            <div class="kpi-card"><div class="kpi-label">브릿지 (어제→오늘)</div><div class="kpi-val" style="color:#34d399;">${yRec.bridgeReads} → ${tRec.bridgeReads}</div></div>
+            <div class="kpi-card"><div class="kpi-label">애드센스 PV</div><div class="kpi-val" style="color:#fbbf24;">${yRec.adsensePv} → ${tRec.adsensePv}</div></div>
+            <div class="kpi-card"><div class="kpi-label">RPM / CTR (오늘)</div><div class="kpi-val" style="color:#fb7185;">$${tRec.rpm} / ${tRec.ctr}%</div><div class="kpi-sub">CPC $${tRec.cpc}</div></div>
           </div>
-          <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">■ 파랑: 네이버 조회수 &nbsp;&nbsp; ■ 초록: 브릿지 읽음 &nbsp;&nbsp; ■ 노랑: 애드센스 PV</div>
+          <div class="tab-row" style="margin-bottom:8px;">
+            <button type="button" class="tab-btn ${claraChartTab === 'traffic' ? 'active' : ''}" onclick="switchClaraTab('traffic')">트래픽 추이 (네이버·브릿지·PV)</button>
+            <button type="button" class="tab-btn ${claraChartTab === 'adsense' ? 'active' : ''}" onclick="switchClaraTab('adsense')">애드센스 효율 (RPM·CTR·CPC)</button>
+          </div>
+          <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">${legendHtml}</div>
           <canvas id="claraChart" class="chart-canvas" width="660" height="170"></canvas>
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
-            <button type="button" class="pixel-btn sm gold" onclick="openNpc('haru')">← 하루에게 이틀치 데이터 입력</button>
-            <button type="button" class="pixel-btn sm primary" onclick="copyClaraPromptWithData()">최근 지표 진단 요청 (순수 복사)</button>
+            <button type="button" class="pixel-btn sm gold" onclick="openNpc('haru')">← 하루에게 5지표 입력</button>
+            <button type="button" class="pixel-btn sm primary" onclick="copyClaraPromptWithData()">최근 7일 5지표 진단 요청 (순수 복사)</button>
           </div>
         </div>
       `;
 
-      drawMultiLineChart('claraChart', recs.slice(-14), [
-        { key: 'naverViews', color: '#60a5fa' },
-        { key: 'bridgeReads', color: '#34d399' },
-        { key: 'adsensePv', color: '#fbbf24' }
-      ]);
+      const series = claraChartTab === 'traffic'
+        ? [{ key: 'naverViews', color: '#60a5fa' }, { key: 'bridgeReads', color: '#34d399' }, { key: 'adsensePv', color: '#fbbf24' }]
+        : [{ key: 'rpm', color: '#fbbf24' }, { key: 'ctr', color: '#fb7185' }, { key: 'cpc', color: '#38bdf8' }];
+      drawMultiLineChart('claraChart', recs.slice(-14), series);
     }
 
-    // --- 아더 (금융 팀장: 수익 곡선 + 고정 지출/투자금 전용 장부) ---
     function renderArthurPanel() {
-      const wrap = document.getElementById('modalSpecial');
-      if (!wrap) return;
+      const wrap = document.getElementById('modalSpecial'); if (!wrap) return;
       if (!isBackendReady()) {
-        wrap.innerHTML = `<div class="live-panel gold-border" style="color:#fde68a; font-size:12px;">
-          먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.
-          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div>
-        </div>`;
+        wrap.innerHTML = `<div class="live-panel gold-border" style="color:#fde68a; font-size:12px;">먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.<div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div></div>`;
         return;
       }
 
-      const s = metricsCache.summary || { monthRevUsd: 0, monthRevKrw: 0, monthExpKrw: 0, monthNetKrw: 0, fixedTotalKrw: 0, fixedMonthlyEquivKrw: 0, totalNetKrw: 0, goalKrw: 2000000 };
+      const s = metricsCache.summary || { monthRevUsd:0, monthRevKrw:0, monthExpKrw:0, monthNetKrw:0, fixedTotalKrw:0, fixedMonthlyEquivKrw:0, totalNetKrw:0, goalKrw:2000000 };
       const goalPct = Math.max(0, Math.min(100, (s.monthNetKrw / s.goalKrw) * 100));
-      const recs = metricsCache.records || [];
-      const fixedList = metricsCache.fixedExpenses || [];
+      const recs = metricsCache.records || [], fixedList = metricsCache.fixedExpenses || [];
 
       const fixedRowsHtml = fixedList.length === 0
         ? `<div style="font-size:11px; color:#94a3b8; padding:6px;">등록된 고정 지출/투자금이 없습니다. (예: 가비아 junesstory.com 연간 도메인 비용)</div>`
         : fixedList.map(fx => `
           <div class="fixed-exp-row">
-            <div>
-              <strong style="color:#fde68a;">${escapeHtml(fx.name)}</strong>
-              <span style="color:#94a3b8; font-size:10px; margin-left:6px;">[${escapeHtml(fx.cycle)} · ${escapeHtml(fx.payDate)}]</span>
-            </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <strong style="color:#fb7185;">${fx.amountKrw.toLocaleString()}원</strong>
-              <button type="button" class="pixel-btn sm danger" onclick="removeFixedExpense('${escapeHtml(fx.id)}')">삭제</button>
-            </div>
+            <div><strong style="color:#fde68a;">${escapeHtml(fx.name)}</strong><span style="color:#94a3b8; font-size:10px; margin-left:6px;">[${escapeHtml(fx.cycle)} · ${escapeHtml(fx.payDate)}]</span></div>
+            <div style="display:flex; align-items:center; gap:8px;"><strong style="color:#fb7185;">${fx.amountKrw.toLocaleString()}원</strong><button type="button" class="pixel-btn sm danger" onclick="removeFixedExpense('${escapeHtml(fx.id)}')">삭제</button></div>
           </div>`).join('');
 
       wrap.innerHTML = `
         <div class="live-panel gold-border">
           <div class="goal-box">
-            <div class="goal-head">
-              <strong style="color:#fde68a;">월 순수익 200만 원 목표 달성률 (${escapeHtml(metricsCache.currentMonth || '이번 달')})</strong>
-              <strong style="color:#34d399;">${goalPct.toFixed(2)}%</strong>
-            </div>
+            <div class="goal-head"><strong style="color:#fde68a;">월 순수익 200만 원 목표 달성률 (${escapeHtml(metricsCache.currentMonth || '이번 달')})</strong><strong style="color:#34d399;">${goalPct.toFixed(2)}%</strong></div>
             <div class="goal-track"><div class="goal-fill" style="width:${goalPct}%;"></div></div>
             <div style="font-size:10px; color:#94a3b8; margin-top:4px;">※ 1달러 = ${metricsCache.fxRate.toLocaleString()}원 기준 · 고정 지출 월 환산 약 ${s.fixedMonthlyEquivKrw.toLocaleString()}원</div>
           </div>
-
           <div class="kpi-grid">
             <div class="kpi-card"><div class="kpi-label">이번 달 수익</div><div class="kpi-val" style="color:#34d399;">$${s.monthRevUsd.toFixed(2)}</div><div class="kpi-sub">약 ${s.monthRevKrw.toLocaleString()}원</div></div>
             <div class="kpi-card"><div class="kpi-label">누적 고정·투자 지출</div><div class="kpi-val" style="color:#fb7185;">${s.fixedTotalKrw.toLocaleString()}원</div><div class="kpi-sub">${fixedList.length}건 등록됨</div></div>
             <div class="kpi-card"><div class="kpi-label">누적 순수익 (P&amp;L)</div><div class="kpi-val" style="color:#fbbf24;">${s.totalNetKrw.toLocaleString()}원</div><div class="kpi-sub">고정지출 포함 정산</div></div>
           </div>
-
           <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">■ 노랑: 일별 애드센스 수익(원 환산) &nbsp;&nbsp; ■ 빨강: 일별 변동 지출(원)</div>
           <canvas id="arthurChart" class="chart-canvas" width="660" height="170"></canvas>
-
           <div class="fixed-exp-box">
             <div style="font-size:12px; font-weight:700; color:#fde68a; margin-bottom:4px;">▶ 고정 지출 · 사업 투자금 전용 장부 (영구 기록)</div>
             <div class="fixed-exp-list">${fixedRowsHtml}</div>
             <div class="fixed-form-grid">
               <input id="fxName" type="text" class="form-input" placeholder="항목명 (예: 가비아 도메인)" />
               <input id="fxAmount" type="number" min="0" class="form-input" placeholder="금액(원)" />
-              <select id="fxCycle" class="form-input">
-                <option value="연간">연간</option>
-                <option value="월간">월간</option>
-                <option value="일회성">일회성</option>
-              </select>
+              <select id="fxCycle" class="form-input"><option value="연간">연간</option><option value="월간">월간</option><option value="일회성">일회성</option></select>
               <input id="fxDate" type="date" class="form-input" value="${getTodayKst()}" />
             </div>
             <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-top:8px;">
@@ -1237,89 +1051,54 @@
         </div>
       `;
 
-      const financeSeriesData = recs.slice(-14).map(r => ({
-        date: r.date,
-        revKrw: Math.round(r.revenueUsd * metricsCache.fxRate),
-        expKrw: r.expenseKrw
-      }));
-      drawMultiLineChart('arthurChart', financeSeriesData, [
-        { key: 'revKrw', color: '#fbbf24' },
-        { key: 'expKrw', color: '#fb7185' }
-      ]);
+      drawMultiLineChart('arthurChart', recs.slice(-14).map(r => ({ date: r.date, revKrw: Math.round(r.revenueUsd * metricsCache.fxRate), expKrw: r.expenseKrw })), [{ key: 'revKrw', color: '#fbbf24' }, { key: 'expKrw', color: '#fb7185' }]);
     }
 
     async function submitFixedExpense() {
-      const name = document.getElementById('fxName').value.trim();
-      const amountKrw = Number(document.getElementById('fxAmount').value || 0);
-      const cycle = document.getElementById('fxCycle').value;
-      const payDate = document.getElementById('fxDate').value || getTodayKst();
+      const name = document.getElementById('fxName').value.trim(), amountKrw = Number(document.getElementById('fxAmount').value || 0);
+      const cycle = document.getElementById('fxCycle').value, payDate = document.getElementById('fxDate').value || getTodayKst();
       if (!name || amountKrw <= 0) { showToast('항목명과 금액(원)을 입력해 주세요!'); return; }
-
-      const btn = document.getElementById('addFxBtn');
-      if (btn) { btn.disabled = true; btn.textContent = '저장 중...'; }
+      const btn = document.getElementById('addFxBtn'); if (btn) { btn.disabled = true; btn.textContent = '저장 중...'; }
       try {
         const data = await callHqApi('add_fixed_expense', { name, amountKrw, cycle, payDate });
-        metricsCache = {
-          loaded: true, fxRate: data.fxRate || 1400, currentMonth: data.currentMonth || '',
-          summary: data.summary || null, fixedExpenses: data.fixedExpenses || [], records: data.records || []
-        };
-        showToast(data.message || '고정 지출 저장 완료!');
-        renderArthurPanel();
-      } catch (err) {
-        showToast('저장 실패: ' + err.message);
-        if (btn) { btn.disabled = false; btn.textContent = '+ 고정지출/투자금 추가'; }
-      }
+        metricsCache = { loaded: true, fxRate: data.fxRate || 1400, currentMonth: data.currentMonth || '', summary: data.summary || null, fixedExpenses: data.fixedExpenses || [], records: data.records || [] };
+        showToast(data.message || '고정 지출 저장 완료!'); renderArthurPanel();
+      } catch (err) { showToast('저장 실패: ' + err.message); if (btn) { btn.disabled = false; btn.textContent = '+ 고정지출/투자금 추가'; } }
     }
 
     async function removeFixedExpense(id) {
       if (!confirm('이 고정 지출 항목을 장부에서 삭제할까요?')) return;
       try {
-        const data = await callHqApi('delete_fixed_expense', { id: id });
-        metricsCache = {
-          loaded: true, fxRate: data.fxRate || 1400, currentMonth: data.currentMonth || '',
-          summary: data.summary || null, fixedExpenses: data.fixedExpenses || [], records: data.records || []
-        };
-        showToast(data.message || '삭제 완료!');
-        renderArthurPanel();
+        const data = await callHqApi('delete_fixed_expense', { id });
+        metricsCache = { loaded: true, fxRate: data.fxRate || 1400, currentMonth: data.currentMonth || '', summary: data.summary || null, fixedExpenses: data.fixedExpenses || [], records: data.records || [] };
+        showToast(data.message || '삭제 완료!'); renderArthurPanel();
       } catch (err) { showToast('삭제 실패: ' + err.message); }
     }
 
     function drawMultiLineChart(canvasId, dataArr, seriesList) {
-      const c = document.getElementById(canvasId);
-      if (!c) return;
-      const g = c.getContext('2d');
-      const cw = c.width, ch = c.height;
-      g.clearRect(0, 0, cw, ch);
-      g.fillStyle = '#020617'; g.fillRect(0, 0, cw, ch);
-
+      const c = document.getElementById(canvasId); if (!c) return;
+      const g = c.getContext('2d'), cw = c.width, ch = c.height;
+      g.clearRect(0, 0, cw, ch); g.fillStyle = '#020617'; g.fillRect(0, 0, cw, ch);
       if (!dataArr || dataArr.length === 0) {
         g.fillStyle = '#64748b'; g.font = '12px Galmuri11, monospace'; g.textAlign = 'center';
-        g.fillText('아직 기록된 지표가 없습니다. 하루 팀장님께 이틀 치 데이터를 공유해 보세요!', cw / 2, ch / 2);
-        return;
+        g.fillText('아직 기록된 지표가 없습니다. 하루 팀장님께 이틀 치 데이터를 공유해 보세요!', cw / 2, ch / 2); return;
       }
-
-      const padL = 46, padR = 16, padT = 16, padB = 26;
-      const plotW = cw - padL - padR, plotH = ch - padT - padB;
+      const padL = 48, padR = 16, padT = 16, padB = 26, plotW = cw - padL - padR, plotH = ch - padT - padB;
       let maxVal = 1;
       dataArr.forEach(row => { seriesList.forEach(s => { if (Number(row[s.key] || 0) > maxVal) maxVal = Number(row[s.key]); }); });
 
-      g.strokeStyle = '#1e293b'; g.lineWidth = 1;
-      g.fillStyle = '#64748b'; g.font = '10px Galmuri11, monospace'; g.textAlign = 'right';
+      g.strokeStyle = '#1e293b'; g.lineWidth = 1; g.fillStyle = '#64748b'; g.font = '10px Galmuri11, monospace'; g.textAlign = 'right';
       for (let i = 0; i <= 3; i++) {
-        const y = padT + (plotH * i) / 3;
+        const y = padT + (plotH * i) / 3, v = maxVal * (1 - i / 3);
         g.beginPath(); g.moveTo(padL, y); g.lineTo(cw - padR, y); g.stroke();
-        g.fillText(Math.round(maxVal * (1 - i / 3)).toLocaleString(), padL - 6, y + 3);
+        g.fillText(maxVal < 10 ? v.toFixed(1) : Math.round(v).toLocaleString(), padL - 6, y + 3);
       }
-
       g.textAlign = 'center';
       const stepX = dataArr.length > 1 ? plotW / (dataArr.length - 1) : 0;
       dataArr.forEach((row, idx) => {
         const x = dataArr.length > 1 ? padL + idx * stepX : padL + plotW / 2;
-        if (dataArr.length <= 7 || idx % 2 === 0 || idx === dataArr.length - 1) {
-          g.fillStyle = '#94a3b8'; g.fillText(row.date.slice(5), x, ch - 8);
-        }
+        if (dataArr.length <= 7 || idx % 2 === 0 || idx === dataArr.length - 1) { g.fillStyle = '#94a3b8'; g.fillText(row.date.slice(5), x, ch - 8); }
       });
-
       seriesList.forEach(s => {
         g.strokeStyle = s.color; g.lineWidth = 2.5; g.beginPath();
         dataArr.forEach((row, idx) => {
@@ -1338,26 +1117,26 @@
 
     function copyClaraPromptWithData() {
       const recent = (metricsCache.records || []).slice(-7);
-      const lines = recent.map(r => `- ${r.date}: 네이버조회 ${r.naverViews} / 브릿지읽음 ${r.bridgeReads} / 애드센스PV ${r.adsensePv} / 수익 $${r.revenueUsd} ${r.memo ? '(' + r.memo + ')' : ''}`).join('\n');
-      copyPrompt(`[2F 전략분석팀 · 클라라(통계) 호출]\n구글 드라이브의 'Adsense 현황 리포트'를 참고해서 아래 최근 일간 지표 추이를 분석해 줘. 지금 전환 누수가 어디서 발생하는지 냉정하게 진단하고, 바로 적용할 개선 액션 1가지만 딱 제시해 줘.\n\n[최근 기록 데이터]\n${lines || '(기록 없음)'}`);
+      const lines = recent.map(r => `- ${r.date}: 네이버 ${r.naverViews} / 브릿지 ${r.bridgeReads} / PV ${r.adsensePv} / 수익 $${r.revenueUsd} / RPM $${r.rpm} / CPC $${r.cpc} / CTR ${r.ctr}%`).join('\n');
+      copyPrompt(`[2F 전략분석팀 · 클라라(통계) 호출]\n구글 드라이브의 'Adsense 현황 리포트'를 참고해서 아래 최근 7일 5지표 추이를 분석해 줘. 지금 전환 누수나 단가 하락이 어디서 발생하는지 냉정하게 진단하고, 바로 적용할 개선 액션 1가지만 딱 제시해 줘.\n\n[최근 7일 데이터]\n${lines || '(기록 없음)'}`);
     }
 
     function copyArthurPromptWithData() {
-      const s = metricsCache.summary || { monthRevUsd: 0, monthRevKrw: 0, fixedTotalKrw: 0, totalNetKrw: 0 };
+      const s = metricsCache.summary || { monthRevUsd:0, monthRevKrw:0, fixedTotalKrw:0, totalNetKrw:0 };
       const fxLines = (metricsCache.fixedExpenses || []).map(f => `- ${f.name}: ${f.amountKrw.toLocaleString()}원 (${f.cycle}, ${f.payDate})`).join('\n');
       copyPrompt(`[2F 전략분석팀 · 아더(금융) 호출]\n구글 드라이브의 'Adsense 현황 리포트'와 아래 최신 손익·고정지출 장부(${metricsCache.currentMonth})를 기준으로 현재 프로젝트 손익 상태와 추가 예산 투입 여부를 냉정하게 판단해 줘.\n\n[이번 달 수익]: $${s.monthRevUsd} (약 ${s.monthRevKrw.toLocaleString()}원)\n[누적 고정지출/투자금]: ${s.fixedTotalKrw.toLocaleString()}원\n${fxLines || '(없음)'}\n[누적 순수익]: ${s.totalNetKrw.toLocaleString()}원`);
     }
 
     // =========================================================================
-    // 4. PHASE 3: JASON & MICHAEL (v2.4 NICHE SAFE + SINGLE ENGINE)
+    // 4. PHASE 3: JASON & MICHAEL
     // =========================================================================
     let kwMineState = { rootsText: '', mustText: '', running: false, lastSummary: '', results: [] };
+    let kwSteps = loadJson('junes_hq_kw_steps_v1', { s1: false, s2: false, s3: false });
 
     function applySafetyFilterToResults(rawResults) {
       let filteredOutCnt = 0;
       const list = (rawResults || []).map(item => {
-        const kw = String(item.keyword || '');
-        const satNum = Number(item.saturation), rec30 = Number(item.recent30Title || 0), top3Gap = Number(item.top3Gap || 0);
+        const kw = String(item.keyword || ''), satNum = Number(item.saturation), rec30 = Number(item.recent30Title || 0), top3Gap = Number(item.top3Gap || 0);
         const isBanned = NAVER_BAN_WORDS.some(w => kw.includes(w));
         const isDirectSafe = !Number.isNaN(satNum) && satNum <= SAFE_SAT_LIMIT;
         const isNicheSafe = !Number.isNaN(satNum) && satNum > SAFE_SAT_LIMIT && satNum <= NICHE_SAT_LIMIT && rec30 <= 5 && top3Gap >= 2;
@@ -1370,30 +1149,18 @@
     }
 
     function renderJasonPanel() {
-      const wrap = document.getElementById('modalSpecial');
-      if (!wrap) return;
+      const wrap = document.getElementById('modalSpecial'); if (!wrap) return;
       if (!isBackendReady()) {
-        wrap.innerHTML = `<div class="live-panel teal-border" style="color:#fde68a; font-size:12px;">
-          먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.
-          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div>
-        </div>`;
+        wrap.innerHTML = `<div class="live-panel teal-border" style="color:#fde68a; font-size:12px;">먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.<div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div></div>`;
         return;
       }
       const resCount = kwMineState.results.length;
       wrap.innerHTML = `
         <div class="live-panel teal-border">
-          <div class="form-group">
-            <label class="form-label" for="jasonRootsInput">뿌리 키워드 입력 (최대 2개 · 각 20건 총 40건 균등 채굴)</label>
-            <input id="jasonRootsInput" type="text" class="form-input" placeholder="예: 소상공인 지원금, 리볼빙" value="${escapeHtml(kwMineState.rootsText)}" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="jasonMustInput">필수 포함 단어 (1:1 짝꿍 매칭 — 주제 명사 1개씩 입력)</label>
-            <input id="jasonMustInput" type="text" class="form-input" placeholder="예: 소상공인, 리볼빙 (쉼표 구분)" value="${escapeHtml(kwMineState.mustText)}" />
-          </div>
+          <div class="form-group"><label class="form-label" for="jasonRootsInput">뿌리 키워드 입력 (최대 2개 · 각 20건 총 40건 균등 채굴)</label><input id="jasonRootsInput" type="text" class="form-input" placeholder="예: 소상공인 지원금, 리볼빙" value="${escapeHtml(kwMineState.rootsText)}" /></div>
+          <div class="form-group"><label class="form-label" for="jasonMustInput">필수 포함 단어 (1:1 짝꿍 매칭 — 주제 명사 1개씩 입력)</label><input id="jasonMustInput" type="text" class="form-input" placeholder="예: 소상공인, 리볼빙 (쉼표 구분)" value="${escapeHtml(kwMineState.mustText)}" /></div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-            <button type="button" class="pixel-btn emerald" id="jasonRunBtn" ${kwMineState.running ? 'disabled' : ''} onclick="runJasonMining()">
-              ${kwMineState.running ? 'API 40건 채굴 중... (15~25초 소요)' : '원격 채굴 실행 (40건 · 틈새 구제)'}
-            </button>
+            <button type="button" class="pixel-btn emerald" id="jasonRunBtn" ${kwMineState.running ? 'disabled' : ''} onclick="runJasonMining()">${kwMineState.running ? 'API 40건 채굴 중... (15~25초 소요)' : '원격 채굴 실행 (40건 · 틈새 구제)'}</button>
             ${resCount > 0 ? `<button type="button" class="pixel-btn gold" onclick="openNpc('michael')">미카엘에게 검수/장전 넘기기 (${resCount}건) →</button>` : ''}
           </div>
           ${kwMineState.lastSummary ? `<div style="margin-top:10px; font-size:11.5px; color:#6ee7b7; background:#020617; padding:8px; border:1px solid #14b8a6;">${escapeHtml(kwMineState.lastSummary)}</div>` : ''}
@@ -1402,42 +1169,27 @@
 
     async function runJasonMining() {
       const rootsEl = document.getElementById('jasonRootsInput'), mustEl = document.getElementById('jasonMustInput');
-      kwMineState.rootsText = rootsEl ? rootsEl.value.trim() : '';
-      kwMineState.mustText = mustEl ? mustEl.value.trim() : '';
+      kwMineState.rootsText = rootsEl ? rootsEl.value.trim() : ''; kwMineState.mustText = mustEl ? mustEl.value.trim() : '';
       if (!kwMineState.rootsText) { showToast('뿌리 키워드를 1~2개 입력해 주세요!'); return; }
-
       const rootTokens = kwMineState.rootsText.split(',').map(s => s.trim()).filter(Boolean);
       if (rootTokens.length > 2) showToast(`뿌리 ${rootTokens.length}개 감지! 앞 2개(${rootTokens.slice(0, 2).join(', ')})만 채굴합니다.`);
-
-      kwMineState.running = true;
-      kwMineState.lastSummary = '자동완성 4종 + 검색광고 + 블로그 API(최대 40건) + Airtable 중복 제외 실행 중...';
-      renderJasonPanel();
-
+      kwMineState.running = true; kwMineState.lastSummary = '자동완성 4종 + 검색광고 + 블로그 API(최대 40건) + Airtable 중복 제외 실행 중...'; renderJasonPanel();
       try {
         const data = await callHqApi('mine_keywords', { roots: kwMineState.rootsText, mustInclude: kwMineState.mustText });
         const filtered = applySafetyFilterToResults(data.results || []);
         kwMineState.results = filtered.list;
         const safeCheckedCnt = kwMineState.results.filter(x => x.checked).length;
         kwMineState.lastSummary = `채굴 완료! [${data.rootsUsed.join(', ')}] 분석 ${data.analyzedCount}건 (중복 제외 ${data.skippedDuplicates}건 · 안전 자동체크 ${safeCheckedCnt}건 · 레드오션/노이즈 차단 ${filtered.filteredOutCnt}건)`;
-        kwMineState.running = false;
-        kwSteps.s2 = true; saveJson('junes_hq_kw_steps_v1', kwSteps);
-        renderJasonPanel();
+        kwMineState.running = false; kwSteps.s2 = true; saveJson('junes_hq_kw_steps_v1', kwSteps); renderJasonPanel();
         showToast(`채굴 완료! 안전 필터 통과 ${safeCheckedCnt}건 선별됨`);
-      } catch (err) {
-        kwMineState.running = false; kwMineState.lastSummary = '채굴 실패: ' + err.message;
-        renderJasonPanel(); showToast('채굴 실패: ' + err.message);
-      }
+      } catch (err) { kwMineState.running = false; kwMineState.lastSummary = '채굴 실패: ' + err.message; renderJasonPanel(); showToast('채굴 실패: ' + err.message); }
     }
 
     function renderMichaelPanel() {
-      const wrap = document.getElementById('modalSpecial');
-      if (!wrap) return;
+      const wrap = document.getElementById('modalSpecial'); if (!wrap) return;
       const list = kwMineState.results || [];
       if (list.length === 0) {
-        wrap.innerHTML = `<div class="live-panel teal-border" style="font-size:12px; color:#cbd5e1;">
-          아직 제이슨에게 넘어온 채굴 결과가 없습니다. 먼저 제이슨에게 원격 채굴을 지시해 주세요!
-          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm teal" onclick="openNpc('jason')">← 제이슨 호출 (원격 채굴)</button></div>
-        </div>`;
+        wrap.innerHTML = `<div class="live-panel teal-border" style="font-size:12px; color:#cbd5e1;">아직 제이슨에게 넘어온 채굴 결과가 없습니다. 먼저 제이슨에게 원격 채굴을 지시해 주세요!<div style="margin-top:8px;"><button type="button" class="pixel-btn sm teal" onclick="openNpc('jason')">← 제이슨 호출 (원격 채굴)</button></div></div>`;
         return;
       }
       const selectedCnt = list.filter(x => x.checked).length;
@@ -1445,21 +1197,13 @@
         const satCls = item.isDirectSafe ? 'good' : (item.isNicheSafe ? 'warn' : 'bad');
         const rowCls = (item.isBanned || item.isRedOcean) ? 'warn-row' : (item.score >= 70 ? 'hi-score' : '');
         const banBadge = item.isBanned ? `<span class="ban-tag">차단</span>` : '';
-        return `
-        <tr class="${rowCls}">
+        return `<tr class="${rowCls}">
           <td><input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleMineCheck(${idx}, this.checked)" style="accent-color:#10b981; cursor:pointer;" /></td>
           <td><strong>${escapeHtml(item.keyword)}</strong>${banBadge}</td>
           <td><span class="score-pill ${item.score >= 70 && !item.isRedOcean && !item.isBanned ? 'good' : ''}">${item.score}점</span></td>
-          <td>${item.vol.toLocaleString()}</td>
-          <td>${item.recent30Title}건</td>
-          <td>${item.top3Gap}/3</td>
+          <td>${item.vol.toLocaleString()}</td><td>${item.recent30Title}건</td><td>${item.top3Gap}/3</td>
           <td><span class="sat-pill ${satCls}">${item.saturation}</span></td>
-          <td>
-            <div style="display:flex; gap:4px;">
-              <a href="${escapeHtml(item.mobileUrl)}" target="_blank" rel="noopener" class="pixel-btn sm">모바일 ↗</a>
-              <button type="button" class="pixel-btn sm" onclick="copyKeywordOnly(${idx})">복사</button>
-            </div>
-          </td>
+          <td><div style="display:flex; gap:4px;"><a href="${escapeHtml(item.mobileUrl)}" target="_blank" rel="noopener" class="pixel-btn sm">모바일 ↗</a><button type="button" class="pixel-btn sm" onclick="copyKeywordOnly(${idx})">복사</button></div></td>
         </tr>`;
       }).join('');
 
@@ -1474,22 +1218,14 @@
               <button type="button" class="pixel-btn sm emerald" id="michaelPushBtn" onclick="pushSelectedToAirtable()">선택 ${selectedCnt}건 Airtable 전송</button>
             </div>
           </div>
-          <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">
-            ※ <span style="color:#6ee7b7;">초록(≤20 빈집)</span> · <span style="color:#fde68a;">노랑(20~80 틈새: 30일≤5 &amp; 빈틈≥2/3)</span> · <span style="color:#fca5a5;">빨강(레드오션 차단)</span> | <strong>[모바일 ↗] 탈락:</strong> AI브리핑·클립·광고 도배 시 패스
-          </div>
-          <div class="mine-table-wrap">
-            <table class="mine-table">
-              <thead><tr><th>선택</th><th>키워드</th><th>점수</th><th>월검색량</th><th>30일제목</th><th>상위3빈틈</th><th>포화도</th><th>검수</th></tr></thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>
+          <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">※ <span style="color:#6ee7b7;">초록(≤20 빈집)</span> · <span style="color:#fde68a;">노랑(20~80 틈새: 30일≤5 &amp; 빈틈≥2/3)</span> · <span style="color:#fca5a5;">빨강(레드오션 차단)</span> | <strong>[모바일 ↗] 탈락:</strong> AI브리핑·클립·광고 도배 시 패스</div>
+          <div class="mine-table-wrap"><table class="mine-table"><thead><tr><th>선택</th><th>키워드</th><th>점수</th><th>월검색량</th><th>30일제목</th><th>상위3빈틈</th><th>포화도</th><th>검수</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
         </div>`;
     }
 
     function toggleMineCheck(idx, checked) { if (kwMineState.results[idx]) { kwMineState.results[idx].checked = checked; renderMichaelPanel(); } }
     function selectSafeCandidatesOnly() {
-      let cnt = 0;
-      kwMineState.results.forEach(item => { const isSafe = !item.isBanned && !item.isRedOcean; item.checked = isSafe; if (isSafe) cnt++; });
+      let cnt = 0; kwMineState.results.forEach(item => { const isSafe = !item.isBanned && !item.isRedOcean; item.checked = isSafe; if (isSafe) cnt++; });
       renderMichaelPanel(); showToast(`안전 후보(초록+노랑 틈새) ${cnt}건만 선택했습니다.`);
     }
     function clearAllMineChecks() { kwMineState.results.forEach(item => { item.checked = false; }); renderMichaelPanel(); showToast('모든 선택을 해제했습니다.'); }
@@ -1503,15 +1239,12 @@
     async function pushSelectedToAirtable() {
       const selected = kwMineState.results.filter(x => x.checked).map(x => x.keyword);
       if (selected.length === 0) { showToast('전송할 키워드를 1개 이상 선택해 주세요!'); return; }
-      const btn = document.getElementById('michaelPushBtn');
-      if (btn) { btn.disabled = true; btn.textContent = 'Airtable 전송 중...'; }
+      const btn = document.getElementById('michaelPushBtn'); if (btn) { btn.disabled = true; btn.textContent = 'Airtable 전송 중...'; }
       try {
         const res = await callHqApi('push_airtable_keywords', { keywords: selected });
-        kwSteps.s3 = true; saveJson('junes_hq_kw_steps_v1', kwSteps);
-        ethanCache.loaded = false;
+        kwSteps.s3 = true; saveJson('junes_hq_kw_steps_v1', kwSteps); ethanCache.loaded = false;
         showToast(res.message || `${res.pushedCount}건 전송 완료!`);
-        kwMineState.results.forEach(x => { if (selected.includes(x.keyword)) x.checked = false; });
-        renderMichaelPanel();
+        kwMineState.results.forEach(x => { if (selected.includes(x.keyword)) x.checked = false; }); renderMichaelPanel();
       } catch (err) { showToast('전송 실패: ' + err.message); renderMichaelPanel(); }
     }
 
@@ -1522,176 +1255,68 @@
     let activeDraft = { keyword: '', text: '' };
 
     function renderEthanPanel() {
-      const wrap = document.getElementById('modalSpecial');
-      if (!wrap) return;
+      const wrap = document.getElementById('modalSpecial'); if (!wrap) return;
       const list = ethanCache.tab === 'standby' ? ethanCache.standby : ethanCache.recentDone;
       let listHtml = '';
+      if (!isBackendReady()) listHtml = `<div style="padding:12px; font-size:12px; color:#fde68a; background:#1e293b; border:1px dashed #fbbf24;">먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.<div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div></div>`;
+      else if (!ethanCache.loaded) listHtml = `<div style="padding:12px; font-size:12px; color:#94a3b8;">Airtable 대기열을 불러오는 중입니다...</div>`;
+      else if (list.length === 0) listHtml = `<div style="padding:12px; font-size:12px; color:#94a3b8;">표시할 항목이 없습니다.</div>`;
+      else listHtml = list.map(item => `<div class="queue-row"><div><div class="queue-kw">${escapeHtml(item.keyword)}</div><div class="queue-meta">상태: ${escapeHtml(item.status)} · ${item.hasDraft ? '초안 있음' : '초안 대기'}</div></div><div style="display:flex; gap:5px; flex-wrap:wrap;">${ethanCache.tab === 'standby' ? `<button type="button" class="pixel-btn sm gold" onclick="runMakeForRecord('${escapeHtml(item.id)}', '${escapeHtml(item.keyword)}')">Make 실행</button>` : ''}<button type="button" class="pixel-btn sm emerald" onclick="fetchDraftForRecord('${escapeHtml(item.id)}')">초안 보기</button></div></div>`).join('');
 
-      if (!isBackendReady()) {
-        listHtml = `<div style="padding:12px; font-size:12px; color:#fde68a; background:#1e293b; border:1px dashed #fbbf24;">
-          먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.
-          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div>
-        </div>`;
-      } else if (!ethanCache.loaded) {
-        listHtml = `<div style="padding:12px; font-size:12px; color:#94a3b8;">Airtable 대기열을 불러오는 중입니다...</div>`;
-      } else if (list.length === 0) {
-        listHtml = `<div style="padding:12px; font-size:12px; color:#94a3b8;">표시할 항목이 없습니다.</div>`;
-      } else {
-        listHtml = list.map(item => `
-          <div class="queue-row">
-            <div>
-              <div class="queue-kw">${escapeHtml(item.keyword)}</div>
-              <div class="queue-meta">상태: ${escapeHtml(item.status)} · ${item.hasDraft ? '초안 있음' : '초안 대기'}</div>
-            </div>
-            <div style="display:flex; gap:5px; flex-wrap:wrap;">
-              ${ethanCache.tab === 'standby' ? `<button type="button" class="pixel-btn sm gold" onclick="runMakeForRecord('${escapeHtml(item.id)}', '${escapeHtml(item.keyword)}')">Make 실행</button>` : ''}
-              <button type="button" class="pixel-btn sm emerald" onclick="fetchDraftForRecord('${escapeHtml(item.id)}')">초안 보기</button>
-            </div>
-          </div>`).join('');
-      }
+      const draftBoxHtml = activeDraft.text ? `<div class="draft-viewer"><div class="draft-viewer-head"><strong style="font-size:12px; color:#6ee7b7;">완성 초안: ${escapeHtml(activeDraft.keyword)}</strong><div style="display:flex; gap:6px; flex-wrap:wrap;"><button type="button" class="pixel-btn sm emerald" onclick="copyActiveDraft(false)">초안만 복사</button><button type="button" class="pixel-btn sm primary" onclick="copyActiveDraft(true)">팩트체크+초안 순수 복사</button></div></div><textarea class="draft-text" readonly>${escapeHtml(activeDraft.text)}</textarea></div>` : '';
 
-      const draftBoxHtml = activeDraft.text ? `
-        <div class="draft-viewer">
-          <div class="draft-viewer-head">
-            <strong style="font-size:12px; color:#6ee7b7;">완성 초안: ${escapeHtml(activeDraft.keyword)}</strong>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="pixel-btn sm emerald" onclick="copyActiveDraft(false)">초안만 복사</button>
-              <button type="button" class="pixel-btn sm primary" onclick="copyActiveDraft(true)">팩트체크+초안 순수 복사</button>
-            </div>
-          </div>
-          <textarea class="draft-text" readonly>${escapeHtml(activeDraft.text)}</textarea>
-        </div>` : '';
-
-      wrap.innerHTML = `
-        <div class="live-panel">
-          <div class="ethan-top-bar">
-            <div class="tab-row">
-              <button type="button" class="tab-btn ${ethanCache.tab === 'standby' ? 'active' : ''}" onclick="switchEthanTab('standby')">Stand by (${ethanCache.standby.length})</button>
-              <button type="button" class="tab-btn ${ethanCache.tab === 'done' ? 'active' : ''}" onclick="switchEthanTab('done')">최근 Done (${ethanCache.recentDone.length})</button>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="pixel-btn sm teal" onclick="loadEthanQueue()">대기열 새로고침</button>
-              <button type="button" class="pixel-btn sm primary" onclick="openImgToolModal()">이미지 생성기 팝업</button>
-            </div>
-          </div>
-          <div class="queue-list">${listHtml}</div>
-          ${draftBoxHtml}
-        </div>`;
+      wrap.innerHTML = `<div class="live-panel"><div class="ethan-top-bar"><div class="tab-row"><button type="button" class="tab-btn ${ethanCache.tab === 'standby' ? 'active' : ''}" onclick="switchEthanTab('standby')">Stand by (${ethanCache.standby.length})</button><button type="button" class="tab-btn ${ethanCache.tab === 'done' ? 'active' : ''}" onclick="switchEthanTab('done')">최근 Done (${ethanCache.recentDone.length})</button></div><div style="display:flex; gap:6px; flex-wrap:wrap;"><button type="button" class="pixel-btn sm teal" onclick="loadEthanQueue()">대기열 새로고침</button><button type="button" class="pixel-btn sm primary" onclick="openImgToolModal()">이미지 생성기 팝업</button></div></div><div class="queue-list">${listHtml}</div>${draftBoxHtml}</div>`;
     }
 
     function switchEthanTab(tab) { ethanCache.tab = tab; renderEthanPanel(); }
-
     async function loadEthanQueue() {
       if (!isBackendReady()) { renderEthanPanel(); return; }
       ethanCache.loaded = false; renderEthanPanel();
       try {
         const data = await callHqApi('get_airtable_queue');
         ethanCache.standby = data.standby || []; ethanCache.recentDone = data.recentDone || [];
-        ethanCache.loaded = true; renderEthanPanel();
-        showToast(`Airtable 동기화 완료 (Stand by ${ethanCache.standby.length}건)`);
+        ethanCache.loaded = true; renderEthanPanel(); showToast(`Airtable 동기화 완료 (Stand by ${ethanCache.standby.length}건)`);
       } catch (err) { ethanCache.loaded = true; renderEthanPanel(); showToast('대기열 조회 실패: ' + err.message); }
     }
-
     async function runMakeForRecord(recordId, keyword) {
       if (!confirm(`'${keyword}' 키워드로 Make 파이프라인 B를 실행할까요?`)) return;
       showToast(`'${keyword}' Make 실행 신호 전송 중...`);
-      try {
-        const res = await callHqApi('trigger_make', { recordId, keyword });
-        showToast(res.message || 'Make 실행 완료! 30초 뒤 [초안 보기]를 눌러주세요.');
-      } catch (err) { showToast('Make 실행 실패: ' + err.message); }
+      try { const res = await callHqApi('trigger_make', { recordId, keyword }); showToast(res.message || 'Make 실행 완료! 30초 뒤 [초안 보기]를 눌러주세요.'); }
+      catch (err) { showToast('Make 실행 실패: ' + err.message); }
     }
-
     async function fetchDraftForRecord(recordId) {
       showToast('Airtable에서 초안을 불러오는 중...');
       try {
         const res = await callHqApi('get_record_draft', { recordId });
         if (!res.draft || !res.draft.trim()) { showToast('아직 초안이 비어 있습니다. 20~30초 후 다시 눌러주세요!'); return; }
-        activeDraft = { keyword: res.keyword, text: res.draft };
-        renderEthanPanel(); showToast('초안 로드 완료! [팩트체크+초안 순수 복사]를 누르세요.');
+        activeDraft = { keyword: res.keyword, text: res.draft }; renderEthanPanel(); showToast('초안 로드 완료! [팩트체크+초안 순수 복사]를 누르세요.');
       } catch (err) { showToast('초안 조회 실패: ' + err.message); }
     }
-
     function copyActiveDraft(withRule03) { copyPrompt(withRule03 ? (RULE03_PREFIX + activeDraft.text) : activeDraft.text); }
 
-    // =========================================================================
-    // 6. DAILY QUESTS & PIPELINE STATE
-    // =========================================================================
-    const DEFAULT_QUESTS = [
-      { id: 'q1', text: '1F 출근 브리핑 & 2F 하루 이틀치 공유', done: false },
-      { id: 'q2', text: '4F 에단: 네이버 1편 발행 (Make + 팩트체크 + 이미지)', done: false },
-      { id: 'q3', text: '4F 에단: 네이버 2편 예약 (교차 주제 · 4시간+ 간격)', done: false },
-      { id: 'q4', text: '1F 퇴근 마감 (4종 문서 업데이트)', done: false }
-    ];
-    let quests = loadJson('junes_hq_quests_v13', DEFAULT_QUESTS);
-    let kwSteps = loadJson('junes_hq_kw_steps_v1', { s1: false, s2: false, s3: false });
-
-    function loadJson(key, fallback) {
-      try { const saved = localStorage.getItem(key); if (saved) return JSON.parse(saved); } catch (e) {}
-      return JSON.parse(JSON.stringify(fallback));
-    }
-    function saveJson(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-
     function initMeetingHud() {
-      const btn = document.getElementById('meetingHudBtn');
-      const txt = document.getElementById('meetingHudText');
-      const sideTag = document.getElementById('sideMeetingTag');
+      const btn = document.getElementById('meetingHudBtn'), txt = document.getElementById('meetingHudText'), sideTag = document.getElementById('sideMeetingTag');
       txt.textContent = MEETING_STATUS.label;
-      if (MEETING_STATUS.isToday) {
-        btn.classList.add('alert');
-        if (sideTag) { sideTag.textContent = '오늘 회의!'; sideTag.style.color = '#fca5a5'; }
-      }
-    }
-
-    function renderQuests() {
-      const wrap = document.getElementById('questList');
-      wrap.innerHTML = ''; let doneCount = 0;
-      quests.forEach(q => {
-        if (q.done) doneCount++;
-        const label = document.createElement('label');
-        label.className = 'quest-item' + (q.done ? ' done' : '');
-        label.innerHTML = `<input type="checkbox" ${q.done ? 'checked' : ''} /><span>${q.text}</span>`;
-        label.querySelector('input').addEventListener('change', (e) => {
-          q.done = e.target.checked; saveJson('junes_hq_quests_v13', quests); renderQuests();
-        });
-        wrap.appendChild(label);
-      });
-      document.getElementById('xpFill').style.width = Math.round((doneCount / quests.length) * 100) + '%';
-      document.getElementById('xpText').textContent = `${doneCount}/${quests.length}`;
-    }
-
-    function resetQuests() {
-      quests = JSON.parse(JSON.stringify(DEFAULT_QUESTS));
-      saveJson('junes_hq_quests_v13', quests); renderQuests(); showToast('일일 퀘스트를 초기화했습니다.');
+      if (MEETING_STATUS.isToday) { btn.classList.add('alert'); if (sideTag) { sideTag.textContent = '오늘 회의!'; sideTag.style.color = '#fca5a5'; } }
     }
 
     // =========================================================================
-    // 7. PORTRAIT & MODAL HANDLERS (100% PURE COPY FOR GROUP CHAT)
+    // 6. PORTRAIT & MODAL HANDLERS
     // =========================================================================
     function drawPortrait(sprite) {
-      const pCanvas = document.getElementById('portraitCanvas');
-      const pCtx = pCanvas.getContext('2d');
-      pCtx.clearRect(0, 0, 32, 32);
-      pCtx.fillStyle = '#0f172a'; pCtx.fillRect(0, 0, 32, 32);
+      const pCanvas = document.getElementById('portraitCanvas'), pCtx = pCanvas.getContext('2d');
+      pCtx.clearRect(0, 0, 32, 32); pCtx.fillStyle = '#0f172a'; pCtx.fillRect(0, 0, 32, 32);
       pCtx.fillStyle = sprite.shirt; pCtx.fillRect(5, 22, 22, 10);
       pCtx.fillStyle = sprite.trim; pCtx.fillRect(14, 23, 4, 9);
       if (sprite.epaulette) { pCtx.fillStyle = '#fbbf24'; pCtx.fillRect(5, 22, 5, 3); pCtx.fillRect(22, 22, 5, 3); }
       pCtx.fillStyle = sprite.skin; pCtx.fillRect(13, 19, 6, 4); pCtx.fillRect(9, 8, 14, 12);
       pCtx.fillStyle = sprite.hair;
-      if (sprite.hairStyle === 'spiky') {
-        pCtx.fillRect(8, 5, 16, 4); pCtx.fillRect(10, 3, 3, 2); pCtx.fillRect(15, 2, 3, 3); pCtx.fillRect(20, 4, 3, 2);
-        pCtx.fillRect(8, 8, 2, 4); pCtx.fillRect(22, 8, 2, 4);
-      } else if (sprite.hairStyle === 'medium') {
-        pCtx.fillRect(7, 5, 18, 5); pCtx.fillRect(7, 8, 3, 10); pCtx.fillRect(22, 8, 3, 10);
-      } else {
-        pCtx.fillRect(8, 5, 16, 5); pCtx.fillRect(8, 8, 2, 6); pCtx.fillRect(22, 8, 2, 6);
-      }
+      if (sprite.hairStyle === 'spiky') { pCtx.fillRect(8, 5, 16, 4); pCtx.fillRect(10, 3, 3, 2); pCtx.fillRect(15, 2, 3, 3); pCtx.fillRect(20, 4, 3, 2); pCtx.fillRect(8, 8, 2, 4); pCtx.fillRect(22, 8, 2, 4); }
+      else if (sprite.hairStyle === 'medium') { pCtx.fillRect(7, 5, 18, 5); pCtx.fillRect(7, 8, 3, 10); pCtx.fillRect(22, 8, 3, 10); }
+      else { pCtx.fillRect(8, 5, 16, 5); pCtx.fillRect(8, 8, 2, 6); pCtx.fillRect(22, 8, 2, 6); }
       if (sprite.goggles) { pCtx.fillStyle = '#334155'; pCtx.fillRect(9, 7, 14, 3); pCtx.fillStyle = '#38bdf8'; pCtx.fillRect(10, 7, 4, 3); pCtx.fillRect(18, 7, 4, 3); }
       pCtx.fillStyle = '#0f172a'; pCtx.fillRect(12, 13, 2, 2); pCtx.fillRect(18, 13, 2, 2);
-      if (sprite.glasses) {
-        pCtx.fillStyle = '#020617';
-        pCtx.fillRect(10, 12, 6, 1); pCtx.fillRect(16, 12, 6, 1); pCtx.fillRect(10, 15, 6, 1); pCtx.fillRect(16, 15, 6, 1);
-        pCtx.fillRect(10, 12, 1, 4); pCtx.fillRect(15, 12, 2, 4); pCtx.fillRect(21, 12, 1, 4);
-      }
+      if (sprite.glasses) { pCtx.fillStyle = '#020617'; pCtx.fillRect(10, 12, 6, 1); pCtx.fillRect(16, 12, 6, 1); pCtx.fillRect(10, 15, 6, 1); pCtx.fillRect(16, 15, 6, 1); pCtx.fillRect(10, 12, 1, 4); pCtx.fillRect(15, 12, 2, 4); pCtx.fillRect(21, 12, 1, 4); }
       if (sprite.headset) { pCtx.fillStyle = '#94a3b8'; pCtx.fillRect(7, 11, 2, 6); pCtx.fillRect(23, 11, 2, 6); pCtx.fillRect(21, 16, 3, 2); }
       if (sprite.beard) { pCtx.fillStyle = sprite.hair; pCtx.fillRect(11, 17, 10, 3); pCtx.fillRect(13, 19, 6, 1); }
     }
@@ -1699,8 +1324,7 @@
     let isModalOpen = false;
 
     function openNpc(npcId) {
-      const npc = NPCS[npcId];
-      if (!npc || npc.floor !== currentFloor) return;
+      const npc = NPCS[npcId]; if (!npc || npc.floor !== currentFloor) return;
       activeNpcId = npcId; walkTarget = null;
       player.x = npc.pos.x; player.y = Math.min(H - 42, npc.pos.y + 44); player.dir = 'up';
 
@@ -1709,105 +1333,57 @@
       document.getElementById('modalRole').textContent = npc.role;
       document.getElementById('modalDialogue').textContent = `"${npc.dialogue}"`;
 
-      const specialWrap = document.getElementById('modalSpecial');
-      specialWrap.innerHTML = '';
-
+      const specialWrap = document.getElementById('modalSpecial'); specialWrap.innerHTML = '';
       if (npc.isSecretary) {
-        specialWrap.innerHTML = `
-          <div class="dock-hero">
-            <div class="dock-hero-text">
-              <strong>① 전 직원 단체 채팅방 열기 (최초 1회)</strong><br/>
-              오른쪽에 Gemini 창을 한 번만 띄워두고, 모든 직원의 프롬프트를 그 방에 복붙하세요.
-            </div>
-            <button type="button" class="pixel-btn primary" onclick="openGeminiDocked()">우측 단톡방 열기</button>
-          </div>`;
-      } else if (npc.isHaruLive) {
-        renderHaruPanel();
-        if (isBackendReady() && !metricsCache.loaded) loadMetricsData('haru');
-      } else if (npc.isClaraLive) {
-        renderClaraPanel();
-        if (isBackendReady() && !metricsCache.loaded) loadMetricsData('clara');
-      } else if (npc.isArthurLive) {
-        renderArthurPanel();
-        if (isBackendReady() && !metricsCache.loaded) loadMetricsData('arthur');
-      } else if (npc.isStrategyLead) {
-        specialWrap.innerHTML = `<div class="meeting-banner ${MEETING_STATUS.isToday ? 'today' : ''}"><strong>[${MEETING_STATUS.label}]</strong><br/>${MEETING_STATUS.detail}</div>`;
-      } else if (npc.isTeamLead) {
-        specialWrap.innerHTML = renderRyanPipelineHtml();
-        bindRyanPipelineEvents();
-      } else if (npc.isJasonLive) {
-        renderJasonPanel();
-      } else if (npc.isMichaelLive) {
-        renderMichaelPanel();
-      } else if (npc.isEthanLive) {
-        renderEthanPanel();
-        if (isBackendReady() && !ethanCache.loaded) loadEthanQueue();
-      }
+        specialWrap.innerHTML = `<div class="dock-hero"><div class="dock-hero-text"><strong>① 전 직원 단체 채팅방 열기 (최초 1회)</strong><br/>오른쪽에 단톡방을 열어두고 모든 직원의 프롬프트를 바로 붙여넣으세요.</div><button type="button" class="pixel-btn primary" onclick="openGeminiDocked()">우측 단톡방 열기</button></div>`;
+      } else if (npc.isHaruLive) { renderHaruPanel(); if (isBackendReady() && !metricsCache.loaded) loadMetricsData('haru'); }
+      else if (npc.isClaraLive) { renderClaraPanel(); if (isBackendReady() && !metricsCache.loaded) loadMetricsData('clara'); }
+      else if (npc.isArthurLive) { renderArthurPanel(); if (isBackendReady() && !metricsCache.loaded) loadMetricsData('arthur'); }
+      else if (npc.isStrategyLead) { specialWrap.innerHTML = `<div class="meeting-banner ${MEETING_STATUS.isToday ? 'today' : ''}"><strong>[${MEETING_STATUS.label}]</strong><br/>${MEETING_STATUS.detail}</div>`; }
+      else if (npc.isTeamLead) { specialWrap.innerHTML = renderRyanPipelineHtml(); bindRyanPipelineEvents(); }
+      else if (npc.isJasonLive) renderJasonPanel();
+      else if (npc.isMichaelLive) renderMichaelPanel();
+      else if (npc.isEthanLive) { renderEthanPanel(); if (isBackendReady() && !ethanCache.loaded) loadEthanQueue(); }
 
-      const portalsOuter = document.getElementById('modalPortalsWrap');
-      const portalsWrap = document.getElementById('modalPortals');
+      const portalsOuter = document.getElementById('modalPortalsWrap'), portalsWrap = document.getElementById('modalPortals');
       portalsWrap.innerHTML = '';
       if (npc.portals && npc.portals.length > 0) {
         portalsOuter.style.display = 'block';
         npc.portals.forEach(p => {
-          const a = document.createElement('a');
-          a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
-          a.className = 'pixel-btn teal'; a.textContent = p.label;
-          portalsWrap.appendChild(a);
+          const a = document.createElement('a'); a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
+          a.className = 'pixel-btn teal'; a.textContent = p.label; portalsWrap.appendChild(a);
         });
-      } else { portalsOuter.style.display = 'none'; }
+      } else portalsOuter.style.display = 'none';
 
-      const promptsWrap = document.getElementById('modalPrompts');
-      const promptsOuter = document.getElementById('modalPromptsWrap');
+      const promptsWrap = document.getElementById('modalPrompts'), promptsOuter = document.getElementById('modalPromptsWrap');
       promptsWrap.innerHTML = '';
       if (npc.prompts && npc.prompts.length > 0) {
         promptsOuter.style.display = 'block';
         npc.prompts.forEach((pr, idx) => {
-          const card = document.createElement('div');
-          card.className = 'prompt-card';
-          card.innerHTML = `
-            <div class="prompt-head">
-              <span class="prompt-title">${pr.title}</span>
-              <button type="button" class="pixel-btn emerald" data-copy="${idx}">순수 복사 (단톡방 붙여넣기)</button>
-            </div>
-            <pre class="prompt-preview"></pre>`;
+          const card = document.createElement('div'); card.className = 'prompt-card';
+          card.innerHTML = `<div class="prompt-head"><span class="prompt-title">${pr.title}</span><button type="button" class="pixel-btn emerald" data-copy="${idx}">순수 복사 (단톡방 붙여넣기)</button></div><pre class="prompt-preview"></pre>`;
           card.querySelector('.prompt-preview').textContent = pr.text;
           card.querySelector('[data-copy]').addEventListener('click', () => copyPrompt(pr.text));
           promptsWrap.appendChild(card);
         });
-      } else { promptsOuter.style.display = 'none'; }
+      } else promptsOuter.style.display = 'none';
 
-      document.getElementById('npcModal').classList.add('open');
-      isModalOpen = true;
+      document.getElementById('npcModal').classList.add('open'); isModalOpen = true;
     }
 
     function renderRyanPipelineHtml() {
       const doneCnt = [kwSteps.s1, kwSteps.s2, kwSteps.s3].filter(Boolean).length;
-      return `
-        <div class="section-label" style="color:#5eead4;">▶ 라이언의 원스톱 발굴 미션 (${doneCnt}/3 완료)</div>
-        <div class="pipeline-panel">
-          <div class="pipe-step ${kwSteps.s1 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck1" ${kwSteps.s1 ? 'checked' : ''} /><span class="pipe-badge">Step 1</span><span><strong>녹스</strong> — 뿌리 4세트 확보 (2개씩+주제 명사 짝꿍)</span></label>
-            <button type="button" class="pixel-btn sm" onclick="openNpc('knox')">녹스 호출</button>
-          </div>
-          <div class="pipe-step ${kwSteps.s2 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck2" ${kwSteps.s2 ? 'checked' : ''} /><span class="pipe-badge">Step 2</span><span><strong>제이슨</strong> — 원격 채굴 실행 (40건 균등 · 틈새 구제)</span></label>
-            <button type="button" class="pixel-btn sm emerald" onclick="openNpc('jason')">제이슨 채굴</button>
-          </div>
-          <div class="pipe-step ${kwSteps.s3 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck3" ${kwSteps.s3 ? 'checked' : ''} /><span class="pipe-badge">Step 3</span><span><strong>미카엘</strong> — 모바일·블랙키위 교차검증 &amp; Stand by 전송</span></label>
-            <button type="button" class="pixel-btn sm gold" onclick="openNpc('michael')">미카엘 장전</button>
-          </div>
-        </div>`;
+      return `<div class="section-label" style="color:#5eead4;">▶ 라이언의 원스톱 발굴 미션 (${doneCnt}/3 완료)</div><div class="pipeline-panel">
+        <div class="pipe-step ${kwSteps.s1 ? 'done' : ''}"><label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck1" ${kwSteps.s1 ? 'checked' : ''} /><span class="pipe-badge">Step 1</span><span><strong>녹스</strong> — 뿌리 4세트 확보 (2개씩+주제 명사 짝꿍)</span></label><button type="button" class="pixel-btn sm" onclick="openNpc('knox')">녹스 호출</button></div>
+        <div class="pipe-step ${kwSteps.s2 ? 'done' : ''}"><label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck2" ${kwSteps.s2 ? 'checked' : ''} /><span class="pipe-badge">Step 2</span><span><strong>제이슨</strong> — 원격 채굴 실행 (40건 균등 · 틈새 구제)</span></label><button type="button" class="pixel-btn sm emerald" onclick="openNpc('jason')">제이슨 채굴</button></div>
+        <div class="pipe-step ${kwSteps.s3 ? 'done' : ''}"><label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck3" ${kwSteps.s3 ? 'checked' : ''} /><span class="pipe-badge">Step 3</span><span><strong>미카엘</strong> — 모바일·블랙키위 교차검증 &amp; Stand by 전송</span></label><button type="button" class="pixel-btn sm gold" onclick="openNpc('michael')">미카엘 장전</button></div>
+      </div>`;
     }
 
     function bindRyanPipelineEvents() {
       ['1', '2', '3'].forEach(num => {
         const el = document.getElementById('kwCheck' + num);
-        if (!el) return;
-        el.addEventListener('change', (e) => {
-          kwSteps['s' + num] = e.target.checked; saveJson('junes_hq_kw_steps_v1', kwSteps); openNpc('ryan');
-        });
+        if (el) el.addEventListener('change', (e) => { kwSteps['s' + num] = e.target.checked; saveJson('junes_hq_kw_steps_v1', kwSteps); openNpc('ryan'); });
       });
     }
 
@@ -1816,7 +1392,6 @@
       if (id === 'npcModal') activeNpcId = null;
       isModalOpen = ['npcModal', 'settingsModal', 'imgToolModal', 'elevatorModal'].some(m => document.getElementById(m).classList.contains('open'));
     }
-
     function handleBackdropClick(e, id) { if (e.target.id === id) closeModal(id); }
 
     function copyPrompt(text) {
@@ -1824,27 +1399,19 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
       else fallbackCopy(text, done);
     }
-
     function fallbackCopy(text, cb) {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta); cb();
+      const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta); cb();
     }
-
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      clearTimeout(window._hqToast);
-      window._hqToast = setTimeout(() => t.classList.remove('show'), 2600);
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(window._hqToast); window._hqToast = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
     // =========================================================================
-    // 8. 2D PIXEL RPG ENGINE (MULTI-FLOOR + ELEVATOR + TAP-TO-WALK)
+    // 7. 2D PIXEL RPG ENGINE (CHAIRMAN CEO EDITION)
     // =========================================================================
-    const canvas = document.getElementById('hqCanvas');
-    const ctx = canvas.getContext('2d');
+    const canvas = document.getElementById('hqCanvas'), ctx = canvas.getContext('2d');
     const W = canvas.width, H = canvas.height;
     const player = { x: ELEVATOR.spawnX, y: ELEVATOR.spawnY, speed: 3.1, dir: 'down', step: 0, moving: false };
     const keys = {};
@@ -1871,82 +1438,77 @@
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
       keys[e.key.toLowerCase()] = true;
       if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].includes(e.key.toLowerCase())) walkTarget = null;
-      if (e.key === ' ' || e.key === 'Enter') {
-        if (nearElevator) openElevatorModal();
-        else if (nearestNpcId) openNpc(nearestNpcId);
-      }
+      if (e.key === ' ' || e.key === 'Enter') { if (nearElevator) openElevatorModal(); else if (nearestNpcId) openNpc(nearestNpcId); }
     });
     window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 
     canvas.addEventListener('click', (e) => {
       if (isModalOpen || isTransitioning) return;
       const rect = canvas.getBoundingClientRect();
-      const cx = (e.clientX - rect.left) * (W / rect.width);
-      const cy = (e.clientY - rect.top) * (H / rect.height);
-
-      if (cx >= ELEVATOR.x - 10 && cx <= ELEVATOR.x + ELEVATOR.w + 10 &&
-          cy >= ELEVATOR.y - 6 && cy <= ELEVATOR.y + ELEVATOR.h + 26) {
-        walkTarget = null; openElevatorModal(); return;
-      }
-
+      const cx = (e.clientX - rect.left) * (W / rect.width), cy = (e.clientY - rect.top) * (H / rect.height);
+      if (cx >= ELEVATOR.x - 10 && cx <= ELEVATOR.x + ELEVATOR.w + 10 && cy >= ELEVATOR.y - 6 && cy <= ELEVATOR.y + ELEVATOR.h + 26) { walkTarget = null; openElevatorModal(); return; }
       let closestHit = null, hitDist = 52;
-      for (const n of getCurrentFloorNpcs()) {
-        const d = Math.hypot(cx - n.pos.x, cy - n.pos.y);
-        if (d < hitDist) { hitDist = d; closestHit = n.id; }
-      }
+      for (const n of getCurrentFloorNpcs()) { const d = Math.hypot(cx - n.pos.x, cy - n.pos.y); if (d < hitDist) { hitDist = d; closestHit = n.id; } }
       if (closestHit) { walkTarget = null; openNpc(closestHit); return; }
       if (cx >= 38 && cx <= W - 38 && cy >= 104 && cy <= H - 36) walkTarget = { x: cx, y: cy };
     });
 
     function update() {
-      tick++;
-      if (isModalOpen || isTransitioning) return;
+      tick++; if (isModalOpen || isTransitioning) return;
       let dx = 0, dy = 0;
       if (keys['arrowup'] || keys['w']) { dy -= 1; player.dir = 'up'; }
       if (keys['arrowdown'] || keys['s']) { dy += 1; player.dir = 'down'; }
       if (keys['arrowleft'] || keys['a']) { dx -= 1; player.dir = 'left'; }
       if (keys['arrowright'] || keys['d']) { dx += 1; player.dir = 'right'; }
-
       if (dx === 0 && dy === 0 && walkTarget) {
-        const distToTarget = Math.hypot(walkTarget.x - player.x, walkTarget.y - player.y);
-        if (distToTarget < 6) walkTarget = null;
-        else {
-          dx = walkTarget.x - player.x; dy = walkTarget.y - player.y;
-          player.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
-        }
+        if (Math.hypot(walkTarget.x - player.x, walkTarget.y - player.y) < 6) walkTarget = null;
+        else { dx = walkTarget.x - player.x; dy = walkTarget.y - player.y; player.dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'); }
       }
-
       player.moving = (dx !== 0 || dy !== 0);
       if (player.moving) {
-        const len = Math.hypot(dx, dy);
-        const nx = player.x + (dx / len) * player.speed, ny = player.y + (dy / len) * player.speed;
+        const len = Math.hypot(dx, dy), nx = player.x + (dx / len) * player.speed, ny = player.y + (dy / len) * player.speed;
         let moved = false;
         if (!isBlocked(nx, player.y)) { player.x = nx; moved = true; }
         if (!isBlocked(player.x, ny)) { player.y = ny; moved = true; }
         if (!moved) walkTarget = null;
         player.step += 0.22;
-      } else { player.step = 0; }
+      } else player.step = 0;
 
       nearElevator = Math.hypot(player.x - ELEVATOR.spawnX, player.y - (ELEVATOR.y + ELEVATOR.h + 18)) < 54;
       nearestNpcId = null;
       if (!nearElevator) {
         let minDist = 72;
-        for (const n of getCurrentFloorNpcs()) {
-          const d = Math.hypot(player.x - n.pos.x, player.y - (n.pos.y + 18));
-          if (d < minDist) { minDist = d; nearestNpcId = n.id; }
-        }
+        for (const n of getCurrentFloorNpcs()) { const d = Math.hypot(player.x - n.pos.x, player.y - (n.pos.y + 18)); if (d < minDist) { minDist = d; nearestNpcId = n.id; } }
       }
     }
 
     function drawPixelCharacter(x, y, sprite, isCEO, bob) {
       const px = Math.round(x), py = Math.round(y + bob);
+
+      // 회장님(CEO) 전용 골드 오라 + 붉은 벨벳 망토
+      if (isCEO) {
+        const auraR = 22 + Math.sin(tick * 0.1) * 2.5;
+        ctx.save();
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
+        ctx.beginPath(); ctx.arc(px, py - 4, auraR, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(px, py - 4, auraR - 3, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // 붉은 망토 (뒤쪽)
+        const capeSway = player.moving ? Math.sin(player.step * 2) * 2 : 0;
+        ctx.fillStyle = '#991b1b'; ctx.fillRect(px - 13, py - 5, 26, 17);
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(px - 11 + capeSway, py - 3, 22, 14);
+        ctx.fillStyle = '#fbbf24'; ctx.fillRect(px - 13, py + 11, 26, 2);
+      }
+
       ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(px - 10, Math.round(y) + 12, 20, 6);
       ctx.fillStyle = '#0f172a';
       const legOffset = (isCEO && player.moving) ? Math.sin(player.step * 2) * 3 : 0;
       ctx.fillRect(px - 7, py + 6 + legOffset, 5, 8); ctx.fillRect(px + 2, py + 6 - legOffset, 5, 8);
       ctx.fillStyle = sprite.shirt; ctx.fillRect(px - 9, py - 6, 18, 13);
-      ctx.fillStyle = sprite.trim; ctx.fillRect(px - 2, py - 5, 4, 8);
-      if (sprite.epaulette) { ctx.fillStyle = '#fbbf24'; ctx.fillRect(px - 9, py - 6, 4, 3); ctx.fillRect(px + 5, py - 6, 4, 3); }
+      ctx.fillStyle = sprite.trim; ctx.fillRect(px - 2, py - 5, 4, 9);
+      if (sprite.epaulette || isCEO) { ctx.fillStyle = '#fbbf24'; ctx.fillRect(px - 10, py - 6, 5, 3); ctx.fillRect(px + 5, py - 6, 5, 3); }
       ctx.fillStyle = sprite.skin; ctx.fillRect(px - 8, py - 20, 16, 14);
       ctx.fillStyle = sprite.hair; ctx.fillRect(px - 9, py - 23, 18, 6);
       if (sprite.hairStyle === 'spiky') { ctx.fillRect(px - 6, py - 25, 3, 2); ctx.fillRect(px, py - 26, 3, 3); ctx.fillRect(px + 5, py - 25, 3, 2); }
@@ -1954,19 +1516,26 @@
       else { ctx.fillRect(px - 9, py - 20, 3, 5); ctx.fillRect(px + 6, py - 20, 3, 5); }
       if (sprite.goggles) { ctx.fillStyle = '#334155'; ctx.fillRect(px - 7, py - 20, 14, 3); ctx.fillStyle = '#38bdf8'; ctx.fillRect(px - 6, py - 20, 4, 3); ctx.fillRect(px + 2, py - 20, 4, 3); }
       ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 4, py - 14, 2, 3); ctx.fillRect(px + 2, py - 14, 2, 3);
-      if (sprite.glasses) {
-        ctx.fillStyle = '#020617';
-        ctx.fillRect(px - 6, py - 15, 5, 1); ctx.fillRect(px + 1, py - 15, 5, 1);
-        ctx.fillRect(px - 6, py - 11, 5, 1); ctx.fillRect(px + 1, py - 11, 5, 1); ctx.fillRect(px - 1, py - 14, 2, 1);
-      }
+      if (sprite.glasses) { ctx.fillStyle = '#020617'; ctx.fillRect(px - 6, py - 15, 5, 1); ctx.fillRect(px + 1, py - 15, 5, 1); ctx.fillRect(px - 6, py - 11, 5, 1); ctx.fillRect(px + 1, py - 11, 5, 1); ctx.fillRect(px - 1, py - 14, 2, 1); }
       if (sprite.headset) { ctx.fillStyle = '#cbd5e1'; ctx.fillRect(px - 10, py - 16, 2, 6); ctx.fillRect(px + 8, py - 16, 2, 6); }
       if (sprite.beard) { ctx.fillStyle = sprite.hair; ctx.fillRect(px - 5, py - 9, 10, 3); }
-      if (isCEO) { ctx.fillStyle = '#fbbf24'; ctx.fillRect(px - 5, py - 27, 10, 3); ctx.fillRect(px - 5, py - 29, 2, 2); ctx.fillRect(px - 1, py - 30, 2, 3); ctx.fillRect(px + 3, py - 29, 2, 2); }
+
+      // 회장님 대형 보석 왕관 + 반짝이
+      if (isCEO) {
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(px - 7, py - 28, 14, 4);
+        ctx.fillStyle = '#fde047';
+        ctx.fillRect(px - 7, py - 31, 3, 3); ctx.fillRect(px - 2, py - 33, 4, 5); ctx.fillRect(px + 4, py - 31, 3, 3);
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(px - 1, py - 28, 2, 2); // 루비
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(px - 5, py - 27, 2, 2); ctx.fillRect(px + 3, py - 27, 2, 2); // 사파이어
+        if (Math.floor(tick / 14) % 2 === 0) {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(px - 15, py - 24, 3, 3); ctx.fillRect(px + 13, py - 14, 3, 3);
+        }
+      }
     }
 
     function drawFloorMap() {
-      const f = FLOORS[currentFloor];
-      const rx = 20, ry = 20, rw = W - 40, rh = H - 40, wallH = 72, tileSize = 24;
+      const f = FLOORS[currentFloor], rx = 20, ry = 20, rw = W - 40, rh = H - 40, wallH = 72, tileSize = 24;
       for (let tx = rx; tx < rx + rw; tx += tileSize) {
         for (let ty = ry + wallH; ty < ry + rh; ty += tileSize) {
           ctx.fillStyle = ((Math.floor(tx / tileSize) + Math.floor(ty / tileSize)) % 2 === 0) ? f.floorColor : f.tileAlt;
@@ -1975,36 +1544,19 @@
       }
       ctx.fillStyle = f.wallColor; ctx.fillRect(rx, ry, rw, wallH);
       ctx.fillStyle = '#0f172a'; ctx.fillRect(rx, ry + wallH - 4, rw, 4);
-
       [480, 560, 640].forEach(wx => {
-        ctx.fillStyle = '#020617'; ctx.fillRect(wx - 2, ry + 14, 54, 38);
-        ctx.fillStyle = '#1e3a8a'; ctx.fillRect(wx, ry + 16, 50, 34);
-        ctx.fillStyle = '#38bdf8'; ctx.fillRect(wx + 4, ry + 20, 14, 10);
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(wx + 24, ry + 16, 2, 34);
+        ctx.fillStyle = '#020617'; ctx.fillRect(wx - 2, ry + 14, 54, 38); ctx.fillStyle = '#1e3a8a'; ctx.fillRect(wx, ry + 16, 50, 34);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(wx + 4, ry + 20, 14, 10); ctx.fillStyle = '#0f172a'; ctx.fillRect(wx + 24, ry + 16, 2, 34);
       });
-
       ctx.fillStyle = '#0f172a'; ctx.fillRect(160, ry + 16, 270, 40);
       ctx.strokeStyle = f.accent; ctx.lineWidth = 2; ctx.strokeRect(160, ry + 16, 270, 40);
-      ctx.fillStyle = f.accent; ctx.font = 'bold 14px Galmuri11, monospace'; ctx.textAlign = 'left';
-      ctx.fillText(`${f.code}  ${f.name}`, 174, ry + 34);
-      ctx.fillStyle = '#94a3b8'; ctx.font = '10px Galmuri11, monospace';
-      ctx.fillText('JUNESSTORY HEADQUARTERS', 174, ry + 49);
-
-      if (f.carpet) {
-        const c = f.carpet;
-        ctx.fillStyle = c.color; ctx.fillRect(c.x, c.y, c.w, c.h);
-        ctx.strokeStyle = c.border; ctx.lineWidth = 2; ctx.strokeRect(c.x + 3, c.y + 3, c.w - 6, c.h - 6);
-      }
-
-      ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)'; ctx.lineWidth = 2;
-      ctx.strokeRect(44, H - 94, W - 88, 56); ctx.restore();
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.55)'; ctx.font = '11px Galmuri11, monospace'; ctx.textAlign = 'center';
-      ctx.fillText(`[ ${f.expansionLabel} ]`, W / 2, H - 62);
-
+      ctx.fillStyle = f.accent; ctx.font = 'bold 14px Galmuri11, monospace'; ctx.textAlign = 'left'; ctx.fillText(`${f.code}  ${f.name}`, 174, ry + 34);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '10px Galmuri11, monospace'; ctx.fillText('JUNESSTORY HEADQUARTERS', 174, ry + 49);
+      if (f.carpet) { const c = f.carpet; ctx.fillStyle = c.color; ctx.fillRect(c.x, c.y, c.w, c.h); ctx.strokeStyle = c.border; ctx.lineWidth = 2; ctx.strokeRect(c.x + 3, c.y + 3, c.w - 6, c.h - 6); }
+      ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 2; ctx.strokeRect(44, H - 94, W - 88, 56); ctx.restore();
+      ctx.fillStyle = 'rgba(148,163,184,0.55)'; ctx.font = '11px Galmuri11, monospace'; ctx.textAlign = 'center'; ctx.fillText(`[ ${f.expansionLabel} ]`, W / 2, H - 62);
       [[W - 56, 106], [42, H - 124], [W - 56, H - 124]].forEach(([px, py]) => {
-        ctx.fillStyle = '#92400e'; ctx.fillRect(px, py + 10, 16, 11);
-        ctx.fillStyle = '#16a34a'; ctx.fillRect(px - 3, py, 22, 11);
-        ctx.fillStyle = '#4ade80'; ctx.fillRect(px + 2, py - 5, 12, 7);
+        ctx.fillStyle = '#92400e'; ctx.fillRect(px, py + 10, 16, 11); ctx.fillStyle = '#16a34a'; ctx.fillRect(px - 3, py, 22, 11); ctx.fillStyle = '#4ade80'; ctx.fillRect(px + 2, py - 5, 12, 7);
       });
       ctx.strokeStyle = f.accent; ctx.lineWidth = 3; ctx.strokeRect(rx, ry, rw, rh);
     }
@@ -2014,42 +1566,33 @@
       ctx.fillStyle = '#334155'; ctx.fillRect(e.x, e.y, e.w, e.h);
       ctx.strokeStyle = nearElevator ? '#fbbf24' : '#94a3b8'; ctx.lineWidth = nearElevator ? 3 : 2; ctx.strokeRect(e.x, e.y, e.w, e.h);
       ctx.fillStyle = '#020617'; ctx.fillRect(e.x + 22, e.y + 5, 44, 14);
-      ctx.fillStyle = '#f87171'; ctx.font = 'bold 10px Galmuri11, monospace'; ctx.textAlign = 'center';
-      ctx.fillText(FLOORS[currentFloor].code, e.x + 44, e.y + 15);
+      ctx.fillStyle = '#f87171'; ctx.font = 'bold 10px Galmuri11, monospace'; ctx.textAlign = 'center'; ctx.fillText(FLOORS[currentFloor].code, e.x + 44, e.y + 15);
       ctx.fillStyle = '#64748b'; ctx.fillRect(e.x + 8, e.y + 22, 34, 42); ctx.fillRect(e.x + 46, e.y + 22, 34, 42);
       ctx.fillStyle = '#94a3b8'; ctx.fillRect(e.x + 12, e.y + 26, 4, 34); ctx.fillRect(e.x + 50, e.y + 26, 4, 34);
       ctx.fillStyle = '#0f172a'; ctx.fillRect(e.x + 42, e.y + 22, 4, 42);
       ctx.fillStyle = '#1e293b'; ctx.fillRect(e.x + e.w + 4, e.y + 34, 12, 22);
-      ctx.fillStyle = '#fbbf24'; ctx.fillRect(e.x + e.w + 8, e.y + 38, 4, 4);
-      ctx.fillStyle = '#38bdf8'; ctx.fillRect(e.x + e.w + 8, e.y + 46, 4, 4);
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.16)'; ctx.fillRect(e.x + 4, e.y + e.h + 4, e.w - 8, 16);
-      ctx.fillStyle = '#fde68a'; ctx.font = 'bold 9.5px Galmuri11, monospace'; ctx.textAlign = 'center';
-      ctx.fillText('ELEVATOR', e.x + e.w / 2, e.y + e.h + 15);
+      ctx.fillStyle = '#fbbf24'; ctx.fillRect(e.x + e.w + 8, e.y + 38, 4, 4); ctx.fillStyle = '#38bdf8'; ctx.fillRect(e.x + e.w + 8, e.y + 46, 4, 4);
+      ctx.fillStyle = 'rgba(251,191,36,0.16)'; ctx.fillRect(e.x + 4, e.y + e.h + 4, e.w - 8, 16);
+      ctx.fillStyle = '#fde68a'; ctx.font = 'bold 9.5px Galmuri11, monospace'; ctx.textAlign = 'center'; ctx.fillText('ELEVATOR', e.x + e.w / 2, e.y + e.h + 15);
       if (nearElevator) {
         const floatY = Math.sin(tick * 0.12) * 3;
         ctx.fillStyle = '#fbbf24'; ctx.fillRect(e.x - 10, e.y + e.h + 24 + floatY, 112, 18);
         ctx.strokeStyle = '#020617'; ctx.lineWidth = 2; ctx.strokeRect(e.x - 10, e.y + e.h + 24 + floatY, 112, 18);
-        ctx.fillStyle = '#020617'; ctx.font = 'bold 10px Galmuri11, monospace';
-        ctx.fillText('[Space] 엘리베이터', e.x + 46, e.y + e.h + 36 + floatY);
+        ctx.fillStyle = '#020617'; ctx.font = 'bold 10px Galmuri11, monospace'; ctx.fillText('[Space] 엘리베이터', e.x + 46, e.y + e.h + 36 + floatY);
       }
     }
 
     function drawNpcUnit(npc) {
       const np = npc.pos, halfW = Math.floor(npc.deskWidth / 2);
       drawPixelCharacter(np.x, np.y - 6, npc.sprite, false, Math.sin(tick * 0.06 + np.x * 0.05) * 1.1);
-      ctx.fillStyle = (npc.isTeamLead || npc.isStrategyLead) ? '#713f12' : '#78350f';
-      ctx.fillRect(np.x - halfW, np.y + 4, npc.deskWidth, 18);
-      ctx.fillStyle = (npc.isTeamLead || npc.isStrategyLead) ? '#ca8a04' : '#b45309';
-      ctx.fillRect(np.x - halfW, np.y + 2, npc.deskWidth, 4);
+      ctx.fillStyle = (npc.isTeamLead || npc.isStrategyLead) ? '#713f12' : '#78350f'; ctx.fillRect(np.x - halfW, np.y + 4, npc.deskWidth, 18);
+      ctx.fillStyle = (npc.isTeamLead || npc.isStrategyLead) ? '#ca8a04' : '#b45309'; ctx.fillRect(np.x - halfW, np.y + 2, npc.deskWidth, 4);
       ctx.fillStyle = '#0f172a'; ctx.fillRect(np.x - 14, np.y - 7, 28, 13);
       ctx.fillStyle = npc.accent; ctx.fillRect(np.x - 11, np.y - 4, 22, 7);
       if (Math.floor((tick + np.x) / 30) % 2 === 0) { ctx.fillStyle = '#ffffff'; ctx.fillRect(np.x - 8, np.y - 2, 5, 2); }
-
       const tagW = Math.max(84, npc.shortName.length * 9 + 16);
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)'; ctx.fillRect(np.x - tagW / 2, np.y + 25, tagW, 16);
-      ctx.fillStyle = npc.accent; ctx.font = 'bold 10px Galmuri11, monospace'; ctx.textAlign = 'center';
-      ctx.fillText(npc.shortName, np.x, np.y + 36);
-
+      ctx.fillStyle = 'rgba(15,23,42,0.92)'; ctx.fillRect(np.x - tagW / 2, np.y + 25, tagW, 16);
+      ctx.fillStyle = npc.accent; ctx.font = 'bold 10px Galmuri11, monospace'; ctx.textAlign = 'center'; ctx.fillText(npc.shortName, np.x, np.y + 36);
       if (npc.isStrategyLead && MEETING_STATUS.isToday && nearestNpcId !== npc.id) {
         const bounce = Math.sin(tick * 0.16) * 3;
         ctx.fillStyle = '#ef4444'; ctx.fillRect(np.x - 14, np.y - 48 + bounce, 28, 18);
@@ -2069,22 +1612,23 @@
       drawFloorMap(); drawElevator();
       if (walkTarget) {
         const pulse = 5 + Math.sin(tick * 0.2) * 2;
-        ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)'; ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(251,191,36,0.75)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(walkTarget.x, walkTarget.y, pulse, 0, Math.PI * 2); ctx.stroke();
       }
       for (const n of getCurrentFloorNpcs()) drawNpcUnit(n);
       drawPixelCharacter(player.x, player.y, {
-        shirt: '#0f172a', trim: '#fbbf24', hair: '#1e293b', hairStyle: 'parted',
-        skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: false, epaulette: false
+        shirt: '#020617', trim: '#fbbf24', hair: '#1e293b', hairStyle: 'parted',
+        skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: false, epaulette: true
       }, true, 0);
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.92)'; ctx.fillRect(Math.round(player.x) - 18, Math.round(player.y) + 18, 36, 13);
-      ctx.fillStyle = '#020617'; ctx.font = 'bold 9px Galmuri11, monospace'; ctx.textAlign = 'center';
-      ctx.fillText('CEO', Math.round(player.x), Math.round(player.y) + 28);
+      ctx.fillStyle = 'rgba(251,191,36,0.96)'; ctx.fillRect(Math.round(player.x) - 22, Math.round(player.y) + 18, 44, 14);
+      ctx.strokeStyle = '#78350f'; ctx.lineWidth = 1.5; ctx.strokeRect(Math.round(player.x) - 22, Math.round(player.y) + 18, 44, 14);
+      ctx.fillStyle = '#020617'; ctx.font = 'bold 9.5px Galmuri11, monospace'; ctx.textAlign = 'center';
+      ctx.fillText('★ CEO', Math.round(player.x), Math.round(player.y) + 28);
     }
 
     function loop() { update(); draw(); requestAnimationFrame(loop); }
 
-    updateConnHud(); initMeetingHud(); updateFloorUi(); renderQuests(); loop();
+    updateConnHud(); initMeetingHud(); updateFloorUi(); loop();
   </script>
 </body>
 </html>
