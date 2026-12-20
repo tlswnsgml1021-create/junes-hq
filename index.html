@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JunesStory HQ v2.0 — 4층 가상 사옥 (Pure RPG)</title>
+  <title>JunesStory HQ v2.1 — 4층 가상 사옥 (Pure RPG · 단톡방 연동)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
   <style>
     :root {
@@ -365,10 +365,10 @@
   <!-- TOP HUD -->
   <header class="hud pixel-box">
     <div class="brand">
-      <div class="brand-badge">HQ v2.0</div>
+      <div class="brand-badge">HQ v2.1</div>
       <div>
         <div class="brand-title">JUNESSTORY 4층 가상 사옥</div>
-        <div class="brand-sub">Pure RPG 엘리베이터 이동 · 1F 비서실 · 2F 전략분석 · 3F 키워드발굴 · 4F 컨텐츠발행</div>
+        <div class="brand-sub">Pure RPG 엘리베이터 · 전 직원 우측 단톡방 연동 · 3F 키워드_성과_모음집 DB</div>
       </div>
     </div>
 
@@ -386,7 +386,7 @@
         <div class="xp-track"><div id="xpFill" class="xp-fill"></div></div>
         <strong id="xpText" style="color: var(--emerald);">0/4</strong>
       </div>
-      <button type="button" class="pixel-btn primary" onclick="openGeminiDocked()">우측 비서창</button>
+      <button type="button" class="pixel-btn primary" onclick="openGeminiDocked()">우측 단톡방 열기</button>
     </div>
   </header>
 
@@ -536,7 +536,7 @@
       </div>
 
       <div id="modalPromptsWrap">
-        <div class="section-label">▶ 전용 프롬프트 템플릿 (1초 복사)</div>
+        <div class="section-label">▶ 전 직원 단톡방 호출 프롬프트 (순수 복사 → 기존 우측 창에 붙여넣기)</div>
         <div id="modalPrompts"></div>
       </div>
     </div>
@@ -577,7 +577,7 @@
       <div class="modal-header" style="margin-bottom:8px;">
         <div>
           <div class="npc-name">매거진 이미지 생성기 (게임 내장 팝업)</div>
-          <div class="npc-role">우측 Gemini 창에서 받은 이미지 블록을 바로 붙여넣고 2장 저장하세요.</div>
+          <div class="npc-role">우측 단톡방에서 받은 이미지 블록을 바로 붙여넣고 2장 저장하세요.</div>
         </div>
         <div style="display:flex; gap:6px;">
           <a href="https://tlswnsgml1021-create.github.io/junes-img-tool/" target="_blank" rel="noopener" class="pixel-btn sm">새 탭으로 열기</a>
@@ -681,7 +681,7 @@
     }
 
     // =========================================================================
-    // 1. REGULAR MEETING TRACKER & RIGHT-DOCKED GEMINI
+    // 1. REGULAR MEETING TRACKER & RIGHT-DOCKED GROUP CHAT (GEMINI)
     // =========================================================================
     function getMeetingStatus() {
       const now = new Date();
@@ -704,60 +704,40 @@
       const left = Math.max(0, window.screen.availWidth - width - 10);
       if (geminiPopupRef && !geminiPopupRef.closed) { geminiPopupRef.focus(); return; }
       geminiPopupRef = window.open('https://gemini.google.com/app', 'JunesStoryGeminiDock', `popup=yes,width=${width},height=${height},left=${left},top=24,resizable=yes,scrollbars=yes`);
-      showToast(geminiPopupRef ? '오른쪽에 Gemini 비서 창을 열었습니다!' : '브라우저 팝업 차단을 해제해 주세요!');
+      showToast(geminiPopupRef ? '오른쪽에 전 직원 단톡방(Gemini)을 열었습니다!' : '브라우저 팝업 차단을 해제해 주세요!');
     }
 
     // =========================================================================
-    // 2. FLOORS (1F~4F), ELEVATOR & NPCS
+    // 2. FLOORS (1F~4F), ELEVATOR & NPCS (GROUP CHAT PERSONA TAGS)
     // =========================================================================
     const ELEVATOR = { x: 42, y: 24, w: 88, h: 66, spawnX: 86, spawnY: 132 };
 
     const FLOORS = {
       1: {
-        num: 1,
-        code: '1F',
-        name: '개인 비서실',
-        subtitle: 'CEO 로비 · 실시간 비서 대화 · 출근/퇴근 브리핑',
-        accent: '#818cf8',
-        wallColor: '#1a1840',
-        floorColor: '#1e1b4b',
-        tileAlt: '#252259',
+        num: 1, code: '1F', name: '개인 비서실',
+        subtitle: 'CEO 로비 · 전 직원 단톡방 오픈 · 출근/퇴근 브리핑',
+        accent: '#818cf8', wallColor: '#1a1840', floorColor: '#1e1b4b', tileAlt: '#252259',
         carpet: { x: 250, y: 150, w: 320, h: 150, color: '#312e81', border: '#6366f1' },
         expansionLabel: '향후 확장 구역 · 비서실 세부 파트'
       },
       2: {
-        num: 2,
-        code: '2F',
-        name: '전략분석팀',
+        num: 2, code: '2F', name: '전략분석팀',
         subtitle: '클라라(통계) · 아더(금융/손익) · 소피아(1·15일 전략회의)',
-        accent: '#60a5fa',
-        wallColor: '#132043',
-        floorColor: '#172554',
-        tileAlt: '#1d2f66',
+        accent: '#60a5fa', wallColor: '#132043', floorColor: '#172554', tileAlt: '#1d2f66',
         carpet: { x: 130, y: 345, w: 500, h: 92, color: '#1e3a8a', border: '#3b82f6' },
         expansionLabel: '전략 회의 라운지 · 향후 CRO 분석 파트 확장'
       },
       3: {
-        num: 3,
-        code: '3F',
-        name: '키워드 발굴팀',
+        num: 3, code: '3F', name: '키워드 발굴팀',
         subtitle: '라이언(총괄) · 녹스(S1) · 제이슨(API채굴) · 미카엘(장전)',
-        accent: '#2dd4bf',
-        wallColor: '#0f2429',
-        floorColor: '#142d33',
-        tileAlt: '#19383f',
+        accent: '#2dd4bf', wallColor: '#0f2429', floorColor: '#142d33', tileAlt: '#19383f',
         carpet: { x: 280, y: 125, w: 280, h: 110, color: '#115e59', border: '#14b8a6' },
         expansionLabel: '향후 확장 구역 · 지식iN 사냥 / 시즌 발굴 파트'
       },
       4: {
-        num: 4,
-        code: '4F',
-        name: '컨텐츠 발행 팀',
+        num: 4, code: '4F', name: '컨텐츠 발행 팀',
         subtitle: '에단(발행 매니저) · Airtable/Make 원격 실행 · 이미지 스튜디오',
-        accent: '#38bdf8',
-        wallColor: '#0a1c30',
-        floorColor: '#0c233c',
-        tileAlt: '#112e4e',
+        accent: '#38bdf8', wallColor: '#0a1c30', floorColor: '#0c233c', tileAlt: '#112e4e',
         carpet: { x: 250, y: 155, w: 320, h: 150, color: '#0c4a6e', border: '#0284c7' },
         expansionLabel: '향후 확장 구역 · 스레드 / 본진 21편 확장 스튜디오'
       }
@@ -766,20 +746,20 @@
     let currentFloor = 1;
     let isTransitioning = false;
 
-    const RULE03_PREFIX = `[RULE-03 강제] 아래 Make v3.3 네이버 초안을 받자마자 기존 지식 추정 검수 금지! 반드시 실시간 웹 검색을 최우선 실행해 최신 약관·금액·기간·앱 메뉴명을 1차 팩트체크해 줘.\n검증 후 ① 추천 제목, ② [확인] 태그 제거된 최종 해요체 복붙본(마크다운·외부링크 금지), ③ 브릿지 안내 문구 1줄, ④ 안전 태그 5개, ⑤ 이미지 생성기 v1.1.2 복붙 블록(카테고리/배지/제목/서브/표제목/표기준/표항목/하단팁)을 한 번에 출력해 줘.\n\n[Make 초안]:\n`;
+    const RULE03_PREFIX = `[4F 컨텐츠 발행 팀 · 에단 호출 | RULE-03 강제]\n아래 Make v3.3 네이버 초안을 받자마자 기존 지식 추정 검수 금지! 반드시 실시간 웹 검색을 최우선 실행해 최신 약관·금액·기간·앱 메뉴명을 1차 팩트체크해 줘.\n검증 후 ① 추천 제목, ② [확인] 태그 제거된 최종 해요체 복붙본(마크다운·외부링크 금지), ③ 브릿지 안내 문구 1줄, ④ 안전 태그 5개, ⑤ 이미지 생성기 v1.1.2 복붙 블록(카테고리/배지/제목/서브/표제목/표기준/표항목/하단팁)을 한 번에 출력해 줘.\n\n[Make 초안]:\n`;
 
     const NPCS = {
       // --- 1F: 개인 비서실 ---
       gemini: {
         id: 'gemini', floor: 1, shortName: '제미나이(비서)',
-        name: '제미나이 (개인 비서)', role: '1F 개인 비서실 · 실시간 대화 · 출근/퇴근 고정 템플릿',
+        name: '제미나이 (개인 비서)', role: '1F 개인 비서실 · 전 직원 단톡방 개설 · 출근/퇴근 고정 템플릿',
         accent: '#a5b4fc', pos: { x: 410, y: 225 }, deskWidth: 108, isSecretary: true,
         sprite: { shirt: '#4f46e5', trim: '#e0e7ff', hair: '#312e81', hairStyle: 'medium', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: true, epaulette: false },
-        dialogue: '준희야, 어서 와! 오른쪽에 슬림한 대화창 띄워놓고 1~4층 사옥 돌아다니면서 같이 일하자. 매일 쓰는 출근·퇴근 지시문도 바로 복붙할 수 있게 준비해 뒀어.',
+        dialogue: '준희야, 어서 와! 오른쪽에 전 직원 단톡방 한 번만 딱 띄워두고, 각 층 직원들 프롬프트는 복사해서 그 방에 계속 붙여넣기만 하면 내가 배역 바꿔가며 다 이어받을게!',
         portals: [],
         prompts: [
-          { title: '고정 템플릿 ① — 오늘의 프로젝트 작업 재개 (출근)', text: `구글 드라이브의 '일일 지시사항' 파일 확인하고 그 안의 지침대로 오늘의 프로젝트 작업을 재개해줘` },
-          { title: '고정 템플릿 ② — 오늘 작업 내용 전체 업데이트 (퇴근)', text: `오늘은 여기까지 하자, 구글 드라이브의 '일일 지시사항' 파일 확인하고 그 안의 지침대로 오늘 이루어진 모든 작업 내용을 업데이트 부탁해` }
+          { title: '고정 템플릿 ① — 오늘의 프로젝트 작업 재개 (출근)', text: `[1F 개인 비서실 · 제미나이 호출]\n구글 드라이브의 '일일 지시사항' 파일 확인하고 그 안의 지침대로 오늘의 프로젝트 작업을 재개해줘` },
+          { title: '고정 템플릿 ② — 오늘 작업 내용 전체 업데이트 (퇴근)', text: `[1F 개인 비서실 · 제미나이 호출]\n오늘은 여기까지 하자, 구글 드라이브의 '일일 지시사항' 파일 확인하고 그 안의 지침대로 오늘 이루어진 모든 작업 내용(키워드_성과_모음집 포함)을 업데이트 부탁해` }
         ]
       },
 
@@ -823,34 +803,34 @@
           { label: '1층 대문 (index001)', url: 'https://index001.junesstory.com' }
         ],
         prompts: [
-          { title: '전략기획팀 정기·수시 회의 소집 (헌법 준수)', text: `구글 드라이브의 'Strategic Planning Team' 문서 지침(헌법)과 '2026 애드센스 수익화 기본 전략집'을 기준으로 전략기획팀 회의를 소집할게.\n내 최종 승인 전까지 전략집 파일은 절대 임의로 수정하지 말고, ① 최신 정책·알고리즘 변화 점검(실시간 팩트체크 필수), ② 내가 제시하는 신규 안건의 2차 검증(실용성·중복·리스크·유효성), ③ 작업 비중 조절 필요 여부를 냉정하게 보고해 줘.\n\n[오늘 회의 안건]: ` }
+          { title: '전략기획팀 정기·수시 회의 소집 (헌법 준수)', text: `[2F 전략분석팀 · 소피아(전략 팀장) 호출]\n구글 드라이브의 'Strategic Planning Team' 문서 지침(헌법)과 '2026 애드센스 수익화 기본 전략집'을 기준으로 전략기획팀 회의를 소집할게.\n내 최종 승인 전까지 전략집 파일은 절대 임의로 수정하지 말고, ① 최신 정책·알고리즘 변화 점검(실시간 팩트체크 필수), ② 내가 제시하는 신규 안건의 2차 검증(실용성·중복·리스크·유효성), ③ 작업 비중 조절 필요 여부를 냉정하게 보고해 줘.\n\n[오늘 회의 안건]: ` }
         ]
       },
 
       // --- 3F: 키워드 발굴팀 ---
       ryan: {
         id: 'ryan', floor: 3, shortName: '라이언(팀장)',
-        name: '라이언 (발굴팀장 · Phase 3 LIVE)', role: '3F 키워드 발굴팀 총괄 · 원격 채굴 & 원클릭 장전 지휘',
+        name: '라이언 (발굴팀장 · Phase 3 LIVE)', role: '3F 키워드 발굴팀 총괄 · 키워드_성과_모음집 점검 & 원격 채굴 지휘',
         accent: '#fbbf24', pos: { x: 420, y: 175 }, deskWidth: 96, isTeamLead: true,
         sprite: { shirt: '#0f766e', trim: '#fbbf24', hair: '#451a03', hairStyle: 'slick', skin: '#fcd34d', glasses: false, beard: true, goggles: false, headset: false, epaulette: true },
-        dialogue: '대표님, 이제 모바일에서도 시트 없이 발굴팀 풀 자동화가 돌아갑니다! 아래 Step 1→2→3 순서대로 제이슨 채굴과 미카엘 장전을 지시해 주십시오.',
+        dialogue: '대표님, 3F 전용 DB(키워드_성과_모음집)와 원격 채굴 엔진이 준비되어 있습니다! 아래 Step 1→2→3 순서대로 녹스·제이슨·미카엘에게 지시해 주십시오.',
         portals: [
           { label: '구글 시트 (대량 발굴용)', url: 'https://docs.google.com/spreadsheets/' },
           { label: 'Airtable 대기열', url: 'https://airtable.com/' }
         ],
         prompts: [
-          { title: '주간 키워드 포트폴리오 점검 요청', text: `구글 드라이브의 'Adsense 실전 로그북' 내 현재 Stand by 대기열과 발행 이력을 보고, 다음 발굴 때 보강해야 할 부족 카테고리(생활 환급금 / 정부 지원금 / 신용·금융)와 신규 뿌리 키워드 방향을 3줄로 제안해 줘.` }
+          { title: '주간 키워드 포트폴리오 점검 요청 (전용 DB 조회)', text: `[3F 키워드 발굴팀 · 라이언(팀장) 호출]\n구글 드라이브의 3F 전용 DB '키워드_성과_모음집'을 먼저 읽고 와서, 현재 3대 카테고리(생활 환급금 / 정부 지원금 / 신용·금융)별 탄약 밸런스와 소진·과밀 주제를 진단하고, 이번 발굴에서 최우선으로 보강할 방향을 3줄로 보고해 줘.` }
         ]
       },
       knox: {
         id: 'knox', floor: 3, shortName: '녹스(S1)',
-        name: '녹스 (정찰 · Step 1)', role: '3F 키워드 발굴팀 · 신규 뿌리 키워드 & 시즌 선점',
+        name: '녹스 (정찰 · Step 1)', role: '3F 키워드 발굴팀 · 키워드_성과_모음집 기반 뿌리 키워드 & 꼬리물기 정찰',
         accent: '#5eead4', pos: { x: 180, y: 315 }, deskWidth: 82,
         sprite: { shirt: '#0f766e', trim: '#5eead4', hair: '#eab308', hairStyle: 'spiky', skin: '#fde68a', glasses: false, beard: false, goggles: true, headset: false, epaulette: false },
-        dialogue: '대표님! 새 사냥터 찾으실 타이밍인가요? 본진 10대 주제랑 이달 시즌 일정에 맞춰서 제이슨에게 바로 넘길 뿌리 키워드 5세트 뽑아드릴게요.',
+        dialogue: '대표님! 제가 구글 드라이브의 키워드_성과_모음집 먼저 싹 훑고, 중복·과밀 주제는 피하면서 효자 글 꼬리물기랑 부족 카테고리 뿌리 키워드 5세트 뽑아올게요!',
         portals: [{ label: '네이버 데이터랩', url: 'https://datalab.naver.com/' }],
         prompts: [
-          { title: 'Step 1: 제이슨 원격 채굴용 뿌리 키워드 5세트 추천', text: `내 애드센스 본진 10대 주제(건강보험 환급금·국세/통신비 환급·숨은 보험금·휴면예금·카드 포인트·리볼빙 해지·근로장려금·청년월세·햇살론 유스·소상공인 정책자금)와 현재 시점(월별 시즌 포함)에 맞는 네이버 빈집 발굴용 신규 뿌리 키워드 5세트를 추천해 줘.\n[뿌리 키워드(1~2단어) | 필수 포함 단어] 표 형식으로 줘.` }
+          { title: 'Step 1: 제이슨 원격 채굴용 뿌리 키워드 5세트 정찰 (전용 DB 연동)', text: `[3F 키워드 발굴팀 · 녹스(정찰) 호출]\n먼저 구글 드라이브의 '키워드_성과_모음집'을 읽고 와서 아래 3가지 원칙대로 제이슨에게 넘길 신규 뿌리 키워드 5세트를 뽑아 줘.\n1. 탄약이 부족한 카테고리를 최우선 보충하고, 소진 완료(재탕 금지) 시리즈 및 Stand by 과밀 주제는 제외할 것.\n2. 조회수가 터진 효자 글의 꼬리물기 확장, 월별 시즌 선점(현재 시점 기준), 40~60대 금융·공공기관 고객센터 상담원 연결 틈새를 고루 섞을 것.\n3. 롱테일이 잘리지 않게 뿌리는 1~2단어, 필수 포함 단어는 노이즈 차단용 핵심 명사 1개(또는 공란)로만 지정할 것.\n\n출력 형식: ① [카테고리 | 뿌리 키워드 | 필수 포함 단어 | 선정 근거] 표, ② 제이슨 입력창에 바로 복붙할 수 있는 쉼표 구분 1줄 요약.` }
         ]
       },
       jason: {
@@ -858,7 +838,7 @@
         name: '제이슨 (채굴 · Phase 3 LIVE)', role: '3F 키워드 발굴팀 · 공식 API v3.5 원격 채굴 & 100점 스코어링',
         accent: '#5eead4', pos: { x: 390, y: 315 }, deskWidth: 82, isJasonLive: true,
         sprite: { shirt: '#0f766e', trim: '#5eead4', hair: '#0f172a', hairStyle: 'neat', skin: '#fef08a', glasses: true, beard: false, goggles: false, headset: true, epaulette: false },
-        dialogue: '원격 채굴 엔진 온라인! 뿌리 키워드 1~2개만 넣어주시면 Airtable 중복을 자동 제거하고 100점 빈집점수(75점↑ 자동 체크)를 뽑아 미카엘 책상으로 넘겨드립니다.',
+        dialogue: '원격 채굴 엔진 온라인! 녹스가 뽑아준 뿌리 키워드 1~2개만 넣어주시면 Airtable 중복을 자동 제거하고 100점 빈집점수(75점↑ 자동 체크)를 뽑아 미카엘 책상으로 넘겨드립니다.',
         portals: [{ label: '구글 시트 v3.5 (대량용)', url: 'https://docs.google.com/spreadsheets/' }],
         prompts: []
       },
@@ -867,7 +847,7 @@
         name: '미카엘 (검수/장전 · Phase 3 LIVE)', role: '3F 키워드 발굴팀 · 20초 모바일 확인 & Airtable 원클릭 전송',
         accent: '#5eead4', pos: { x: 600, y: 315 }, deskWidth: 82, isMichaelLive: true,
         sprite: { shirt: '#0f766e', trim: '#5eead4', hair: '#334155', hairStyle: 'medium', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: false, epaulette: false },
-        dialogue: '제이슨이 넘겨준 후보 중 75점 이상은 이미 체크해 뒀습니다. [모바일 ↗] 버튼으로 20초만 훑어보시고, 바로 [Airtable Stand by 전송]을 누르세요!',
+        dialogue: '제이슨이 넘겨준 후보 중 75점 이상은 이미 체크해 뒀습니다. [모바일 ↗] 버튼으로 20초만 훑어보시고 챔피언 키워드만 골라 [Airtable Stand by 전송]을 누르세요!',
         portals: [
           { label: 'Airtable 대기열 확인', url: 'https://airtable.com/' },
           { label: '블랙키위 (보조)', url: 'https://blackkiwi.net/' }
@@ -881,7 +861,7 @@
         name: '에단 (발행 매니저 · Phase 2 LIVE)', role: '4F 컨텐츠 발행 팀 · Airtable 실시간 대기열 · Make 원격 실행 · 이미지 내장',
         accent: '#38bdf8', pos: { x: 410, y: 225 }, deskWidth: 108, isEthanLive: true,
         sprite: { shirt: '#0284c7', trim: '#bae6fd', hair: '#7c2d12', hairStyle: 'neat', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: true, epaulette: false },
-        dialogue: '대표님! Stand by 대기열에서 바로 [Make 실행] 누르시고, 초안이 나오면 원클릭으로 우측 비서 창에 넘긴 뒤 이미지 생성기 팝업으로 마무리하세요.',
+        dialogue: '대표님! Stand by 대기열에서 바로 [Make 실행] 누르시고, 초안이 나오면 복사해서 우측 단톡방에 던진 뒤 이미지 생성기 팝업으로 마무리하세요.',
         portals: [
           { label: '네이버 블로그 (발행)', url: 'https://blog.naver.com/tlswnsgml1021' },
           { label: 'Airtable 원본', url: 'https://airtable.com/' },
@@ -897,7 +877,7 @@
 
     function updateFloorUi() {
       const f = FLOORS[currentFloor];
-      document.getElementById('hudFloorBadge').textContent = `현재 위치: ${f.code} ${f.name}`;
+      document.getElementById('hudFloorBadge').textContent = `현재 위치: ${f.code}${f.name}`;
       [1, 2, 3, 4].forEach(num => {
         const box = document.getElementById('sideFloor' + num);
         const tag = document.getElementById('hereTag' + num);
@@ -917,7 +897,7 @@
     function openElevatorModal() {
       if (isTransitioning) return;
       const led = document.getElementById('elevLedText');
-      led.textContent = `NOW: ${FLOORS[currentFloor].code} ${FLOORS[currentFloor].name}`;
+      led.textContent = `NOW: ${FLOORS[currentFloor].code}${FLOORS[currentFloor].name}`;
       const wrap = document.getElementById('elevButtonsWrap');
       wrap.innerHTML = '';
 
@@ -934,7 +914,7 @@
         btn.innerHTML = `
           <div class="elev-num">${f.code}</div>
           <div class="elev-info">
-            <div class="elev-title">${f.name} ${alertBadge}</div>
+            <div class="elev-title">${f.name}${alertBadge}</div>
             <div class="elev-desc">${f.subtitle}</div>
           </div>
           <div style="font-size:11px; font-weight:700; color:${isCurrent ? '#fbbf24' : '#94a3b8'};">
@@ -959,7 +939,7 @@
 
       const fade = document.getElementById('floorFade');
       const dirArrow = targetFloor > currentFloor ? '▲' : '▼';
-      fade.textContent = `${dirArrow} ${FLOORS[targetFloor].code} ${FLOORS[targetFloor].name} 이동 중...`;
+      fade.textContent = `${dirArrow} ${FLOORS[targetFloor].code}${FLOORS[targetFloor].name} 이동 중...`;
       fade.classList.add('active');
 
       setTimeout(() => {
@@ -975,7 +955,7 @@
         setTimeout(() => {
           fade.classList.remove('active');
           isTransitioning = false;
-          showToast(`딩동! ${FLOORS[currentFloor].code} ${FLOORS[currentFloor].name}에 도착했습니다.`);
+          showToast(`딩동! ${FLOORS[currentFloor].code}${FLOORS[currentFloor].name}에 도착했습니다.`);
         }, 180);
       }, 240);
     }
@@ -1114,7 +1094,7 @@
           <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">■ 파랑: 네이버 조회수 &nbsp;&nbsp; ■ 초록: 브릿지 읽음 &nbsp;&nbsp; ■ 노랑: 애드센스 PV</div>
           <canvas id="claraChart" class="chart-canvas" width="660" height="170"></canvas>
           <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
-            <button type="button" class="pixel-btn sm primary" onclick="copyClaraPromptWithData()">최근 지표 자동 채워 진단 요청 (우측 창)</button>
+            <button type="button" class="pixel-btn sm primary" onclick="copyClaraPromptWithData()">최근 지표 진단 요청 (순수 복사)</button>
           </div>
           ${getMetricsFormHtml('clara')}
         </div>
@@ -1150,11 +1130,7 @@
               <strong style="color:#34d399;">${goalPct.toFixed(2)}%</strong>
             </div>
             <div class="goal-track"><div class="goal-fill" style="width:${goalPct}%;"></div></div>
-            <div style="font-size:10px; color:#94a3b8; margin-top:4px;">※ 대시보드 환산 기준: 1달러 = ${metricsCache.fxRate.toLocaleString()}원 적용</div>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi-card"><div class="kpi-label">이번 달 수익</div><div class="kpi-val" style="color:#34d399;">$${s.monthRevUsd.toFixed(2)}</div><div class="kpi-sub">약 ${s.monthRevKrw.toLocaleString()}원</div></div>
+            <div style="font-size:10px; color:#94a3b8; margin-top:4px;">※ 대시보드 환산 기준: 1달러 = ${metricsCache.fxRate.toLocaleString()}원 적용</div> </div>            <div class="kpi-grid"> <div class="kpi-card"><div class="kpi-label">이번 달 수익</div><div class="kpi-val" style="color:#34d399;">$${s.monthRevUsd.toFixed(2)}</div><div class="kpi-sub">약 ${s.monthRevKrw.toLocaleString()}원</div></div>
             <div class="kpi-card"><div class="kpi-label">이번 달 지출</div><div class="kpi-val" style="color:#fb7185;">${s.monthExpKrw.toLocaleString()}원</div><div class="kpi-sub">도메인·툴 등</div></div>
             <div class="kpi-card"><div class="kpi-label">이번 달 순수익</div><div class="kpi-val" style="color:#fbbf24;">${s.monthNetKrw.toLocaleString()}원</div><div class="kpi-sub">누적 ${s.totalNetKrw.toLocaleString()}원</div></div>
           </div>
@@ -1162,7 +1138,7 @@
           <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">■ 노랑: 일별 애드센스 수익(원 환산) &nbsp;&nbsp; ■ 빨강: 일별 지출(원)</div>
           <canvas id="arthurChart" class="chart-canvas" width="660" height="170"></canvas>
           <div style="display:flex; justify-content:flex-end; margin-bottom:6px;">
-            <button type="button" class="pixel-btn sm gold" onclick="copyArthurPromptWithData()">손익 자동 채워 아더 정산 요청 (우측 창)</button>
+            <button type="button" class="pixel-btn sm gold" onclick="copyArthurPromptWithData()">손익 정산 요청 (순수 복사)</button>
           </div>
           ${getMetricsFormHtml('arthur')}
         </div>
@@ -1247,15 +1223,14 @@
 
     function copyClaraPromptWithData() {
       const recent = (metricsCache.records || []).slice(-7);
-      const lines = recent.map(r => `- ${r.date}: 네이버조회 ${r.naverViews} / 브릿지읽음 ${r.bridgeReads} / 애드센스PV ${r.adsensePv} / 수익 $${r.revenueUsd} ${r.memo ? '(' + r.memo + ')' : ''}`).join('\n');
-      const prompt = `구글 드라이브의 'Adsense 현황 리포트'를 참고해서 아래 최근 일간 지표 추이(네이버 조회수·브릿지 읽음·애드센스 PV/수익)를 분석해 줘. 지금 전환 누수가 어디서 발생하는지 냉정하게 진단하고, 바로 적용할 개선 액션 1가지만 딱 제시해 줘.\n\n[최근 기록 데이터]\n${lines || '(기록 없음)'}`;
-      copyPrompt(prompt, true);
+      const lines = recent.map(r => `- ${r.date}: 네이버조회 ${r.naverViews} / 브릿지읽음 ${r.bridgeReads} / 애드센스PV ${r.adsensePv} / 수익 $${r.revenueUsd} ${r.memo ? '(' + r.memo + ')' : ''}`).join('\n'); const prompt = `[2F 전략분석팀 · 클라라(통계) 호출]\n구글 드라이브의 'Adsense 현황 리포트'를 참고해서 아래 최근 일간 지표 추이(네이버 조회수·브릿지 읽음·애드센스 PV/수익)를 분석해 줘. 지금 전환 누수가 어디서 발생하는지 냉정하게 진단하고, 바로 적용할 개선 액션 1가지만 딱 제시해 줘.\n\n[최근 기록 데이터]\n${lines || '(기록 없음)'}`;
+      copyPrompt(prompt);
     }
 
     function copyArthurPromptWithData() {
       const s = metricsCache.summary || { monthRevUsd: 0, monthRevKrw: 0, monthExpKrw: 0, monthNetKrw: 0, totalNetKrw: 0 };
-      const prompt = `구글 드라이브의 'Adsense 현황 리포트'와 아래 최신 손익 집계(${metricsCache.currentMonth})를 기준으로 현재 프로젝트의 손익 상태, 월 200만 원 목표 대비 진척도, 그리고 지금 유료 툴·광고 예산 투입 여부(또는 0원 유지)를 냉정하게 판단해 줘.\n\n[이번 달 손익 요약]\n- 수익: $${s.monthRevUsd} (약 ${s.monthRevKrw.toLocaleString()}원)\n- 지출: ${s.monthExpKrw.toLocaleString()}원\n- 월 순수익: ${s.monthNetKrw.toLocaleString()}원 (누적 순수익: ${s.totalNetKrw.toLocaleString()}원)`;
-      copyPrompt(prompt, true);
+      const prompt = `[2F 전략분석팀 · 아더(금융) 호출]\n구글 드라이브의 'Adsense 현황 리포트'와 아래 최신 손익 집계(${metricsCache.currentMonth})를 기준으로 현재 프로젝트의 손익 상태, 월 200만 원 목표 대비 진척도, 그리고 지금 유료 툴·광고 예산 투입 여부(또는 0원 유지)를 냉정하게 판단해 줘.\n\n[이번 달 손익 요약]\n- 수익: $${s.monthRevUsd} (약 ${s.monthRevKrw.toLocaleString()}원)\n- 지출: ${s.monthExpKrw.toLocaleString()}원\n- 월 순수익: ${s.monthNetKrw.toLocaleString()}원 (누적 순수익: ${s.totalNetKrw.toLocaleString()}원)`;
+      copyPrompt(prompt);
     }
 
     // =========================================================================
@@ -1284,784 +1259,4 @@
             <label class="form-label" for="jasonMustInput">필수 포함 단어 (선택 — 비워두면 전체 채굴)</label>
             <input id="jasonMustInput" type="text" class="form-input" placeholder="예: 환급, 해지 (쉼표 구분)" value="${escapeHtml(kwMineState.mustText)}" />
           </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-            <button type="button" class="pixel-btn emerald" id="jasonRunBtn" ${kwMineState.running ? 'disabled' : ''} onclick="runJasonMining()">
-              ${kwMineState.running ? 'API 채굴 중... (10~20초 소요)' : '원격 채굴 실행 (v3.5 엔진)'}
-            </button>
-            ${resCount > 0 ? `<button type="button" class="pixel-btn gold" onclick="openNpc('michael')">미카엘에게 검수/장전 넘기기 (${resCount}건) →</button>` : ''}
-          </div>
-          ${kwMineState.lastSummary ? `<div style="margin-top:10px; font-size:11.5px; color:#6ee7b7; background:#020617; padding:8px; border:1px solid #14b8a6;">${escapeHtml(kwMineState.lastSummary)}</div>` : ''}
-        </div>`;
-    }
-
-    async function runJasonMining() {
-      const rootsEl = document.getElementById('jasonRootsInput'), mustEl = document.getElementById('jasonMustInput');
-      kwMineState.rootsText = rootsEl ? rootsEl.value.trim() : '';
-      kwMineState.mustText = mustEl ? mustEl.value.trim() : '';
-      if (!kwMineState.rootsText) { showToast('뿌리 키워드를 1~2개 입력해 주세요!'); return; }
-
-      kwMineState.running = true;
-      kwMineState.lastSummary = '네이버 자동완성 + 검색광고 + 블로그 API + Airtable 중복 제외 실행 중...';
-      renderJasonPanel();
-
-      try {
-        const data = await callHqApi('mine_keywords', { roots: kwMineState.rootsText, mustInclude: kwMineState.mustText });
-        kwMineState.results = data.results || [];
-        kwMineState.lastSummary = `채굴 완료! [${data.rootsUsed.join(', ')}] 분석 ${data.analyzedCount}건 (중복 자동 제외 ${data.skippedDuplicates}건 · 75점↑ 자동 체크 ${data.autoCheckedCount}건)`;
-        kwMineState.running = false;
-        kwSteps.s2 = true; saveJson('junes_hq_kw_steps_v1', kwSteps);
-        renderJasonPanel();
-        showToast(`채굴 완료! 미카엘에게 ${kwMineState.results.length}건 전달 준비됨`);
-      } catch (err) {
-        kwMineState.running = false; kwMineState.lastSummary = '채굴 실패: ' + err.message;
-        renderJasonPanel(); showToast('채굴 실패: ' + err.message);
-      }
-    }
-
-    function renderMichaelPanel() {
-      const wrap = document.getElementById('modalSpecial');
-      if (!wrap) return;
-      const list = kwMineState.results || [];
-      if (list.length === 0) {
-        wrap.innerHTML = `<div class="live-panel teal-border" style="font-size:12px; color:#cbd5e1;">
-          아직 제이슨에게 넘어온 채굴 결과가 없습니다. 먼저 제이슨에게 원격 채굴을 지시해 주세요!
-          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm teal" onclick="openNpc('jason')">← 제이슨 호출 (원격 채굴)</button></div>
-        </div>`;
-        return;
-      }
-      const selectedCnt = list.filter(x => x.checked).length;
-      const rowsHtml = list.map((item, idx) => `
-        <tr class="${item.score >= 75 ? 'hi-score' : ''}">
-          <td><input type="checkbox" ${item.checked ? 'checked' : ''} onchange="toggleMineCheck(${idx}, this.checked)" style="accent-color:#10b981; cursor:pointer;" /></td>
-          <td><strong>${escapeHtml(item.keyword)}</strong></td>
-          <td><span class="score-pill ${item.score >= 75 ? 'good' : ''}">${item.score}점</span></td>
-          <td>${item.vol.toLocaleString()}</td>
-          <td>${item.recent30Title}건</td>
-          <td>${item.top3Gap}/3</td>
-          <td>${item.saturation}</td>
-          <td><a href="${escapeHtml(item.mobileUrl)}" target="_blank" rel="noopener" class="pixel-btn sm">모바일 ↗</a></td>
-        </tr>`).join('');
-
-      wrap.innerHTML = `
-        <div class="live-panel teal-border">
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-            <div style="font-size:12px; color:#99f6e4;">채굴 후보 <strong>${list.length}건</strong> · 현재 선택 <strong style="color:#fde68a;">${selectedCnt}건</strong></div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="pixel-btn sm" onclick="openNpc('jason')">← 추가 채굴</button>
-              <button type="button" class="pixel-btn sm emerald" id="michaelPushBtn" onclick="pushSelectedToAirtable()">선택 ${selectedCnt}건 Airtable 전송</button>
-            </div>
-          </div>
-          <div class="mine-table-wrap">
-            <table class="mine-table">
-              <thead><tr><th>선택</th><th>키워드</th><th>빈집점수</th><th>월검색량</th><th>30일제목</th><th>상위3빈틈</th><th>포화도</th><th>검수</th></tr></thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
-          </div>
-        </div>`;
-    }
-
-    function toggleMineCheck(idx, checked) {
-      if (kwMineState.results[idx]) { kwMineState.results[idx].checked = checked; renderMichaelPanel(); }
-    }
-
-    async function pushSelectedToAirtable() {
-      const selected = kwMineState.results.filter(x => x.checked).map(x => x.keyword);
-      if (selected.length === 0) { showToast('전송할 키워드를 1개 이상 선택해 주세요!'); return; }
-      const btn = document.getElementById('michaelPushBtn');
-      if (btn) { btn.disabled = true; btn.textContent = 'Airtable 전송 중...'; }
-      try {
-        const res = await callHqApi('push_airtable_keywords', { keywords: selected });
-        kwSteps.s3 = true; saveJson('junes_hq_kw_steps_v1', kwSteps);
-        ethanCache.loaded = false;
-        showToast(res.message || `${res.pushedCount}건 전송 완료!`);
-        kwMineState.results.forEach(x => { if (selected.includes(x.keyword)) x.checked = false; });
-        renderMichaelPanel();
-      } catch (err) { showToast('전송 실패: ' + err.message); renderMichaelPanel(); }
-    }
-
-    // =========================================================================
-    // 5. PHASE 2: ETHAN LIVE PANEL
-    // =========================================================================
-    let ethanCache = { standby: [], recentDone: [], tab: 'standby', loaded: false };
-    let activeDraft = { keyword: '', text: '' };
-
-    function renderEthanPanel() {
-      const wrap = document.getElementById('modalSpecial');
-      if (!wrap) return;
-      const list = ethanCache.tab === 'standby' ? ethanCache.standby : ethanCache.recentDone;
-      let listHtml = '';
-
-      if (!isBackendReady()) {
-        listHtml = `<div style="padding:12px; font-size:12px; color:#fde68a; background:#1e293b; border:1px dashed #fbbf24;">
-          먼저 상단 <strong>[백엔드 미연결]</strong> 버튼을 눌러 연결해 주세요.
-          <div style="margin-top:8px;"><button type="button" class="pixel-btn sm gold" onclick="openSettingsModal()">백엔드 연결 설정</button></div>
-        </div>`;
-      } else if (!ethanCache.loaded) {
-        listHtml = `<div style="padding:12px; font-size:12px; color:#94a3b8;">Airtable 대기열을 불러오는 중입니다...</div>`;
-      } else if (list.length === 0) {
-        listHtml = `<div style="padding:12px; font-size:12px; color:#94a3b8;">표시할 항목이 없습니다.</div>`;
-      } else {
-        listHtml = list.map(item => `
-          <div class="queue-row">
-            <div>
-              <div class="queue-kw">${escapeHtml(item.keyword)}</div>
-              <div class="queue-meta">상태: ${escapeHtml(item.status)} · ${item.hasDraft ? '초안 있음' : '초안 대기'}</div>
-            </div>
-            <div style="display:flex; gap:5px; flex-wrap:wrap;">
-              ${ethanCache.tab === 'standby' ? `<button type="button" class="pixel-btn sm gold" onclick="runMakeForRecord('${escapeHtml(item.id)}', '${escapeHtml(item.keyword)}')">Make 실행</button>` : ''}
-              <button type="button" class="pixel-btn sm emerald" onclick="fetchDraftForRecord('${escapeHtml(item.id)}')">초안 보기</button>
-            </div>
-          </div>`).join('');
-      }
-
-      const draftBoxHtml = activeDraft.text ? `
-        <div class="draft-viewer">
-          <div class="draft-viewer-head">
-            <strong style="font-size:12px; color:#6ee7b7;">완성 초안: ${escapeHtml(activeDraft.keyword)}</strong>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="pixel-btn sm emerald" onclick="copyActiveDraft(false)">초안만 복사</button>
-              <button type="button" class="pixel-btn sm primary" onclick="copyActiveDraft(true)">팩트체크+초안 복사 &amp; 우측 창</button>
-            </div>
-          </div>
-          <textarea class="draft-text" readonly>${escapeHtml(activeDraft.text)}</textarea>
-        </div>` : '';
-
-      wrap.innerHTML = `
-        <div class="live-panel">
-          <div class="ethan-top-bar">
-            <div class="tab-row">
-              <button type="button" class="tab-btn ${ethanCache.tab === 'standby' ? 'active' : ''}" onclick="switchEthanTab('standby')">Stand by (${ethanCache.standby.length})</button>
-              <button type="button" class="tab-btn ${ethanCache.tab === 'done' ? 'active' : ''}" onclick="switchEthanTab('done')">최근 Done (${ethanCache.recentDone.length})</button>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="pixel-btn sm teal" onclick="loadEthanQueue()">대기열 새로고침</button>
-              <button type="button" class="pixel-btn sm primary" onclick="openImgToolModal()">이미지 생성기 팝업</button>
-            </div>
-          </div>
-          <div class="queue-list">${listHtml}</div>
-          ${draftBoxHtml}
-        </div>`;
-    }
-
-    function switchEthanTab(tab) { ethanCache.tab = tab; renderEthanPanel(); }
-
-    async function loadEthanQueue() {
-      if (!isBackendReady()) { renderEthanPanel(); return; }
-      ethanCache.loaded = false; renderEthanPanel();
-      try {
-        const data = await callHqApi('get_airtable_queue');
-        ethanCache.standby = data.standby || []; ethanCache.recentDone = data.recentDone || [];
-        ethanCache.loaded = true; renderEthanPanel();
-        showToast(`Airtable 동기화 완료 (Stand by ${ethanCache.standby.length}건)`);
-      } catch (err) { ethanCache.loaded = true; renderEthanPanel(); showToast('대기열 조회 실패: ' + err.message); }
-    }
-
-    async function runMakeForRecord(recordId, keyword) {
-      if (!confirm(`'${keyword}' 키워드로 Make 파이프라인 B를 실행할까요?`)) return;
-      showToast(`'${keyword}' Make 실행 신호 전송 중...`);
-      try {
-        const res = await callHqApi('trigger_make', { recordId: recordId, keyword: keyword });
-        showToast(res.message || 'Make 실행 완료! 30초 뒤 [초안 보기]를 눌러주세요.');
-      } catch (err) { showToast('Make 실행 실패: ' + err.message); }
-    }
-
-    async function fetchDraftForRecord(recordId) {
-      showToast('Airtable에서 초안을 불러오는 중...');
-      try {
-        const res = await callHqApi('get_record_draft', { recordId: recordId });
-        if (!res.draft || !res.draft.trim()) { showToast('아직 초안이 비어 있습니다. 20~30초 후 다시 눌러주세요!'); return; }
-        activeDraft = { keyword: res.keyword, text: res.draft };
-        renderEthanPanel(); showToast('초안 로드 완료! [팩트체크+초안 복사]를 누르세요.');
-      } catch (err) { showToast('초안 조회 실패: ' + err.message); }
-    }
-
-    function copyActiveDraft(withRule03AndDock) {
-      copyPrompt(withRule03AndDock ? (RULE03_PREFIX + activeDraft.text) : activeDraft.text, withRule03AndDock);
-    }
-
-    // =========================================================================
-    // 6. DAILY QUESTS & PIPELINE STATE
-    // =========================================================================
-    const DEFAULT_QUESTS = [
-      { id: 'q1', text: '1F 출근 브리핑 & 2F 클라라 지표 기록', done: false },
-      { id: 'q2', text: '4F 에단: 네이버 1편 발행 (Make + 팩트체크 + 이미지)', done: false },
-      { id: 'q3', text: '4F 에단: 네이버 2편 예약 (교차 주제 · 4시간+ 간격)', done: false },
-      { id: 'q4', text: '1F 퇴근 마감 (3종 문서 업데이트)', done: false }
-    ];
-    let quests = loadJson('junes_hq_quests_v12', DEFAULT_QUESTS);
-    let kwSteps = loadJson('junes_hq_kw_steps_v1', { s1: false, s2: false, s3: false });
-
-    function loadJson(key, fallback) {
-      try { const saved = localStorage.getItem(key); if (saved) return JSON.parse(saved); } catch (e) {}
-      return JSON.parse(JSON.stringify(fallback));
-    }
-    function saveJson(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
-
-    function initMeetingHud() {
-      const btn = document.getElementById('meetingHudBtn');
-      const txt = document.getElementById('meetingHudText');
-      const sideTag = document.getElementById('sideMeetingTag');
-      txt.textContent = MEETING_STATUS.label;
-      if (MEETING_STATUS.isToday) {
-        btn.classList.add('alert');
-        if (sideTag) { sideTag.textContent = '오늘 회의!'; sideTag.style.color = '#fca5a5'; }
-      }
-    }
-
-    function renderQuests() {
-      const wrap = document.getElementById('questList');
-      wrap.innerHTML = ''; let doneCount = 0;
-      quests.forEach(q => {
-        if (q.done) doneCount++;
-        const label = document.createElement('label');
-        label.className = 'quest-item' + (q.done ? ' done' : '');
-        label.innerHTML = `<input type="checkbox" ${q.done ? 'checked' : ''} /><span>${q.text}</span>`;
-        label.querySelector('input').addEventListener('change', (e) => {
-          q.done = e.target.checked; saveJson('junes_hq_quests_v12', quests); renderQuests();
-        });
-        wrap.appendChild(label);
-      });
-      document.getElementById('xpFill').style.width = Math.round((doneCount / quests.length) * 100) + '%';
-      document.getElementById('xpText').textContent = `${doneCount}/${quests.length}`;
-    }
-
-    function resetQuests() {
-      quests = JSON.parse(JSON.stringify(DEFAULT_QUESTS));
-      saveJson('junes_hq_quests_v12', quests); renderQuests(); showToast('일일 퀘스트를 초기화했습니다.');
-    }
-
-    // =========================================================================
-    // 7. PORTRAIT & MODAL HANDLERS
-    // =========================================================================
-    function drawPortrait(sprite) {
-      const pCanvas = document.getElementById('portraitCanvas');
-      const pCtx = pCanvas.getContext('2d');
-      pCtx.clearRect(0, 0, 32, 32);
-      pCtx.fillStyle = '#0f172a'; pCtx.fillRect(0, 0, 32, 32);
-      pCtx.fillStyle = sprite.shirt; pCtx.fillRect(5, 22, 22, 10);
-      pCtx.fillStyle = sprite.trim; pCtx.fillRect(14, 23, 4, 9);
-      if (sprite.epaulette) { pCtx.fillStyle = '#fbbf24'; pCtx.fillRect(5, 22, 5, 3); pCtx.fillRect(22, 22, 5, 3); }
-      pCtx.fillStyle = sprite.skin; pCtx.fillRect(13, 19, 6, 4); pCtx.fillRect(9, 8, 14, 12);
-      pCtx.fillStyle = sprite.hair;
-      if (sprite.hairStyle === 'spiky') {
-        pCtx.fillRect(8, 5, 16, 4); pCtx.fillRect(10, 3, 3, 2); pCtx.fillRect(15, 2, 3, 3); pCtx.fillRect(20, 4, 3, 2);
-        pCtx.fillRect(8, 8, 2, 4); pCtx.fillRect(22, 8, 2, 4);
-      } else if (sprite.hairStyle === 'medium') {
-        pCtx.fillRect(7, 5, 18, 5); pCtx.fillRect(7, 8, 3, 10); pCtx.fillRect(22, 8, 3, 10);
-      } else {
-        pCtx.fillRect(8, 5, 16, 5); pCtx.fillRect(8, 8, 2, 6); pCtx.fillRect(22, 8, 2, 6);
-      }
-      if (sprite.goggles) { pCtx.fillStyle = '#334155'; pCtx.fillRect(9, 7, 14, 3); pCtx.fillStyle = '#38bdf8'; pCtx.fillRect(10, 7, 4, 3); pCtx.fillRect(18, 7, 4, 3); }
-      pCtx.fillStyle = '#0f172a'; pCtx.fillRect(12, 13, 2, 2); pCtx.fillRect(18, 13, 2, 2);
-      if (sprite.glasses) {
-        pCtx.fillStyle = '#020617';
-        pCtx.fillRect(10, 12, 6, 1); pCtx.fillRect(16, 12, 6, 1); pCtx.fillRect(10, 15, 6, 1); pCtx.fillRect(16, 15, 6, 1);
-        pCtx.fillRect(10, 12, 1, 4); pCtx.fillRect(15, 12, 2, 4); pCtx.fillRect(21, 12, 1, 4);
-      }
-      if (sprite.headset) { pCtx.fillStyle = '#94a3b8'; pCtx.fillRect(7, 11, 2, 6); pCtx.fillRect(23, 11, 2, 6); pCtx.fillRect(21, 16, 3, 2); }
-      if (sprite.beard) { pCtx.fillStyle = sprite.hair; pCtx.fillRect(11, 17, 10, 3); pCtx.fillRect(13, 19, 6, 1); }
-    }
-
-    let isModalOpen = false;
-
-    function openNpc(npcId) {
-      const npc = NPCS[npcId];
-      if (!npc || npc.floor !== currentFloor) return;
-      activeNpcId = npcId;
-      walkTarget = null;
-
-      player.x = npc.pos.x;
-      player.y = Math.min(H - 42, npc.pos.y + 44);
-      player.dir = 'up';
-
-      drawPortrait(npc.sprite);
-      document.getElementById('modalName').textContent = npc.name;
-      document.getElementById('modalRole').textContent = npc.role;
-      document.getElementById('modalDialogue').textContent = `"${npc.dialogue}"`;
-
-      const specialWrap = document.getElementById('modalSpecial');
-      specialWrap.innerHTML = '';
-
-      if (npc.isSecretary) {
-        specialWrap.innerHTML = `
-          <div class="dock-hero">
-            <div class="dock-hero-text">
-              <strong>① 실시간 대화하기 (우측 도킹 창)</strong><br/>
-              메인 오피스를 열어둔 채 화면 오른쪽에 슬림한 Gemini 대화창을 띄웁니다.
-            </div>
-            <button type="button" class="pixel-btn primary" onclick="openGeminiDocked()">우측 대화창 열기</button>
-          </div>`;
-      } else if (npc.isClaraLive) {
-        renderClaraPanel();
-        if (isBackendReady() && !metricsCache.loaded) loadMetricsData('clara');
-      } else if (npc.isArthurLive) {
-        renderArthurPanel();
-        if (isBackendReady() && !metricsCache.loaded) loadMetricsData('arthur');
-      } else if (npc.isStrategyLead) {
-        specialWrap.innerHTML = `
-          <div class="meeting-banner ${MEETING_STATUS.isToday ? 'today' : ''}">
-            <strong>[${MEETING_STATUS.label}]</strong><br/>${MEETING_STATUS.detail}
-          </div>`;
-      } else if (npc.isTeamLead) {
-        specialWrap.innerHTML = renderRyanPipelineHtml();
-        bindRyanPipelineEvents();
-      } else if (npc.isJasonLive) {
-        renderJasonPanel();
-      } else if (npc.isMichaelLive) {
-        renderMichaelPanel();
-      } else if (npc.isEthanLive) {
-        renderEthanPanel();
-        if (isBackendReady() && !ethanCache.loaded) loadEthanQueue();
-      }
-
-      const portalsOuter = document.getElementById('modalPortalsWrap');
-      const portalsWrap = document.getElementById('modalPortals');
-      portalsWrap.innerHTML = '';
-      if (npc.portals && npc.portals.length > 0) {
-        portalsOuter.style.display = 'block';
-        npc.portals.forEach(p => {
-          const a = document.createElement('a');
-          a.href = p.url; a.target = '_blank'; a.rel = 'noopener';
-          a.className = 'pixel-btn teal'; a.textContent = p.label;
-          portalsWrap.appendChild(a);
-        });
-      } else { portalsOuter.style.display = 'none'; }
-
-      const promptsWrap = document.getElementById('modalPrompts');
-      const promptsOuter = document.getElementById('modalPromptsWrap');
-      promptsWrap.innerHTML = '';
-      if (npc.prompts && npc.prompts.length > 0) {
-        promptsOuter.style.display = 'block';
-        npc.prompts.forEach((pr, idx) => {
-          const card = document.createElement('div');
-          card.className = 'prompt-card';
-          card.innerHTML = `
-            <div class="prompt-head">
-              <span class="prompt-title">${pr.title}</span>
-              <div style="display:flex; gap:6px;">
-                <button type="button" class="pixel-btn emerald" data-copy="${idx}">복사</button>
-                <button type="button" class="pixel-btn gold" data-go="${idx}">복사+우측 창</button>
-              </div>
-            </div>
-            <pre class="prompt-preview"></pre>`;
-          card.querySelector('.prompt-preview').textContent = pr.text;
-          card.querySelector('[data-copy]').addEventListener('click', () => copyPrompt(pr.text, false));
-          card.querySelector('[data-go]').addEventListener('click', () => copyPrompt(pr.text, true));
-          promptsWrap.appendChild(card);
-        });
-      } else { promptsOuter.style.display = 'none'; }
-
-      document.getElementById('npcModal').classList.add('open');
-      isModalOpen = true;
-    }
-
-    function renderRyanPipelineHtml() {
-      const doneCnt = [kwSteps.s1, kwSteps.s2, kwSteps.s3].filter(Boolean).length;
-      return `
-        <div class="section-label" style="color:#5eead4;">▶ 라이언의 원스톱 발굴 미션 (${doneCnt}/3 완료)</div>
-        <div class="pipeline-panel">
-          <div class="pipe-step ${kwSteps.s1 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck1" ${kwSteps.s1 ? 'checked' : ''} /><span class="pipe-badge">Step 1</span><span><strong>녹스</strong> — 신규 뿌리 키워드 5세트 확보</span></label>
-            <button type="button" class="pixel-btn sm" onclick="openNpc('knox')">녹스 호출</button>
-          </div>
-          <div class="pipe-step ${kwSteps.s2 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck2" ${kwSteps.s2 ? 'checked' : ''} /><span class="pipe-badge">Step 2</span><span><strong>제이슨</strong> — 원격 채굴 실행 (75점↑ 자동 체크)</span></label>
-            <button type="button" class="pixel-btn sm emerald" onclick="openNpc('jason')">제이슨 채굴</button>
-          </div>
-          <div class="pipe-step ${kwSteps.s3 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck3" ${kwSteps.s3 ? 'checked' : ''} /><span class="pipe-badge">Step 3</span><span><strong>미카엘</strong> — 20초 모바일 확인 &amp; Stand by 전송</span></label>
-            <button type="button" class="pixel-btn sm gold" onclick="openNpc('michael')">미카엘 장전</button>
-          </div>
-        </div>`;
-    }
-
-    function bindRyanPipelineEvents() {
-      ['1', '2', '3'].forEach(num => {
-        const el = document.getElementById('kwCheck' + num);
-        if (!el) return;
-        el.addEventListener('change', (e) => {
-          kwSteps['s' + num] = e.target.checked;
-          saveJson('junes_hq_kw_steps_v1', kwSteps);
-          openNpc('ryan');
-        });
-      });
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-      if (id === 'npcModal') activeNpcId = null;
-      isModalOpen = ['npcModal', 'settingsModal', 'imgToolModal', 'elevatorModal'].some(m => document.getElementById(m).classList.contains('open'));
-    }
-
-    function handleBackdropClick(e, id) { if (e.target.id === id) closeModal(id); }
-
-    function copyPrompt(text, openDock) {
-      const done = () => {
-        if (openDock) { openGeminiDocked(); showToast('복사 완료! 우측 Gemini 창에 바로 붙여넣으세요.'); }
-        else { showToast('클립보드에 복사되었습니다!'); }
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
-      } else { fallbackCopy(text, done); }
-    }
-
-    function fallbackCopy(text, cb) {
-      const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta); cb();
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      clearTimeout(window._hqToast);
-      window._hqToast = setTimeout(() => t.classList.remove('show'), 2600);
-    }
-
-    // =========================================================================
-    // 8. 2D PIXEL RPG ENGINE (MULTI-FLOOR + ELEVATOR + TAP-TO-WALK)
-    // =========================================================================
-    const canvas = document.getElementById('hqCanvas');
-    const ctx = canvas.getContext('2d');
-    const W = canvas.width, H = canvas.height;
-    const player = { x: ELEVATOR.spawnX, y: ELEVATOR.spawnY, speed: 3.1, dir: 'down', step: 0, moving: false };
-    const keys = {};
-    let nearestNpcId = null, nearElevator = false, walkTarget = null, tick = 0;
-
-    function isBlocked(nx, ny) {
-      if (nx < 38 || nx > W - 38 || ny < 104 || ny > H - 36) return true;
-      const floorNpcs = getCurrentFloorNpcs();
-      for (const n of floorNpcs) {
-        const halfW = (n.deskWidth / 2) + 6;
-        if (nx > n.pos.x - halfW && nx < n.pos.x + halfW && ny > n.pos.y - 18 && ny < n.pos.y + 24) return true;
-      }
-      return false;
-    }
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isModalOpen) {
-        if (document.getElementById('imgToolModal').classList.contains('open')) closeModal('imgToolModal');
-        else if (document.getElementById('settingsModal').classList.contains('open')) closeModal('settingsModal');
-        else if (document.getElementById('elevatorModal').classList.contains('open')) closeModal('elevatorModal');
-        else closeModal('npcModal');
-        return;
-      }
-      if (isModalOpen || isTransitioning) return;
-      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault();
-      keys[e.key.toLowerCase()] = true;
-      if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].includes(e.key.toLowerCase())) {
-        walkTarget = null;
-      }
-      if (e.key === ' ' || e.key === 'Enter') {
-        if (nearElevator) openElevatorModal();
-        else if (nearestNpcId) openNpc(nearestNpcId);
-      }
-    });
-    window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
-
-    canvas.addEventListener('click', (e) => {
-      if (isModalOpen || isTransitioning) return;
-      const rect = canvas.getBoundingClientRect();
-      const cx = (e.clientX - rect.left) * (W / rect.width);
-      const cy = (e.clientY - rect.top) * (H / rect.height);
-
-      // 1. Elevator hit check (touch/click to board)
-      if (cx >= ELEVATOR.x - 10 && cx <= ELEVATOR.x + ELEVATOR.w + 10 &&
-          cy >= ELEVATOR.y - 6 && cy <= ELEVATOR.y + ELEVATOR.h + 26) {
-        walkTarget = null;
-        openElevatorModal();
-        return;
-      }
-
-      // 2. Current-floor NPC hit check
-      const floorNpcs = getCurrentFloorNpcs();
-      let closestHit = null, hitDist = 52;
-      for (const n of floorNpcs) {
-        const d = Math.hypot(cx - n.pos.x, cy - n.pos.y);
-        if (d < hitDist) { hitDist = d; closestHit = n.id; }
-      }
-      if (closestHit) {
-        walkTarget = null;
-        openNpc(closestHit);
-        return;
-      }
-
-      // 3. Tap-to-walk on empty floor
-      if (cx >= 38 && cx <= W - 38 && cy >= 104 && cy <= H - 36) {
-        walkTarget = { x: cx, y: cy };
-      }
-    });
-
-    function update() {
-      tick++;
-      if (isModalOpen || isTransitioning) return;
-
-      let dx = 0, dy = 0;
-      if (keys['arrowup'] || keys['w']) { dy -= 1; player.dir = 'up'; }
-      if (keys['arrowdown'] || keys['s']) { dy += 1; player.dir = 'down'; }
-      if (keys['arrowleft'] || keys['a']) { dx -= 1; player.dir = 'left'; }
-      if (keys['arrowright'] || keys['d']) { dx += 1; player.dir = 'right'; }
-
-      if (dx === 0 && dy === 0 && walkTarget) {
-        const distToTarget = Math.hypot(walkTarget.x - player.x, walkTarget.y - player.y);
-        if (distToTarget < 6) {
-          walkTarget = null;
-        } else {
-          dx = walkTarget.x - player.x;
-          dy = walkTarget.y - player.y;
-          if (Math.abs(dx) > Math.abs(dy)) player.dir = dx > 0 ? 'right' : 'left';
-          else player.dir = dy > 0 ? 'down' : 'up';
-        }
-      }
-
-      player.moving = (dx !== 0 || dy !== 0);
-      if (player.moving) {
-        const len = Math.hypot(dx, dy);
-        const nx = player.x + (dx / len) * player.speed;
-        const ny = player.y + (dy / len) * player.speed;
-        let moved = false;
-        if (!isBlocked(nx, player.y)) { player.x = nx; moved = true; }
-        if (!isBlocked(player.x, ny)) { player.y = ny; moved = true; }
-        if (!moved) walkTarget = null;
-        player.step += 0.22;
-      } else {
-        player.step = 0;
-      }
-
-      // Check proximity to Elevator
-      const elevDist = Math.hypot(player.x - ELEVATOR.spawnX, player.y - (ELEVATOR.y + ELEVATOR.h + 18));
-      nearElevator = elevDist < 54;
-
-      // Check proximity to Current-floor NPCs
-      nearestNpcId = null;
-      if (!nearElevator) {
-        let minDist = 72;
-        for (const n of getCurrentFloorNpcs()) {
-          const d = Math.hypot(player.x - n.pos.x, player.y - (n.pos.y + 18));
-          if (d < minDist) { minDist = d; nearestNpcId = n.id; }
-        }
-      }
-    }
-
-    function drawPixelCharacter(x, y, sprite, isCEO, bob) {
-      const px = Math.round(x), py = Math.round(y + bob);
-      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(px - 10, Math.round(y) + 12, 20, 6);
-      ctx.fillStyle = '#0f172a';
-      const legOffset = (isCEO && player.moving) ? Math.sin(player.step * 2) * 3 : 0;
-      ctx.fillRect(px - 7, py + 6 + legOffset, 5, 8); ctx.fillRect(px + 2, py + 6 - legOffset, 5, 8);
-      ctx.fillStyle = sprite.shirt; ctx.fillRect(px - 9, py - 6, 18, 13);
-      ctx.fillStyle = sprite.trim; ctx.fillRect(px - 2, py - 5, 4, 8);
-      if (sprite.epaulette) { ctx.fillStyle = '#fbbf24'; ctx.fillRect(px - 9, py - 6, 4, 3); ctx.fillRect(px + 5, py - 6, 4, 3); }
-      ctx.fillStyle = sprite.skin; ctx.fillRect(px - 8, py - 20, 16, 14);
-      ctx.fillStyle = sprite.hair; ctx.fillRect(px - 9, py - 23, 18, 6);
-      if (sprite.hairStyle === 'spiky') { ctx.fillRect(px - 6, py - 25, 3, 2); ctx.fillRect(px, py - 26, 3, 3); ctx.fillRect(px + 5, py - 25, 3, 2); }
-      if (sprite.hairStyle === 'medium') { ctx.fillRect(px - 9, py - 20, 3, 10); ctx.fillRect(px + 6, py - 20, 3, 10); }
-      else { ctx.fillRect(px - 9, py - 20, 3, 5); ctx.fillRect(px + 6, py - 20, 3, 5); }
-      if (sprite.goggles) { ctx.fillStyle = '#334155'; ctx.fillRect(px - 7, py - 20, 14, 3); ctx.fillStyle = '#38bdf8'; ctx.fillRect(px - 6, py - 20, 4, 3); ctx.fillRect(px + 2, py - 20, 4, 3); }
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(px - 4, py - 14, 2, 3); ctx.fillRect(px + 2, py - 14, 2, 3);
-      if (sprite.glasses) {
-        ctx.fillStyle = '#020617';
-        ctx.fillRect(px - 6, py - 15, 5, 1); ctx.fillRect(px + 1, py - 15, 5, 1);
-        ctx.fillRect(px - 6, py - 11, 5, 1); ctx.fillRect(px + 1, py - 11, 5, 1); ctx.fillRect(px - 1, py - 14, 2, 1);
-      }
-      if (sprite.headset) { ctx.fillStyle = '#cbd5e1'; ctx.fillRect(px - 10, py - 16, 2, 6); ctx.fillRect(px + 8, py - 16, 2, 6); }
-      if (sprite.beard) { ctx.fillStyle = sprite.hair; ctx.fillRect(px - 5, py - 9, 10, 3); }
-      if (isCEO) { ctx.fillStyle = '#fbbf24'; ctx.fillRect(px - 5, py - 27, 10, 3); ctx.fillRect(px - 5, py - 29, 2, 2); ctx.fillRect(px - 1, py - 30, 2, 3); ctx.fillRect(px + 3, py - 29, 2, 2); }
-    }
-
-    function drawFloorMap() {
-      const f = FLOORS[currentFloor];
-      const rx = 20, ry = 20, rw = W - 40, rh = H - 40;
-      const wallH = 72;
-
-      // 1. Checkered Floor Tiles
-      const tileSize = 24;
-      for (let tx = rx; tx < rx + rw; tx += tileSize) {
-        for (let ty = ry + wallH; ty < ry + rh; ty += tileSize) {
-          ctx.fillStyle = ((Math.floor(tx / tileSize) + Math.floor(ty / tileSize)) % 2 === 0) ? f.floorColor : f.tileAlt;
-          ctx.fillRect(tx, ty, Math.min(tileSize, rx + rw - tx), Math.min(tileSize, ry + rh - ty));
-        }
-      }
-
-      // 2. Top Wall
-      ctx.fillStyle = f.wallColor;
-      ctx.fillRect(rx, ry, rw, wallH);
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(rx, ry + wallH - 4, rw, 4);
-
-      // 3. Decorative Windows on Top Wall (Right half)
-      [480, 560, 640].forEach(wx => {
-        ctx.fillStyle = '#020617'; ctx.fillRect(wx - 2, ry + 14, 54, 38);
-        ctx.fillStyle = '#1e3a8a'; ctx.fillRect(wx, ry + 16, 50, 34);
-        ctx.fillStyle = '#38bdf8'; ctx.fillRect(wx + 4, ry + 20, 14, 10);
-        ctx.fillStyle = '#0f172a'; ctx.fillRect(wx + 24, ry + 16, 2, 34);
-      });
-
-      // 4. Floor Nameplate on Wall (Center)
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(160, ry + 16, 270, 40);
-      ctx.strokeStyle = f.accent; ctx.lineWidth = 2;
-      ctx.strokeRect(160, ry + 16, 270, 40);
-      ctx.fillStyle = f.accent; ctx.font = 'bold 14px Galmuri11, monospace'; ctx.textAlign = 'left';
-      ctx.fillText(`${f.code}  ${f.name}`, 174, ry + 34);
-      ctx.fillStyle = '#94a3b8'; ctx.font = '10px Galmuri11, monospace';
-      ctx.fillText('JUNESSTORY HEADQUARTERS', 174, ry + 49);
-
-      // 5. Accent Carpet
-      if (f.carpet) {
-        const c = f.carpet;
-        ctx.fillStyle = c.color; ctx.fillRect(c.x, c.y, c.w, c.h);
-        ctx.strokeStyle = c.border; ctx.lineWidth = 2; ctx.strokeRect(c.x + 3, c.y + 3, c.w - 6, c.h - 6);
-      }
-
-      // 6. Future Expansion Zone (Dashed)
-      ctx.save();
-      ctx.setLineDash([6, 4]);
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(44, H - 94, W - 88, 56);
-      ctx.restore();
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.55)';
-      ctx.font = '11px Galmuri11, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`[ ${f.expansionLabel} ]`, W / 2, H - 62);
-
-      // 7. Plants at corners
-      [[W - 56, 106], [42, H - 124], [W - 56, H - 124]].forEach(([px, py]) => {
-        ctx.fillStyle = '#92400e'; ctx.fillRect(px, py + 10, 16, 11);
-        ctx.fillStyle = '#16a34a'; ctx.fillRect(px - 3, py, 22, 11);
-        ctx.fillStyle = '#4ade80'; ctx.fillRect(px + 2, py - 5, 12, 7);
-      });
-
-      // 8. Outer Border
-      ctx.strokeStyle = f.accent;
-      ctx.lineWidth = 3;
-      ctx.strokeRect(rx, ry, rw, rh);
-    }
-
-    function drawElevator() {
-      const e = ELEVATOR;
-      // Frame
-      ctx.fillStyle = '#334155';
-      ctx.fillRect(e.x, e.y, e.w, e.h);
-      ctx.strokeStyle = nearElevator ? '#fbbf24' : '#94a3b8';
-      ctx.lineWidth = nearElevator ? 3 : 2;
-      ctx.strokeRect(e.x, e.y, e.w, e.h);
-
-      // LED Floor Display
-      ctx.fillStyle = '#020617';
-      ctx.fillRect(e.x + 22, e.y + 5, 44, 14);
-      ctx.fillStyle = '#f87171';
-      ctx.font = 'bold 10px Galmuri11, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(FLOORS[currentFloor].code, e.x + 44, e.y + 15);
-
-      // Metallic Sliding Doors
-      ctx.fillStyle = '#64748b';
-      ctx.fillRect(e.x + 8, e.y + 22, 34, 42);
-      ctx.fillRect(e.x + 46, e.y + 22, 34, 42);
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillRect(e.x + 12, e.y + 26, 4, 34);
-      ctx.fillRect(e.x + 50, e.y + 26, 4, 34);
-      ctx.fillStyle = '#0f172a';
-      ctx.fillRect(e.x + 42, e.y + 22, 4, 42);
-
-      // Call button panel on right side of elevator
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(e.x + e.w + 4, e.y + 34, 12, 22);
-      ctx.fillStyle = '#fbbf24';
-      ctx.fillRect(e.x + e.w + 8, e.y + 38, 4, 4);
-      ctx.fillStyle = '#38bdf8';
-      ctx.fillRect(e.x + e.w + 8, e.y + 46, 4, 4);
-
-      // Floor mat in front of elevator
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.16)';
-      ctx.fillRect(e.x + 4, e.y + e.h + 4, e.w - 8, 16);
-      ctx.fillStyle = '#fde68a';
-      ctx.font = 'bold 9.5px Galmuri11, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText('ELEVATOR', e.x + e.w / 2, e.y + e.h + 15);
-
-      if (nearElevator) {
-        const floatY = Math.sin(tick * 0.12) * 3;
-        ctx.fillStyle = '#fbbf24';
-        ctx.fillRect(e.x - 10, e.y + e.h + 24 + floatY, 112, 18);
-        ctx.strokeStyle = '#020617'; ctx.lineWidth = 2;
-        ctx.strokeRect(e.x - 10, e.y + e.h + 24 + floatY, 112, 18);
-        ctx.fillStyle = '#020617';
-        ctx.font = 'bold 10px Galmuri11, monospace';
-        ctx.fillText('[Space] 엘리베이터', e.x + 46, e.y + e.h + 36 + floatY);
-      }
-    }
-
-    function drawNpcUnit(npc) {
-      const np = npc.pos, halfW = Math.floor(npc.deskWidth / 2);
-      drawPixelCharacter(np.x, np.y - 6, npc.sprite, false, Math.sin(tick * 0.06 + np.x * 0.05) * 1.1);
-      ctx.fillStyle = (npc.isTeamLead || npc.isStrategyLead) ? '#713f12' : '#78350f';
-      ctx.fillRect(np.x - halfW, np.y + 4, npc.deskWidth, 18);
-      ctx.fillStyle = (npc.isTeamLead || npc.isStrategyLead) ? '#ca8a04' : '#b45309';
-      ctx.fillRect(np.x - halfW, np.y + 2, npc.deskWidth, 4);
-      ctx.fillStyle = '#0f172a'; ctx.fillRect(np.x - 14, np.y - 7, 28, 13);
-      ctx.fillStyle = npc.accent; ctx.fillRect(np.x - 11, np.y - 4, 22, 7);
-      if (Math.floor((tick + np.x) / 30) % 2 === 0) { ctx.fillStyle = '#ffffff'; ctx.fillRect(np.x - 8, np.y - 2, 5, 2); }
-
-      const tagW = Math.max(84, npc.shortName.length * 9 + 16);
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.92)'; ctx.fillRect(np.x - tagW / 2, np.y + 25, tagW, 16);
-      ctx.fillStyle = npc.accent; ctx.font = 'bold 10px Galmuri11, monospace'; ctx.textAlign = 'center';
-      ctx.fillText(npc.shortName, np.x, np.y + 36);
-
-      if (npc.isStrategyLead && MEETING_STATUS.isToday && nearestNpcId !== npc.id) {
-        const bounce = Math.sin(tick * 0.16) * 3;
-        ctx.fillStyle = '#ef4444'; ctx.fillRect(np.x - 14, np.y - 48 + bounce, 28, 18);
-        ctx.strokeStyle = '#fef2f2'; ctx.lineWidth = 2; ctx.strokeRect(np.x - 14, np.y - 48 + bounce, 28, 18);
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Galmuri11, monospace'; ctx.fillText('!', np.x, np.y - 35 + bounce);
-      }
-
-      if (nearestNpcId === npc.id) {
-        const floatY = Math.sin(tick * 0.12) * 3;
-        ctx.fillStyle = '#fbbf24'; ctx.fillRect(np.x - 42, np.y - 46 + floatY, 84, 17);
-        ctx.strokeStyle = '#020617'; ctx.lineWidth = 2; ctx.strokeRect(np.x - 42, np.y - 46 + floatY, 84, 17);
-        ctx.fillStyle = '#020617'; ctx.font = 'bold 10px Galmuri11, monospace'; ctx.fillText('[Space] 말걸기', np.x, np.y - 34 + floatY);
-      }
-    }
-
-    function draw() {
-      ctx.fillStyle = '#0b1120'; ctx.fillRect(0, 0, W, H);
-      drawFloorMap();
-      drawElevator();
-
-      // Tap-to-walk target marker
-      if (walkTarget) {
-        const pulse = 5 + Math.sin(tick * 0.2) * 2;
-        ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(walkTarget.x, walkTarget.y, pulse, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      // Draw current floor NPCs
-      for (const n of getCurrentFloorNpcs()) drawNpcUnit(n);
-
-      // Draw CEO Player
-      drawPixelCharacter(player.x, player.y, {
-        shirt: '#0f172a', trim: '#fbbf24', hair: '#1e293b', hairStyle: 'parted',
-        skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: false, epaulette: false
-      }, true, 0);
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.92)'; ctx.fillRect(Math.round(player.x) - 18, Math.round(player.y) + 18, 36, 13);
-      ctx.fillStyle = '#020617'; ctx.font = 'bold 9px Galmuri11, monospace'; ctx.textAlign = 'center';
-      ctx.fillText('CEO', Math.round(player.x), Math.round(player.y) + 28);
-    }
-
-    function loop() { update(); draw(); requestAnimationFrame(loop); }
-
-    updateConnHud();
-    initMeetingHud();
-    updateFloorUi();
-    renderQuests();
-    loop();
-  </script>
-</body>
-</html>
+          <div style="display:
