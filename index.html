@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JunesStory HQ v2.2 — 4층 가상 사옥 (Pure RPG · 3F 안전 필터)</title>
+  <title>JunesStory HQ v2.3 — 4층 가상 사옥 (Pure RPG · 3F 안전 필터)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
   <style>
     :root {
@@ -370,7 +370,7 @@
   <!-- TOP HUD -->
   <header class="hud pixel-box">
     <div class="brand">
-      <div class="brand-badge">HQ v2.2</div>
+      <div class="brand-badge">HQ v2.3</div>
       <div>
         <div class="brand-title">JUNESSTORY 4층 가상 사옥</div>
         <div class="brand-sub">Pure RPG 엘리베이터 · 전 직원 우측 단톡방 연동 · 3F 안전 필터(포화도≤20·금칙어 차단)</div>
@@ -820,13 +820,13 @@
       },
       knox: {
         id: 'knox', floor: 3, shortName: '녹스(S1)',
-        name: '녹스 (정찰 · Step 1 v2.2)', role: '3F 키워드 발굴팀 · 본진 직결 뿌리 5세트 & 제이슨 2개 컷 짝꿍 정찰',
+        name: '녹스 (정찰 · Step 1 v2.3)', role: '3F 키워드 발굴팀 · 본진 직결 뿌리 4세트 & 제이슨 2개 컷 짝꿍 정찰',
         accent: '#5eead4', pos: { x: 180, y: 315 }, deskWidth: 82,
         sprite: { shirt: '#0f766e', trim: '#5eead4', hair: '#eab308', hairStyle: 'spiky', skin: '#fde68a', glasses: false, beard: false, goggles: true, headset: false, epaulette: false },
-        dialogue: '대표님! 키워드_성과_모음집 훑고 본진 20편 브릿지에 딱 붙는 뿌리 5세트를 제이슨 2개 컷 규격(뿌리+필수단어 짝꿍)에 맞춰서 바로 뽑아드릴게요!',
+        dialogue: '대표님! 키워드_성과_모음집 훑고 본진 20편 브릿지에 딱 붙는 뿌리 4세트를 제이슨 2개 컷 규격(주제 뿌리+주제 명사)에 맞춰서 바로 뽑아드릴게요!',
         portals: [{ label: '네이버 데이터랩', url: 'https://datalab.naver.com/' }],
         prompts: [
-          { title: 'Step 1: 제이슨 2개 컷 맞춤 뿌리 5세트 정찰 (v2.2 강화판)', text: `[3F 키워드 발굴팀 · 녹스(정찰) 호출]\n먼저 구글 드라이브의 '키워드_성과_모음집'을 읽고 와서 아래 4가지 원칙대로 제이슨에게 넘길 신규 뿌리 키워드 5세트를 뽑아 줘.\n1. 탄약·중복 제어: 탄약이 부족한 카테고리(#aros3 등)를 최우선 보충하고, 소진 완료(재탕 금지) 시리즈·Stand by 과밀 주제·직전 기발굴 뿌리(리볼빙, 휴면예금, 숨은 보험금, 카드 포인트, 청년월세)의 단순 재투입은 제외할 것. (단, 특정 기관·카드사·세부 행동어 꼬리물기는 허용)\n2. 수익·전환 정렬: 효자 글 꼬리물기, 40~60대 금융·공공기관 고객센터 전화번호 틈새, 현재 시점 시즌 선점을 고루 섞되, 반드시 본진 20편(#aros1~3) 브릿지로 자연스럽게 연결 가능한 주제에 한정할 것.\n3. API 수율·안전 규격: 레드오션 대키워드로 25개 슬롯이 낭비되지 않게 넓은 단일 대명사(보험, 카드, 세금 등)와 네이버 금칙어(대출, 상담)를 피하고, 구체적 제도·기관·행동이 결합된 1~2단어 뿌리와 노이즈 차단용 핵심 명사 1개(필수 포함 단어)를 반드시 짝지어 지정할 것.\n4. 제이슨 2개 컷 맞춤 출력 형식:\n   ① [카테고리 | 뿌리 키워드 | 필수 포함 단어 | 선정 근거] 표\n   ② 제이슨 입력창(최대 2개 제한)에 그대로 복붙할 수 있게 1회차(2개)·2회차(2개)·3회차(1개)로 나누어 각각 [뿌리 키워드 1줄]과 [필수 포함 단어 1줄] 짝꿍 출력.` }
+          { title: 'Step 1: 제이슨 2개 컷 맞춤 뿌리 4세트 정찰 (v2.3 최적화)', text: `[3F 키워드 발굴팀 · 녹스(정찰) 호출]\n먼저 구글 드라이브의 '키워드_성과_모음집'을 읽고 와서 아래 4가지 원칙대로 제이슨에게 넘길 신규 뿌리 키워드 4세트를 뽑아 줘.\n1. 탄약·중복 제어: 탄약이 부족한 카테고리(#aros3 등)를 최우선 보충하고, 문서에 기록된 소진 완료(재탕 금지) 시리즈와 Stand by 과밀 주제는 제외할 것.\n2. 수익·전환 정렬: 효자 글 꼬리물기, 40~60대 금융·공공기관 고객센터 틈새, 현재 시점 시즌 선점을 고루 섞되 반드시 본진 20편(#aros1~3) 브릿지로 자연스럽게 연결 가능한 주제에 한정할 것. (단순 서류 발급처럼 공식 사이트·AI 브리핑이 상단을 독점하는 키워드군은 지양)\n3. API 수율·안전 규격(T&E-35): 특정 브랜드·카드사명(현대카드 등), 행동어(해지·전화번호·고객센터), 넓은 단일 대명사(보험·카드·세금), 네이버 금칙어(대출·상담)를 모두 피하고, 1~2단어 주제 뿌리와 주제 명사 1개(필수 포함 단어)를 반드시 짝지어 지정할 것.\n4. 제이슨 2개 컷 맞춤 출력 형식:\n   ① [카테고리 | 뿌리 키워드 | 필수 포함 단어 | 선정 근거] 표\n   ② 제이슨 입력창(최대 2개 제한)에 그대로 복붙할 수 있게 1회차(2개)·2회차(2개)로 나누어 각각 [뿌리 키워드 1줄]과 [필수 포함 단어 1줄] 짝꿍 출력.` }
         ]
       },
       jason: {
@@ -1227,7 +1227,7 @@
     }
 
     // =========================================================================
-    // 4. PHASE 3: JASON & MICHAEL (v2.2 SAFETY FILTER + 2-ROOT GUARD)
+    // 4. PHASE 3: JASON & MICHAEL (v2.3 SAFETY FILTER + 2-ROOT GUARD)
     // =========================================================================
     let kwMineState = { rootsText: '', mustText: '', running: false, lastSummary: '', results: [] };
 
@@ -1238,11 +1238,8 @@
         const satNum = Number(item.saturation);
         const isBanned = NAVER_BAN_WORDS.some(w => kw.includes(w));
         const isRedOcean = !Number.isNaN(satNum) && satNum > SAFE_SAT_LIMIT;
-        let checked = Boolean(item.checked);
-        if (checked && (isBanned || isRedOcean)) {
-          checked = false;
-          filteredOutCnt++;
-        }
+        if (isBanned || isRedOcean) filteredOutCnt++;
+        const checked = Boolean(item.checked) && !isBanned && !isRedOcean;
         return Object.assign({}, item, { isBanned: isBanned, isRedOcean: isRedOcean, checked: checked });
       });
       return { list: list, filteredOutCnt: filteredOutCnt };
@@ -1263,11 +1260,11 @@
         <div class="live-panel teal-border">
           <div class="form-group">
             <label class="form-label" for="jasonRootsInput">뿌리 키워드 입력 (최대 2개 — 3개 이상 넣으면 앞 2개만 분석됨)</label>
-            <input id="jasonRootsInput" type="text" class="form-input" placeholder="예: 소상공인 정책자금, 리볼빙 선결제" value="${escapeHtml(kwMineState.rootsText)}" />
+            <input id="jasonRootsInput" type="text" class="form-input" placeholder="예: 소상공인 정책자금, 신용점수" value="${escapeHtml(kwMineState.rootsText)}" />
           </div>
           <div class="form-group">
             <label class="form-label" for="jasonMustInput">필수 포함 단어 (강력 권장 — 비우면 본진 이탈 노이즈·금칙어 유입)</label>
-            <input id="jasonMustInput" type="text" class="form-input" placeholder="예: 소상공인, 리볼빙 (쉼표 구분)" value="${escapeHtml(kwMineState.mustText)}" />
+            <input id="jasonMustInput" type="text" class="form-input" placeholder="예: 소상공인, 신용 (쉼표 구분)" value="${escapeHtml(kwMineState.mustText)}" />
           </div>
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <button type="button" class="pixel-btn emerald" id="jasonRunBtn" ${kwMineState.running ? 'disabled' : ''} onclick="runJasonMining()">
@@ -1357,7 +1354,7 @@
             </div>
           </div>
           <div style="font-size:10.5px; color:#94a3b8; margin-bottom:4px;">
-            ※ 포화도 기준: <span style="color:#6ee7b7;">초록 ≤10 (빈집)</span> · <span style="color:#fde68a;">노랑 10~20 (검토)</span> · <span style="color:#fca5a5;">빨강 &gt;20 (레드오션 자동 차단)</span>
+            ※ 포화도: <span style="color:#6ee7b7;">초록 ≤10</span> · <span style="color:#fde68a;">노랑 10~20</span> · <span style="color:#fca5a5;">빨강 &gt;20 차단</span> | <strong>[모바일 ↗] 탈락 기준:</strong> 상단 광고·AI브리핑·공식사이트 도배로 블로그가 바닥에 깔린 경우 즉시 패스
           </div>
           <div class="mine-table-wrap">
             <table class="mine-table">
@@ -1375,12 +1372,12 @@
     function selectSafeCandidatesOnly() {
       let cnt = 0;
       kwMineState.results.forEach(item => {
-        const isSafe = !item.isBanned && !item.isRedOcean && item.score >= 70;
+        const isSafe = !item.isBanned && !item.isRedOcean;
         item.checked = isSafe;
         if (isSafe) cnt++;
       });
       renderMichaelPanel();
-      showToast(`안전 후보(포화도≤20 · 금칙어 제외 · 70점↑) ${cnt}건만 선택했습니다.`);
+      showToast(`안전 후보(포화도≤20 · 금칙어 제외) ${cnt}건만 선택했습니다.`);
     }
 
     function clearAllMineChecks() {
@@ -1691,7 +1688,7 @@
         <div class="section-label" style="color:#5eead4;">▶ 라이언의 원스톱 발굴 미션 (${doneCnt}/3 완료)</div>
         <div class="pipeline-panel">
           <div class="pipe-step ${kwSteps.s1 ? 'done' : ''}">
-            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck1" ${kwSteps.s1 ? 'checked' : ''} /><span class="pipe-badge">Step 1</span><span><strong>녹스</strong> — 뿌리 5세트 확보 (2개씩+필수단어 짝꿍)</span></label>
+            <label class="pipe-left" style="cursor:pointer;"><input type="checkbox" id="kwCheck1" ${kwSteps.s1 ? 'checked' : ''} /><span class="pipe-badge">Step 1</span><span><strong>녹스</strong> — 뿌리 4세트 확보 (2개씩+주제 명사 짝꿍)</span></label>
             <button type="button" class="pixel-btn sm" onclick="openNpc('knox')">녹스 호출</button>
           </div>
           <div class="pipe-step ${kwSteps.s2 ? 'done' : ''}">
