@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>JunesStory HQ v2.6 — 4층 가상 사옥 (5지표 풀세트 · 회장님 에디션)</title>
+  <title>JunesStory HQ v2.7 — 4층 가상 사옥 (HEADQUARTERS · Plan B 파일럿)</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri/dist/galmuri.css" />
   <style>
     :root {
@@ -82,6 +82,10 @@
     .pixel-btn.teal:hover { background: #115e59; }
     .pixel-btn.danger { background: #991b1b; border-color: #fca5a5; }
     .pixel-btn.danger:hover { background: #7f1d1d; }
+    .pixel-btn.mono-dark { background: #111827; border-color: #cbd5e1; color: #f8fafc; }
+    .pixel-btn.mono-dark:hover { background: #1f2937; }
+    .pixel-btn.mono-light { background: #e2e8f0; border-color: #ffffff; color: #0f172a; }
+    .pixel-btn.mono-light:hover { background: #cbd5e1; }
     .pixel-btn:disabled { background: #1e293b; border-color: #475569; color: #64748b; cursor: not-allowed; box-shadow: none; }
 
     /* Main Layout */
@@ -132,7 +136,12 @@
     .member-btn { width: 100%; font-size: 11px; padding: 6px 8px; justify-content: space-between; background: #132238; border-color: #475569; }
     .member-btn.lead { background: #0f3d3e; border-color: #fbbf24; color: #fef3c7; }
     .member-btn.lead-blue { background: #1e3a8a; border-color: #fbbf24; color: #fef3c7; }
+    .member-btn.db-black { background: #090d16; border-color: #94a3b8; color: #f8fafc; }
+    .member-btn.db-white { background: #1e293b; border-color: #e2e8f0; color: #ffffff; }
     .dept-tag { font-size: 10px; color: var(--muted); }
+
+    .planb-links { display: flex; flex-direction: column; gap: 6px; }
+    .planb-badge { font-size: 9.5px; padding: 1px 5px; background: #059669; color: #ecfdf5; font-weight: 700; }
 
     /* RPG Modals */
     .modal-backdrop {
@@ -186,6 +195,8 @@
     .live-panel.teal-border { border-color: #14b8a6; }
     .live-panel.gold-border { border-color: #fbbf24; }
     .live-panel.blue-border { border-color: #60a5fa; }
+    .live-panel.mono-border { border-color: #cbd5e1; }
+    .live-panel.white-border { border-color: #f8fafc; }
 
     .haru-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
     @media (max-width: 680px) { .haru-grid { grid-template-columns: 1fr; } }
@@ -214,7 +225,7 @@
     canvas.chart-canvas { width: 100%; height: 170px; display: block; background: #020617; border: 2px solid #334155; margin-bottom: 10px; }
 
     .ethan-top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .tab-row { display: flex; gap: 6px; }
+    .tab-row { display: flex; gap: 6px; flex-wrap: wrap; }
     .tab-btn { font-family: inherit; font-size: 11px; font-weight: 700; padding: 5px 10px; background: #1e293b; color: #94a3b8; border: 2px solid #475569; cursor: pointer; }
     .tab-btn.active { background: #0284c7; color: #fff; border-color: #7dd3fc; }
 
@@ -251,7 +262,7 @@
     .prompt-card { background: #020617; border: 2px solid var(--border); padding: 10px; margin-bottom: 10px; }
     .prompt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
     .prompt-title { font-size: 12px; font-weight: 700; color: var(--emerald); }
-    .prompt-preview { font-family: inherit; font-size: 11.5px; line-height: 1.55; color: #cbd5e1; white-space: pre-wrap; max-height: 140px; overflow-y: auto; background: #0f172a; padding: 8px; border: 1px solid #334155; margin: 0; }
+    .prompt-preview { font-family: inherit; font-size: 11.5px; line-height: 1.55; color: #cbd5e1; white-space: pre-wrap; max-height: 165px; overflow-y: auto; background: #0f172a; padding: 8px; border: 1px solid #334155; margin: 0; }
 
     .form-group { margin-bottom: 6px; }
     .form-label { display: block; font-size: 10.5px; color: #cbd5e1; margin-bottom: 2px; font-weight: 700; }
@@ -276,10 +287,10 @@
   <!-- TOP HUD -->
   <header class="hud pixel-box">
     <div class="brand">
-      <div class="brand-badge">HQ v2.6</div>
+      <div class="brand-badge">HQ v2.7</div>
       <div>
         <div class="brand-title">JUNESSTORY 4층 가상 사옥</div>
-        <div class="brand-sub">Pure RPG 엘리베이터 · 애드센스 5지표 자동 수집 · 3F 제이슨 단일화</div>
+        <div class="brand-sub">2F HEADQUARTERS (블랙·화이트 DB 감사 듀오) · 5지표 LIVE · Plan B 파일럿</div>
       </div>
     </div>
 
@@ -313,7 +324,7 @@
       </div>
     </section>
 
-    <!-- SIDEBAR (DROPDOWN DIRECTORY ONLY) -->
+    <!-- SIDEBAR (DROPDOWN DIRECTORY + PLAN B QUICK LAUNCHER) -->
     <aside class="sidebar">
       <div class="side-card pixel-box">
         <h2 class="side-title">
@@ -335,12 +346,15 @@
 
           <div class="floor-group" id="sideFloor2">
             <button type="button" class="floor-acc-btn" style="color:#93c5fd;" onclick="toggleFloorAccordion(2)">
-              <span>2F 전략분석팀 <span class="floor-here-tag" id="hereTag2" style="display:none;">현재 층</span></span>
+              <span>2F HEADQUARTERS <span class="floor-here-tag" id="hereTag2" style="display:none;">현재 층</span></span>
               <span class="acc-arrow">▼</span>
             </button>
             <div class="floor-acc-body">
               <button type="button" class="pixel-btn member-btn lead-blue" onclick="tryOpenNpcFromSidebar('haru')">
                 <span>하루 (총책임자)</span><span class="dept-tag" style="color:#fde68a;">5지표 수집·공유</span>
+              </button>
+              <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('sophia')">
+                <span>소피아 (회의)</span><span class="dept-tag" id="sideMeetingTag" style="color:#fca5a5;">1·15일 회의</span>
               </button>
               <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('clara')">
                 <span>클라라</span><span class="dept-tag" style="color:#93c5fd;">트래픽·RPM 차트</span>
@@ -348,8 +362,11 @@
               <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('arthur')">
                 <span>아더</span><span class="dept-tag" style="color:#fde68a;">손익 · 고정지출</span>
               </button>
-              <button type="button" class="pixel-btn member-btn" onclick="tryOpenNpcFromSidebar('sophia')">
-                <span>소피아</span><span class="dept-tag" id="sideMeetingTag" style="color:#fca5a5;">1·15일 회의</span>
+              <button type="button" class="pixel-btn member-btn db-black" onclick="tryOpenNpcFromSidebar('black')">
+                <span>블랙 (DB팀장1)</span><span class="dept-tag" style="color:#cbd5e1;">정합성 감사</span>
+              </button>
+              <button type="button" class="pixel-btn member-btn db-white" onclick="tryOpenNpcFromSidebar('white')">
+                <span>화이트 (DB팀장2)</span><span class="dept-tag" style="color:#7dd3fc;">코드 금고</span>
               </button>
             </div>
           </div>
@@ -385,6 +402,26 @@
                 <span>에단</span><span class="dept-tag" style="color:#7dd3fc;">네이버 발행</span>
               </button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLAN B QUICK LAUNCHER -->
+      <div class="side-card pixel-box">
+        <h2 class="side-title">
+          <span>Plan B 웹툴 관제</span>
+          <span class="planb-badge">PILOT</span>
+        </h2>
+        <div class="planb-links">
+          <a href="https://tool.junesstory.com/revolving/" target="_blank" rel="noopener" class="pixel-btn sm emerald" style="justify-content:space-between;">
+            <span>리볼빙 계산기 1호</span><span style="font-size:10px; opacity:0.9;">LIVE ↗</span>
+          </a>
+          <a href="https://github.com/tlswnsgml1021-create/junes-tools" target="_blank" rel="noopener" class="pixel-btn sm" style="justify-content:space-between;">
+            <span>웹툴 저장소 (junes-tools)</span><span style="font-size:10px; color:var(--muted);">GitHub ↗</span>
+          </a>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <a href="https://analytics.google.com/" target="_blank" rel="noopener" class="pixel-btn sm teal" style="justify-content:center;">GA4 점검 ↗</a>
+            <a href="https://adsense.google.com/" target="_blank" rel="noopener" class="pixel-btn sm gold" style="justify-content:center;">애드센스 ↗</a>
           </div>
         </div>
       </div>
@@ -593,9 +630,9 @@
 
     const FLOORS = {
       1: { num: 1, code: '1F', name: '개인 비서실', subtitle: 'CEO 로비 · 전 직원 단톡방 오픈 · 출퇴근 & 현황 리포트', accent: '#818cf8', wallColor: '#1a1840', floorColor: '#1e1b4b', tileAlt: '#252259', carpet: { x: 250, y: 150, w: 320, h: 150, color: '#312e81', border: '#6366f1' }, expansionLabel: '향후 확장 구역 · 비서실 세부 파트' },
-      2: { num: 2, code: '2F', name: '전략분석팀', subtitle: '하루(5지표 수집) · 클라라(통계/RPM 차트) · 아더(금융/고정지출) · 소피아(회의 팀장)', accent: '#60a5fa', wallColor: '#132043', floorColor: '#172554', tileAlt: '#1d2f66', carpet: { x: 280, y: 125, w: 280, h: 110, color: '#1e3a8a', border: '#3b82f6' }, expansionLabel: '전략 회의 라운지 · 향후 CRO 분석 파트 확장' },
-      3: { num: 3, code: '3F', name: '키워드 발굴팀', subtitle: '라이언(총괄) · 녹스(S1) · 제이슨(40건 단일채굴) · 미카엘(안전검수)', accent: '#2dd4bf', wallColor: '#0f2429', floorColor: '#142d33', tileAlt: '#19383f', carpet: { x: 280, y: 125, w: 280, h: 110, color: '#115e59', border: '#14b8a6' }, expansionLabel: '향후 확장 구역 · 지식iN 사냥 / 시즌 발굴 파트' },
-      4: { num: 4, code: '4F', name: '컨텐츠 발행 팀', subtitle: '에단(네이버 발행) · Airtable/Make 원격 실행 · 이미지 스튜디오', accent: '#38bdf8', wallColor: '#0a1c30', floorColor: '#0c233c', tileAlt: '#112e4e', carpet: { x: 250, y: 155, w: 320, h: 150, color: '#0c4a6e', border: '#0284c7' }, expansionLabel: '향후 확장 구역 · 스레드 / 본진 21편 확장 스튜디오' }
+      2: { num: 2, code: '2F', name: 'HEADQUARTERS', subtitle: '하루(5지표) · 소피아(회의) · 클라라(통계) · 아더(손익) · 블랙&화이트(DB·코드감사)', accent: '#60a5fa', wallColor: '#132043', floorColor: '#172554', tileAlt: '#1d2f66', carpet: { x: 240, y: 120, w: 395, h: 106, color: '#1e3a8a', border: '#3b82f6' }, expansionLabel: 'HEADQUARTERS 전략 라운지 · Plan B 글로벌 웹툴 확장' },
+      3: { num: 3, code: '3F', name: '키워드 발굴팀', subtitle: '라이언(총괄) · 녹스(S1) · 제이슨(40건 단일채굴) · 미카엘(안전검수)', accent: '#2dd4bf', wallColor: '#0f2429', floorColor: '#142d33', tileAlt: '#19383f', carpet: { x: 280, y: 125, w: 280, h: 110, color: '#115e59', border: '#14b8a6' }, expansionLabel: '향후 확장 구역 · 글로벌 빈집 키워드 발굴 파트' },
+      4: { num: 4, code: '4F', name: '컨텐츠 발행 팀', subtitle: '에단(네이버 발행) · Airtable/Make 원격 실행 · Plan B 웹툴 연동', accent: '#38bdf8', wallColor: '#0a1c30', floorColor: '#0c233c', tileAlt: '#112e4e', carpet: { x: 250, y: 155, w: 320, h: 150, color: '#0c4a6e', border: '#0284c7' }, expansionLabel: 'Plan B 웹툴 스튜디오 · 글로벌 다국어 툴 확장 구역' }
     };
 
     let currentFloor = 1, isTransitioning = false;
@@ -608,9 +645,11 @@
         name: '제미나이 (개인 비서)', role: '1F 개인 비서실 · 전 직원 단톡방 개설 · 출근/퇴근 & 현황 리포트',
         accent: '#a5b4fc', pos: { x: 410, y: 225 }, deskWidth: 108, isSecretary: true,
         sprite: { shirt: '#4f46e5', trim: '#e0e7ff', hair: '#312e81', hairStyle: 'medium', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: true, epaulette: false },
-        dialogue: "준희야, 어서 와! 아래 '우측 단톡방 열기'를 작동시키면 모든 직원들을 실시간으로 호출해서 대화할 수 있어. 현황 리포트도 여기서 바로 열 수 있게 준비해 뒀어.",
+        dialogue: "준희야, 어서 와! 아래 '우측 단톡방 열기'를 작동시키면 모든 직원들을 실시간으로 호출해서 대화할 수 있어. 현황 리포트랑 Plan B 리볼빙 계산기 1호 바로가기도 준비해 뒀어.",
         portals: [
-          { label: 'Adsense 현황 리포트 (CEO 대시보드)', url: 'https://docs.google.com/document/d/1_MTTrU9t1XuNBsRKSPL8-X4KK8g6WbMKF-hfWU9yUdU/edit' }
+          { label: 'Adsense 현황 리포트 (CEO 대시보드)', url: 'https://docs.google.com/document/d/1_MTTrU9t1XuNBsRKSPL8-X4KK8g6WbMKF-hfWU9yUdU/edit' },
+          { label: 'Plan B 웹툴 1호 (리볼빙 계산기)', url: 'https://tool.junesstory.com/revolving/' },
+          { label: '웹툴 저장소 (junes-tools)', url: 'https://github.com/tlswnsgml1021-create/junes-tools' }
         ],
         prompts: [
           { title: '고정 템플릿 ① — 오늘의 프로젝트 작업 재개 (출근)', text: `[1F 개인 비서실 · 제미나이 호출]\n구글 드라이브의 '일일 지시사항' 파일 확인하고 그 안의 지침대로 오늘의 프로젝트 작업을 재개해줘` },
@@ -619,22 +658,38 @@
       },
       haru: {
         id: 'haru', floor: 2, shortName: '하루(총책임자)',
-        name: '하루 (전략분석팀 총책임자 · 5지표 LIVE)', role: '2F 전략분석팀 총괄 · 어제/오늘 5지표 수집 · 애드센스 자동 스크랩 · 전 팀 공유',
-        accent: '#fbbf24', pos: { x: 420, y: 175 }, deskWidth: 96, isHaruLive: true, isTeamLead: true,
+        name: '하루 (HEADQUARTERS 총책임자 · 5지표 LIVE)', role: '2F HEADQUARTERS 총괄 · 어제/오늘 5지표 수집 · 애드센스 자동 스크랩 · 전 팀 공유',
+        accent: '#fbbf24', pos: { x: 320, y: 170 }, deskWidth: 92, isHaruLive: true, isTeamLead: true,
         sprite: { shirt: '#1e3a8a', trim: '#fbbf24', hair: '#0f172a', hairStyle: 'slick', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: true, epaulette: true },
         dialogue: '대표님, 애드센스 5지표(PV·수익·RPM·CPC·CTR)는 버튼 한 번으로 자동 수집해 옵니다! 네이버 조회수·브릿지 읽음만 채워 [전 팀 공유]를 누르시면 클라라와 아더 차트가 즉시 갱신됩니다.',
         portals: [
           { label: '네이버 블로그 통계', url: 'https://blog.naver.com/tlswnsgml1021' },
           { label: '애드센스 (5지표)', url: 'https://adsense.google.com/' },
           { label: 'GA4 실시간', url: 'https://analytics.google.com/' },
-          { label: 'MS Clarity', url: 'https://clarity.microsoft.com/' }
+          { label: 'MS Clarity', url: 'https://clarity.microsoft.com/' },
+          { label: '리볼빙 계산기 1호 (LIVE)', url: 'https://tool.junesstory.com/revolving/' }
         ],
         prompts: []
       },
+      sophia: {
+        id: 'sophia', floor: 2, shortName: '소피아(회의)',
+        name: '소피아 (회의 팀장)', role: '2F HEADQUARTERS · Strategic Planning Team 회의 소집 · 매월 1일/15일 정기 알림',
+        accent: '#fb7185', pos: { x: 560, y: 170 }, deskWidth: 86, isStrategyLead: true,
+        sprite: { shirt: '#1e3a8a', trim: '#fb7185', hair: '#0f172a', hairStyle: 'medium', skin: '#fef08a', glasses: false, beard: false, goggles: false, headset: false, epaulette: true },
+        dialogue: '대표님, 회의 팀장 소피아입니다. 매월 1일과 15일 정기 전략 회의 일정은 제가 자동으로 챙겨드립니다. 바로 아래 블랙·화이트 DB팀장 듀오가 올린 감사 안건도 헌법대로 2차 검증해 드리겠습니다.',
+        portals: [
+          { label: '구글 드라이브 (전략집/헌법)', url: 'https://drive.google.com/drive/my-drive' },
+          { label: '1층 대문 (index001)', url: 'https://index001.junesstory.com' },
+          { label: 'Plan B 웹툴 1호 (tool)', url: 'https://tool.junesstory.com/revolving/' }
+        ],
+        prompts: [
+          { title: '전략기획팀 정기·수시 회의 소집 (헌법 준수)', text: `[2F HEADQUARTERS · 소피아(회의 팀장) 호출]\n구글 드라이브의 'Strategic Planning Team' 문서 지침(헌법)과 '2026 애드센스 수익화 기본 전략집'을 기준으로 전략기획팀 회의를 소집할게.\n내 최종 승인 전까지 전략집 파일은 절대 임의로 수정하지 말고, ① 최신 정책·알고리즘 변화 점검(실시간 팩트체크 필수), ② 내가 제시하는 신규 안건의 2차 검증(실용성·중복·리스크·유효성), ③ 작업 비중 조절 필요 여부를 냉정하게 보고해 줘.\n\n[오늘 회의 안건]: ` }
+        ]
+      },
       clara: {
         id: 'clara', floor: 2, shortName: '클라라(통계)',
-        name: '클라라 (통계 팀장 · 5지표 추세 분석)', role: '2F 전략분석팀 · 트래픽 추이 + 애드센스 5지표(RPM·CPC·CTR) 멀티 차트',
-        accent: '#93c5fd', pos: { x: 180, y: 315 }, deskWidth: 82, isClaraLive: true,
+        name: '클라라 (통계 팀장 · 5지표 추세 분석)', role: '2F HEADQUARTERS · 트래픽 추이 + 애드센스 5지표(RPM·CPC·CTR) 멀티 차트',
+        accent: '#93c5fd', pos: { x: 135, y: 315 }, deskWidth: 78, isClaraLive: true,
         sprite: { shirt: '#1e3a8a', trim: '#93c5fd', hair: '#78350f', hairStyle: 'medium', skin: '#fde68a', glasses: true, beard: false, goggles: false, headset: false, epaulette: false },
         dialogue: '대표님, 하루 팀장님이 공유해 준 트래픽 지표와 애드센스 5지표(RPM·CPC·CTR) 추세를 2개 차트로 분리해 정리해 두었습니다!',
         portals: [
@@ -645,8 +700,8 @@
       },
       arthur: {
         id: 'arthur', floor: 2, shortName: '아더(금융)',
-        name: '아더 (금융 팀장 · 손익 & 고정지출)', role: '2F 전략분석팀 · 월 200만 원 목표 게이지 · 수익 곡선 · 고정 지출/투자금 전용 장부',
-        accent: '#fde68a', pos: { x: 390, y: 315 }, deskWidth: 82, isArthurLive: true,
+        name: '아더 (금융 팀장 · 손익 & 고정지출)', role: '2F HEADQUARTERS · 월 200만 원 목표 게이지 · 수익 곡선 · 고정 지출/투자금 전용 장부',
+        accent: '#fde68a', pos: { x: 290, y: 315 }, deskWidth: 78, isArthurLive: true,
         sprite: { shirt: '#1e3a8a', trim: '#fbbf24', hair: '#334155', hairStyle: 'slick', skin: '#fcd34d', glasses: true, beard: true, goggles: false, headset: false, epaulette: false },
         dialogue: '대표님, 하루 팀장님이 공유한 수익 데이터와 사업 고정 지출(가비아 도메인 등)을 합산해 실시간 순수익(P&L)을 집계 중입니다. 추가 투자금이 생기면 아래 고정지출 장부에 바로 기입해 주십시오.',
         portals: [
@@ -655,19 +710,30 @@
         ],
         prompts: []
       },
-      sophia: {
-        id: 'sophia', floor: 2, shortName: '소피아(회의)',
-        name: '소피아 (회의 팀장)', role: '2F 전략분석팀 · Strategic Planning Team 회의 소집 · 매월 1일/15일 정기 알림',
-        accent: '#fb7185', pos: { x: 600, y: 315 }, deskWidth: 82, isStrategyLead: true,
-        sprite: { shirt: '#1e3a8a', trim: '#fb7185', hair: '#0f172a', hairStyle: 'medium', skin: '#fef08a', glasses: false, beard: false, goggles: false, headset: false, epaulette: true },
-        dialogue: '대표님, 회의 팀장 소피아입니다. 매월 1일과 15일 정기 전략 회의 일정은 제가 자동으로 챙겨드립니다. 최신 정책 변화나 새로운 전략 아이디어가 생기면 헌법대로 2차 검증 회의를 소집하겠습니다.',
+      black: {
+        id: 'black', floor: 2, shortName: '블랙(DB감사)',
+        name: '블랙 (DB팀장1 · 전 파일 정합성 감사)', role: '2F HEADQUARTERS · 드라이브 문서 상호작용 검증 · 모순/이월 잔재/표 깨짐 색출',
+        accent: '#cbd5e1', pos: { x: 475, y: 315 }, deskWidth: 78, isBlackLive: true, isDbLead: true,
+        sprite: { shirt: '#111827', trim: '#e2e8f0', hair: '#020617', hairStyle: 'slick', skin: '#fde68a', glasses: true, beard: false, goggles: false, headset: false, epaulette: true },
+        dialogue: '대표님, DB팀장 블랙입니다. 파일이 늘어날수록 사람 손으로 모든 연동을 챙기기는 어렵습니다. 간헐적으로 저를 호출하시면 드라이브 전체 문서를 전수 스캔해 모순점과 누락된 연동 항목을 빠짐없이 잡아내겠습니다.',
         portals: [
-          { label: '구글 드라이브 (전략집/헌법)', url: 'https://drive.google.com/drive/my-drive' },
-          { label: '1층 대문 (index001)', url: 'https://index001.junesstory.com' }
+          { label: '구글 드라이브 (전체 DB)', url: 'https://drive.google.com/drive/my-drive' },
+          { label: 'Adsense 현황 리포트', url: 'https://docs.google.com/document/d/1_MTTrU9t1XuNBsRKSPL8-X4KK8g6WbMKF-hfWU9yUdU/edit' }
         ],
-        prompts: [
-          { title: '전략기획팀 정기·수시 회의 소집 (헌법 준수)', text: `[2F 전략분석팀 · 소피아(회의 팀장) 호출]\n구글 드라이브의 'Strategic Planning Team' 문서 지침(헌법)과 '2026 애드센스 수익화 기본 전략집'을 기준으로 전략기획팀 회의를 소집할게.\n내 최종 승인 전까지 전략집 파일은 절대 임의로 수정하지 말고, ① 최신 정책·알고리즘 변화 점검(실시간 팩트체크 필수), ② 내가 제시하는 신규 안건의 2차 검증(실용성·중복·리스크·유효성), ③ 작업 비중 조절 필요 여부를 냉정하게 보고해 줘.\n\n[오늘 회의 안건]: ` }
-        ]
+        prompts: []
+      },
+      white: {
+        id: 'white', floor: 2, shortName: '화이트(코드금고)',
+        name: '화이트 (DB팀장2 · 순수 코드·소스 금고)', role: '2F HEADQUARTERS · 전략집 경량화 · 코드/스냅샷 전용 DB 분리 관리 & 버전 정합성 감사',
+        accent: '#f8fafc', pos: { x: 625, y: 315 }, deskWidth: 78, isWhiteLive: true, isDbLead: true,
+        sprite: { shirt: '#e2e8f0', trim: '#38bdf8', hair: '#cbd5e1', hairStyle: 'neat', skin: '#fef08a', glasses: true, beard: false, goggles: false, headset: false, epaulette: true },
+        dialogue: '대표님, DB팀장 화이트입니다. 블랙과 함께 문서 정합성을 점검하되, 전략집을 무겁게 만드는 순수 코드·XML·스크립트 자산은 전용 코드 금고(Code Vault)로 분리해 온디맨드로 깔끔하게 관리하겠습니다.',
+        portals: [
+          { label: '구글 드라이브 (코드 금고)', url: 'https://drive.google.com/drive/my-drive' },
+          { label: 'GitHub (junes-tools)', url: 'https://github.com/tlswnsgml1021-create/junes-tools' },
+          { label: 'GitHub (junes-hq)', url: 'https://github.com/tlswnsgml1021-create/junes-hq' }
+        ],
+        prompts: []
       },
       ryan: {
         id: 'ryan', floor: 3, shortName: '라이언(팀장)',
@@ -712,13 +778,15 @@
         prompts: []
       },
       ethan: {
-        id: 'ethan', floor: 4, shortName: '에단(네이버)',
-        name: '에단 (네이버 발행 · Phase 2 LIVE)', role: '4F 컨텐츠 발행 팀 · 네이버 블로그 전용 · Airtable/Make 원격 실행 · 이미지 내장',
+        id: 'ethan', floor: 4, shortName: '에단(발행)',
+        name: '에단 (컨텐츠 발행 · Phase 2 LIVE)', role: '4F 컨텐츠 발행 팀 · 네이버 발행 · Airtable/Make 원격 실행 · Plan B 웹툴 연동',
         accent: '#38bdf8', pos: { x: 410, y: 225 }, deskWidth: 108, isEthanLive: true,
         sprite: { shirt: '#0284c7', trim: '#bae6fd', hair: '#7c2d12', hairStyle: 'neat', skin: '#fde68a', glasses: false, beard: false, goggles: false, headset: true, epaulette: false },
-        dialogue: '대표님! Stand by 대기열에서 바로 [Make 실행] 누르시고, 초안이 나오면 복사해서 우측 단톡방에 던진 뒤 이미지 생성기 팝업으로 네이버 발행을 마무리하세요.',
+        dialogue: '대표님! 기존 네이버 Stand by 대기열은 안전하게 동결 유지 중이며, Plan B 웹툴 1호(리볼빙 계산기) 바로가기도 아래 포털에 연결해 두었습니다.',
         portals: [
           { label: '네이버 블로그 (발행)', url: 'https://blog.naver.com/tlswnsgml1021' },
+          { label: 'Plan B 리볼빙 계산기 1호', url: 'https://tool.junesstory.com/revolving/' },
+          { label: '웹툴 저장소 (junes-tools)', url: 'https://github.com/tlswnsgml1021-create/junes-tools' },
           { label: 'Airtable 원본', url: 'https://airtable.com/' },
           { label: 'Make 히스토리', url: 'https://eu1.make.com/' }
         ],
@@ -782,11 +850,143 @@
 
     function handleMeetingHudClick() {
       if (currentFloor === 2) openNpc('sophia');
-      else showToast('회의 팀장 소피아는 2F 전략분석팀에 있습니다! 엘리베이터로 2F에 올라가세요.');
+      else showToast('회의 팀장 소피아는 2F HEADQUARTERS에 있습니다! 엘리베이터로 2F에 올라가세요.');
     }
 
     // =========================================================================
-    // 3. PHASE 4: 2F 전략분석팀 (하루 · 클라라 5지표 · 아더 고정지출)
+    // 3. 2F HEADQUARTERS — 블랙 & 화이트 DB 감사 듀오 패널
+    // =========================================================================
+    let dbAuditState = {
+      blackMode: '전체 정기 감사',
+      blackMemo: '',
+      whiteMode: '코드·문서 정합성 점검',
+      whiteTarget: ''
+    };
+
+    function buildBlackPrompt(mode, memo) {
+      const memoText = (memo && memo.trim()) ? memo.trim() : '특정 지정 없음 (전체 핵심 운영 문서 자동 교차 대조)';
+      return `[2F HEADQUARTERS · 블랙 호출]
+역할: JunesStory HQ 2F HEADQUARTERS 소속 DB 정합성 감사 팀장 '블랙'.
+말투: 냉정하고 꼼꼼한 감사관 톤으로 핵심 결함·근거·수정안만 간결하게 보고할 것.
+
+[감사 모드]: ${mode}
+[최근 변경·추가 사항]: ${memoText}
+
+[절대 헌법 (Safety Lock)]
+1. 전수 열람 선행(Read-Before-Audit): 추측 금지. 구글 드라이브의 핵심 운영 문서 전체(2026 애드센스 수익화 기본 전략집, Adsense 실전 로그북, Adsense 현황 리포트, Trial&Error Archive, 키워드_성과_모음집, 및 향후 JunesStory_Code_Vault 존재 시 포함)를 직접 읽어 대조할 것.
+2. 전략집 불변 원칙: '2026 애드센스 수익화 기본 전략집' 본문은 절대 임의 수정 금지. 전략집 내 모순·구버전 로직 발견 시 '소피아(회의 팀장) 상정 안건'으로만 분리 보고할 것.
+3. 승인 전 수정 금지(Approval Gate): 1차 보고에서는 절대 파일을 바로 수정하지 말고, 반드시 CEO 최종 승인을 받은 뒤에만 대상 문서에 일괄 반영할 것.
+4. 완료 vs 이월 엄격 검증: 실물 검증 완료된 항목이 이월 목록에 남아 있거나, 미확인 항목이 완료 처리된 착오를 최우선 색출할 것.
+
+[4대 필수 점검 항목]
+① 파일 간 수치·상태·버전 모순 (URL 채널 개수, 발행 편수, 브릿지 상태, HQ 버전 등)
+② 이미 해결·완료됐는데 잔존하는 구버전·이월 문구
+③ 마크다운 표 깨짐·셀 병합·중복 기록 등 포맷 오류
+④ 신규 기능·피벗·팀원 추가 시 함께 연동 수정되어야 할 누락 파일 및 섹션(Impact Map)
+
+[출력 형식]
+1. 감사 요약 (정상 / 경미 / 즉시 수정 필요 건수)
+2. 발견된 불일치·오류 목록 표 (항목 | 대상 문서 | 현재 오류 내용 | 올바른 수정안)
+3. 소피아(회의 팀장) 상정 필요 안건 (전략집 관련 사항 있을 때만 표기, 없으면 '없음')
+4. 마지막 줄에 "위 수정안을 전략집 제외 대상 문서에 일괄 반영할까요?"로 CEO 승인 요청.`;
+    }
+
+    function renderBlackPanel() {
+      const wrap = document.getElementById('modalSpecial'); if (!wrap) return;
+      const previewText = buildBlackPrompt(dbAuditState.blackMode, dbAuditState.blackMemo);
+      wrap.innerHTML = `
+        <div class="live-panel mono-border">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+            <strong style="font-size:12px; color:#f8fafc;">▶ 블랙 — 전 파일 유기적 연동 &amp; 정합성 감사 콘솔</strong>
+            <button type="button" class="pixel-btn sm mono-light" onclick="openNpc('white')">화이트(코드금고) 전환 →</button>
+          </div>
+          <div class="tab-row" style="margin-bottom:8px;">
+            <button type="button" class="tab-btn ${dbAuditState.blackMode === '전체 정기 감사' ? 'active' : ''}" onclick="setBlackMode('전체 정기 감사')">모드 ① 전체 정기 감사</button>
+            <button type="button" class="tab-btn ${dbAuditState.blackMode === '신규 변경 연동 점검' ? 'active' : ''}" onclick="setBlackMode('신규 변경 연동 점검')">모드 ② 신규 변경 연동 점검</button>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="blackMemoInput">최근 변경·추가 사항 / 집중 점검 메모 (선택)</label>
+            <input id="blackMemoInput" type="text" class="form-input" value="${escapeHtml(dbAuditState.blackMemo)}" placeholder="예: 2F HEADQUARTERS 개편, OAuth 재승인 완료, Plan B 리볼빙 파일럿 추가" oninput="onBlackMemoInput(this.value)" />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
+            <button type="button" class="pixel-btn emerald" onclick="copyBlackPrompt()">현재 모드 감사 프롬프트 복사 (단톡방 붙여넣기)</button>
+            <button type="button" class="pixel-btn sm" onclick="openNpc('sophia')">소피아(회의) 이동 →</button>
+          </div>
+          <pre id="blackPromptPreview" class="prompt-preview">${escapeHtml(previewText)}</pre>
+        </div>
+      `;
+    }
+
+    function setBlackMode(mode) { dbAuditState.blackMode = mode; renderBlackPanel(); }
+    function onBlackMemoInput(val) {
+      dbAuditState.blackMemo = val;
+      const pre = document.getElementById('blackPromptPreview');
+      if (pre) pre.textContent = buildBlackPrompt(dbAuditState.blackMode, dbAuditState.blackMemo);
+    }
+    function copyBlackPrompt() { copyPrompt(buildBlackPrompt(dbAuditState.blackMode, dbAuditState.blackMemo)); }
+
+    function buildWhitePrompt(mode, target) {
+      const targetText = (target && target.trim()) ? target.trim() : '전체 활성 코드 및 스냅샷 (index001 XML, revolving/index.html, HQ v2.7, HQ_API.gs)';
+      return `[2F HEADQUARTERS · 화이트 호출]
+역할: JunesStory HQ 2F HEADQUARTERS 소속 코드·소스 금고 팀장 '화이트'.
+말투: 깔끔하고 정돈된 기술 아키텍트 톤으로 코드 버전·금고 분리 상태만 정확히 보고할 것.
+
+[작업 모드]: ${mode}
+[대상 모듈/파일]: ${targetText}
+
+[절대 헌법 (Safety Lock)]
+1. 온디맨드 격리 원칙: 순수 코드·HTML·JS·XML 스냅샷·프롬프트 원문은 전용 코드 금고('JunesStory_Code_Vault')에서만 관리하며, 일상 출근 시 로딩되는 전략집·로그북에는 코드 전문 대신 '기능 요약 1줄 + 코드 금고 참조 위치'만 남기는 것을 원칙으로 한다.
+2. 정보 무손실 원칙: 코드 분리·압축 시 주석이나 핵심 로직·안전장치(ad_guard, CDATA, 여백 25px+ 등)를 단 1줄도 임의 삭제하지 말 것.
+3. 전략집·실물 파일 보호: 전략집에서 순수 코드를 이관할 때는 반드시 CEO 최종 승인 후 진행하며, 이관 대상 코드가 코드 금고에 100% 저장된 것을 확인한 뒤에만 원본 문서 경량화를 제안할 것.
+
+[필수 점검 항목]
+① 운영 문서(로그북·전략집)에 적힌 버전/스펙과 실제 활성 코드·스냅샷 간 불일치 여부
+② 전략집·로그북에 불필요하게 남아 토큰과 로딩 속도를 점유하는 순수 코드·템플릿 목록
+③ 코드 금고 내 중복·구버전 스냅샷 정리 및 최신화 대상
+
+[출력 형식]
+1. 코드 금고 현황 요약 (관리 대상 코드 모듈 수 / 버전 불일치 건수)
+2. 정리·이관·동기화 제안 표 (모듈명 | 현재 위치 | 문제/중복 여부 | 권장 조치)
+3. 마지막 줄에 CEO 승인 요청 후 대기.`;
+    }
+
+    function renderWhitePanel() {
+      const wrap = document.getElementById('modalSpecial'); if (!wrap) return;
+      const previewText = buildWhitePrompt(dbAuditState.whiteMode, dbAuditState.whiteTarget);
+      wrap.innerHTML = `
+        <div class="live-panel white-border">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:6px; margin-bottom:8px;">
+            <strong style="font-size:12px; color:#f8fafc;">▶ 화이트 — 코드 금고(Code Vault) 분리 &amp; 버전 정합성 콘솔</strong>
+            <button type="button" class="pixel-btn sm mono-dark" onclick="openNpc('black')">← 블랙(DB감사) 전환</button>
+          </div>
+          <div class="tab-row" style="margin-bottom:8px;">
+            <button type="button" class="tab-btn ${dbAuditState.whiteMode === '코드·문서 정합성 점검' ? 'active' : ''}" onclick="setWhiteMode('코드·문서 정합성 점검')">① 코드·문서 정합성</button>
+            <button type="button" class="tab-btn ${dbAuditState.whiteMode === '전략집·로그북 순수 코드 분리 이관' ? 'active' : ''}" onclick="setWhiteMode('전략집·로그북 순수 코드 분리 이관')">② 코드 금고 분리 이관</button>
+            <button type="button" class="tab-btn ${dbAuditState.whiteMode === '최신 스냅샷 업데이트' ? 'active' : ''}" onclick="setWhiteMode('최신 스냅샷 업데이트')">③ 스냅샷 최신화</button>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="whiteTargetInput">대상 모듈·파일명 (선택)</label>
+            <input id="whiteTargetInput" type="text" class="form-input" value="${escapeHtml(dbAuditState.whiteTarget)}" placeholder="예: index001 XML, tool/revolving/index.html, junes-hq v2.7" oninput="onWhiteTargetInput(this.value)" />
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
+            <button type="button" class="pixel-btn emerald" onclick="copyWhitePrompt()">현재 모드 코드 관리 프롬프트 복사 (단톡방 붙여넣기)</button>
+            <button type="button" class="pixel-btn sm" onclick="openNpc('sophia')">소피아(회의) 이동 →</button>
+          </div>
+          <pre id="whitePromptPreview" class="prompt-preview">${escapeHtml(previewText)}</pre>
+        </div>
+      `;
+    }
+
+    function setWhiteMode(mode) { dbAuditState.whiteMode = mode; renderWhitePanel(); }
+    function onWhiteTargetInput(val) {
+      dbAuditState.whiteTarget = val;
+      const pre = document.getElementById('whitePromptPreview');
+      if (pre) pre.textContent = buildWhitePrompt(dbAuditState.whiteMode, dbAuditState.whiteTarget);
+    }
+    function copyWhitePrompt() { copyPrompt(buildWhitePrompt(dbAuditState.whiteMode, dbAuditState.whiteTarget)); }
+
+    // =========================================================================
+    // 4. PHASE 4: 2F HEADQUARTERS (하루 · 클라라 5지표 · 아더 고정지출)
     // =========================================================================
     let metricsCache = { loaded: false, fxRate: 1400, currentMonth: '', summary: null, fixedExpenses: [], records: [] };
     let claraChartTab = 'traffic';
@@ -837,7 +1037,7 @@
               <div class="haru-day-head"><span>어제 (${yDate})</span><span style="font-size:10px; color:#94a3b8;">확정 데이터</span></div>
               <input id="hYDate" type="hidden" value="${yDate}" />
               <div class="haru-mini-grid">
-                <div class="form-group"><label class="form-label">네이버 조회</label><input id="hYNaver" type="number" min="0" class="form-input" value="${yRec.naverViews ?? ''}" placeholder="예: 41" /></div>
+                <div class="form-group"><label class="form-label">네이버 조회</label><input id="hYNaver" type="number" min="0" class="form-input" value="${yRec.naverViews ?? ''}" placeholder="예: 105" /></div>
                 <div class="form-group"><label class="form-label">브릿지 읽음</label><input id="hYBridge" type="number" min="0" class="form-input" value="${yRec.bridgeReads ?? ''}" placeholder="예: 8" /></div>
                 <div class="form-group"><label class="form-label">애드센스 PV</label><input id="hYPv" type="number" min="0" class="form-input" value="${yRec.adsensePv ?? ''}" placeholder="자동수집" /></div>
                 <div class="form-group"><label class="form-label">애드센스 수익($)</label><input id="hYRev" type="number" step="0.01" min="0" class="form-input" value="${yRec.revenueUsd ?? ''}" placeholder="자동수집" /></div>
@@ -847,15 +1047,15 @@
                 <div class="form-group"><label class="form-label">CPC($)</label><input id="hYCpc" type="number" step="0.01" min="0" class="form-input" value="${yRec.cpc ?? ''}" placeholder="자동" /></div>
                 <div class="form-group"><label class="form-label">CTR(%)</label><input id="hYCtr" type="number" step="0.01" min="0" class="form-input" value="${yRec.ctr ?? ''}" placeholder="자동" /></div>
               </div>
-              <div class="form-group"><label class="form-label">어제 메모</label><input id="hYMemo" type="text" class="form-input" value="${escapeHtml(yRec.memo || '')}" placeholder="예: 토요일 패턴" /></div>
+              <div class="form-group"><label class="form-label">어제 메모</label><input id="hYMemo" type="text" class="form-input" value="${escapeHtml(yRec.memo || '')}" placeholder="예: Plan B 파일럿 1일 차" /></div>
             </div>
 
             <div class="haru-day-box">
               <div class="haru-day-head"><span>오늘 (${tDate})</span><span style="font-size:10px; color:#6ee7b7;">실시간 집계</span></div>
               <input id="hTDate" type="hidden" value="${tDate}" />
               <div class="haru-mini-grid">
-                <div class="form-group"><label class="form-label">네이버 조회</label><input id="hTNaver" type="number" min="0" class="form-input" value="${tRec.naverViews ?? ''}" placeholder="예: 55" /></div>
-                <div class="form-group"><label class="form-label">브릿지 읽음</label><input id="hTBridge" type="number" min="0" class="form-input" value="${tRec.bridgeReads ?? ''}" placeholder="예: 10" /></div>
+                <div class="form-group"><label class="form-label">네이버 조회</label><input id="hTNaver" type="number" min="0" class="form-input" value="${tRec.naverViews ?? ''}" placeholder="예: 110" /></div>
+                <div class="form-group"><label class="form-label">브릿지 읽음</label><input id="hTBridge" type="number" min="0" class="form-input" value="${tRec.bridgeReads ?? ''}" placeholder="예: 15" /></div>
                 <div class="form-group"><label class="form-label">애드센스 PV</label><input id="hTPv" type="number" min="0" class="form-input" value="${tRec.adsensePv ?? ''}" placeholder="자동수집" /></div>
                 <div class="form-group"><label class="form-label">애드센스 수익($)</label><input id="hTRev" type="number" step="0.01" min="0" class="form-input" value="${tRec.revenueUsd ?? ''}" placeholder="자동수집" /></div>
               </div>
@@ -864,7 +1064,7 @@
                 <div class="form-group"><label class="form-label">CPC($)</label><input id="hTCpc" type="number" step="0.01" min="0" class="form-input" value="${tRec.cpc ?? ''}" placeholder="자동" /></div>
                 <div class="form-group"><label class="form-label">CTR(%)</label><input id="hTCtr" type="number" step="0.01" min="0" class="form-input" value="${tRec.ctr ?? ''}" placeholder="자동" /></div>
               </div>
-              <div class="form-group"><label class="form-label">오늘 메모</label><input id="hTMemo" type="text" class="form-input" value="${escapeHtml(tRec.memo || '')}" placeholder="예: 30~31호 발행" /></div>
+              <div class="form-group"><label class="form-label">오늘 메모</label><input id="hTMemo" type="text" class="form-input" value="${escapeHtml(tRec.memo || '')}" placeholder="예: 브릿지 오픈·계산기 1호" /></div>
             </div>
           </div>
 
@@ -951,7 +1151,7 @@
       const yDate = getOffsetDateKst(-1), tDate = getOffsetDateKst(0);
       const yR = metricsCache.records.find(r => r.date === yDate) || { naverViews:0, bridgeReads:0, adsensePv:0, revenueUsd:0, rpm:0, cpc:0, ctr:0 };
       const tR = metricsCache.records.find(r => r.date === tDate) || { naverViews:0, bridgeReads:0, adsensePv:0, revenueUsd:0, rpm:0, cpc:0, ctr:0 };
-      copyPrompt(`[2F 전략분석팀 · 하루(총책임자) 호출]\n구글 드라이브의 'Adsense 현황 리포트'를 기준으로 어제와 오늘 이틀 치 5지표를 비교 분석해 줘. 전환 누수 지점과 내일 최우선 개선 액션 1가지만 냉정하게 브리핑해 줘.\n\n- 어제(${yDate}): 네이버 ${yR.naverViews} / 브릿지 ${yR.bridgeReads} / PV ${yR.adsensePv} / 수익 $${yR.revenueUsd} / RPM $${yR.rpm} / CPC $${yR.cpc} / CTR ${yR.ctr}%\n- 오늘(${tDate}): 네이버 ${tR.naverViews} / 브릿지 ${tR.bridgeReads} / PV ${tR.adsensePv} / 수익 $${tR.revenueUsd} / RPM $${tR.rpm} / CPC $${tR.cpc} / CTR ${tR.ctr}%`);
+      copyPrompt(`[2F HEADQUARTERS · 하루(총책임자) 호출]\n구글 드라이브의 'Adsense 현황 리포트'를 기준으로 어제와 오늘 이틀 치 5지표와 Plan B 파일럿(리볼빙 계산기 1호·브릿지 복구) 반응을 비교 분석해 줘. 전환 누수 지점과 내일 최우선 개선 액션 1가지만 냉정하게 브리핑해 줘.\n\n- 어제(${yDate}): 네이버 ${yR.naverViews} / 브릿지 ${yR.bridgeReads} / PV ${yR.adsensePv} / 수익 $${yR.revenueUsd} / RPM $${yR.rpm} / CPC $${yR.cpc} / CTR ${yR.ctr}%\n- 오늘(${tDate}): 네이버 ${tR.naverViews} / 브릿지 ${tR.bridgeReads} / PV ${tR.adsensePv} / 수익 $${tR.revenueUsd} / RPM $${tR.rpm} / CPC $${tR.cpc} / CTR ${tR.ctr}%`);
     }
 
     function switchClaraTab(tab) { claraChartTab = tab; renderClaraPanel(); }
@@ -1118,17 +1318,17 @@
     function copyClaraPromptWithData() {
       const recent = (metricsCache.records || []).slice(-7);
       const lines = recent.map(r => `- ${r.date}: 네이버 ${r.naverViews} / 브릿지 ${r.bridgeReads} / PV ${r.adsensePv} / 수익 $${r.revenueUsd} / RPM $${r.rpm} / CPC $${r.cpc} / CTR ${r.ctr}%`).join('\n');
-      copyPrompt(`[2F 전략분석팀 · 클라라(통계) 호출]\n구글 드라이브의 'Adsense 현황 리포트'를 참고해서 아래 최근 7일 5지표 추이를 분석해 줘. 지금 전환 누수나 단가 하락이 어디서 발생하는지 냉정하게 진단하고, 바로 적용할 개선 액션 1가지만 딱 제시해 줘.\n\n[최근 7일 데이터]\n${lines || '(기록 없음)'}`);
+      copyPrompt(`[2F HEADQUARTERS · 클라라(통계) 호출]\n구글 드라이브의 'Adsense 현황 리포트'를 참고해서 아래 최근 7일 5지표 추이를 분석해 줘. 지금 전환 누수나 단가 하락이 어디서 발생하는지 냉정하게 진단하고, 바로 적용할 개선 액션 1가지만 딱 제시해 줘.\n\n[최근 7일 데이터]\n${lines || '(기록 없음)'}`);
     }
 
     function copyArthurPromptWithData() {
       const s = metricsCache.summary || { monthRevUsd:0, monthRevKrw:0, fixedTotalKrw:0, totalNetKrw:0 };
       const fxLines = (metricsCache.fixedExpenses || []).map(f => `- ${f.name}: ${f.amountKrw.toLocaleString()}원 (${f.cycle}, ${f.payDate})`).join('\n');
-      copyPrompt(`[2F 전략분석팀 · 아더(금융) 호출]\n구글 드라이브의 'Adsense 현황 리포트'와 아래 최신 손익·고정지출 장부(${metricsCache.currentMonth})를 기준으로 현재 프로젝트 손익 상태와 추가 예산 투입 여부를 냉정하게 판단해 줘.\n\n[이번 달 수익]: $${s.monthRevUsd} (약 ${s.monthRevKrw.toLocaleString()}원)\n[누적 고정지출/투자금]: ${s.fixedTotalKrw.toLocaleString()}원\n${fxLines || '(없음)'}\n[누적 순수익]: ${s.totalNetKrw.toLocaleString()}원`);
+      copyPrompt(`[2F HEADQUARTERS · 아더(금융) 호출]\n구글 드라이브의 'Adsense 현황 리포트'와 아래 최신 손익·고정지출 장부(${metricsCache.currentMonth})를 기준으로 현재 프로젝트 손익 상태와 추가 예산 투입 여부를 냉정하게 판단해 줘.\n\n[이번 달 수익]: $${s.monthRevUsd} (약 ${s.monthRevKrw.toLocaleString()}원)\n[누적 고정지출/투자금]: ${s.fixedTotalKrw.toLocaleString()}원\n${fxLines || '(없음)'}\n[누적 순수익]: ${s.totalNetKrw.toLocaleString()}원`);
     }
 
     // =========================================================================
-    // 4. PHASE 3: JASON & MICHAEL
+    // 5. PHASE 3: JASON & MICHAEL
     // =========================================================================
     let kwMineState = { rootsText: '', mustText: '', running: false, lastSummary: '', results: [] };
     let kwSteps = loadJson('junes_hq_kw_steps_v1', { s1: false, s2: false, s3: false });
@@ -1249,7 +1449,7 @@
     }
 
     // =========================================================================
-    // 5. PHASE 2: ETHAN LIVE PANEL
+    // 6. PHASE 2: ETHAN LIVE PANEL
     // =========================================================================
     let ethanCache = { standby: [], recentDone: [], tab: 'standby', loaded: false };
     let activeDraft = { keyword: '', text: '' };
@@ -1301,7 +1501,7 @@
     }
 
     // =========================================================================
-    // 6. PORTRAIT & MODAL HANDLERS
+    // 7. PORTRAIT & MODAL HANDLERS
     // =========================================================================
     function drawPortrait(sprite) {
       const pCanvas = document.getElementById('portraitCanvas'), pCtx = pCanvas.getContext('2d');
@@ -1339,6 +1539,8 @@
       } else if (npc.isHaruLive) { renderHaruPanel(); if (isBackendReady() && !metricsCache.loaded) loadMetricsData('haru'); }
       else if (npc.isClaraLive) { renderClaraPanel(); if (isBackendReady() && !metricsCache.loaded) loadMetricsData('clara'); }
       else if (npc.isArthurLive) { renderArthurPanel(); if (isBackendReady() && !metricsCache.loaded) loadMetricsData('arthur'); }
+      else if (npc.isBlackLive) { renderBlackPanel(); }
+      else if (npc.isWhiteLive) { renderWhitePanel(); }
       else if (npc.isStrategyLead) { specialWrap.innerHTML = `<div class="meeting-banner ${MEETING_STATUS.isToday ? 'today' : ''}"><strong>[${MEETING_STATUS.label}]</strong><br/>${MEETING_STATUS.detail}</div>`; }
       else if (npc.isTeamLead) { specialWrap.innerHTML = renderRyanPipelineHtml(); bindRyanPipelineEvents(); }
       else if (npc.isJasonLive) renderJasonPanel();
@@ -1409,7 +1611,7 @@
     }
 
     // =========================================================================
-    // 7. 2D PIXEL RPG ENGINE (CHAIRMAN CEO EDITION)
+    // 8. 2D PIXEL RPG ENGINE (CHAIRMAN CEO EDITION)
     // =========================================================================
     const canvas = document.getElementById('hqCanvas'), ctx = canvas.getContext('2d');
     const W = canvas.width, H = canvas.height;
@@ -1495,7 +1697,6 @@
         ctx.beginPath(); ctx.arc(px, py - 4, auraR - 3, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
 
-        // 붉은 망토 (뒤쪽)
         const capeSway = player.moving ? Math.sin(player.step * 2) * 2 : 0;
         ctx.fillStyle = '#991b1b'; ctx.fillRect(px - 13, py - 5, 26, 17);
         ctx.fillStyle = '#dc2626'; ctx.fillRect(px - 11 + capeSway, py - 3, 22, 14);
@@ -1525,8 +1726,8 @@
         ctx.fillStyle = '#f59e0b'; ctx.fillRect(px - 7, py - 28, 14, 4);
         ctx.fillStyle = '#fde047';
         ctx.fillRect(px - 7, py - 31, 3, 3); ctx.fillRect(px - 2, py - 33, 4, 5); ctx.fillRect(px + 4, py - 31, 3, 3);
-        ctx.fillStyle = '#ef4444'; ctx.fillRect(px - 1, py - 28, 2, 2); // 루비
-        ctx.fillStyle = '#38bdf8'; ctx.fillRect(px - 5, py - 27, 2, 2); ctx.fillRect(px + 3, py - 27, 2, 2); // 사파이어
+        ctx.fillStyle = '#ef4444'; ctx.fillRect(px - 1, py - 28, 2, 2);
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(px - 5, py - 27, 2, 2); ctx.fillRect(px + 3, py - 27, 2, 2);
         if (Math.floor(tick / 14) % 2 === 0) {
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(px - 15, py - 24, 3, 3); ctx.fillRect(px + 13, py - 14, 3, 3);
@@ -1585,12 +1786,14 @@
     function drawNpcUnit(npc) {
       const np = npc.pos, halfW = Math.floor(npc.deskWidth / 2);
       drawPixelCharacter(np.x, np.y - 6, npc.sprite, false, Math.sin(tick * 0.06 + np.x * 0.05) * 1.1);
-      ctx.fillStyle = (npc.isTeamLead || npc.isStrategyLead) ? '#713f12' : '#78350f'; ctx.fillRect(np.x - halfW, np.y + 4, npc.deskWidth, 18);
-      ctx.fillStyle = (npc.isTeamLead || npc.isStrategyLead) ? '#ca8a04' : '#b45309'; ctx.fillRect(np.x - halfW, np.y + 2, npc.deskWidth, 4);
+      const deskBody = npc.isDbLead ? '#334155' : ((npc.isTeamLead || npc.isStrategyLead) ? '#713f12' : '#78350f');
+      const deskTop = npc.isDbLead ? '#cbd5e1' : ((npc.isTeamLead || npc.isStrategyLead) ? '#ca8a04' : '#b45309');
+      ctx.fillStyle = deskBody; ctx.fillRect(np.x - halfW, np.y + 4, npc.deskWidth, 18);
+      ctx.fillStyle = deskTop; ctx.fillRect(np.x - halfW, np.y + 2, npc.deskWidth, 4);
       ctx.fillStyle = '#0f172a'; ctx.fillRect(np.x - 14, np.y - 7, 28, 13);
       ctx.fillStyle = npc.accent; ctx.fillRect(np.x - 11, np.y - 4, 22, 7);
       if (Math.floor((tick + np.x) / 30) % 2 === 0) { ctx.fillStyle = '#ffffff'; ctx.fillRect(np.x - 8, np.y - 2, 5, 2); }
-      const tagW = Math.max(84, npc.shortName.length * 9 + 16);
+      const tagW = Math.max(82, npc.shortName.length * 8.5 + 14);
       ctx.fillStyle = 'rgba(15,23,42,0.92)'; ctx.fillRect(np.x - tagW / 2, np.y + 25, tagW, 16);
       ctx.fillStyle = npc.accent; ctx.font = 'bold 10px Galmuri11, monospace'; ctx.textAlign = 'center'; ctx.fillText(npc.shortName, np.x, np.y + 36);
       if (npc.isStrategyLead && MEETING_STATUS.isToday && nearestNpcId !== npc.id) {
